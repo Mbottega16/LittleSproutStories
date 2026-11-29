@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Sprouts: James's River Hop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background-color: #1a1a1a;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+        }
+        #game-container {
+            position: relative; width: 800px; height: 600px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+            border-radius: 12px; overflow: hidden;
+        }
+        canvas { display: block; }
+        #ui-layer {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 24px; box-sizing: border-box;
+        }
+        .hud-text {
+            color: white; font-size: 38px; font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            text-shadow: 0px 4px 10px rgba(0,0,0,0.6), 0px 1px 3px rgba(0,0,0,0.8);
+            transition: transform 0.1s;
+        }
+        .top-hud { display: flex; justify-content: space-between; width: 100%; }
+        
+        #overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; pointer-events: auto;
+            backdrop-filter: blur(8px);
+        }
+        
+        h1 { font-family: 'Fredoka', sans-serif; font-size: 64px; margin-bottom: 5px; text-shadow: 0 5px 15px rgba(0,0,0,0.5); text-align: center; color: #4DD0E1; }
+        p { font-size: 26px; margin-bottom: 35px; text-shadow: 0 3px 8px rgba(0,0,0,0.5); text-align: center; font-weight: 600; color: #f0f0f0; }
+        
+        button {
+            padding: 16px 48px; font-size: 30px; font-family: 'Fredoka', sans-serif; font-weight: 600;
+            background: linear-gradient(180deg, #26C6DA 0%, #0097A7 100%);
+            color: white; border: 4px solid #fff;
+            border-radius: 50px; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 2px 5px rgba(255,255,255,0.4);
+            transition: all 0.15s; margin: 5px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0,0,0,0.5), inset 0 2px 5px rgba(255,255,255,0.5); }
+        button:active { transform: translateY(2px); box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+        
+        .score-pop { transform: scale(1.2); color: #ffeb3b; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <div id="ui-layer">
+        <div class="top-hud">
+            <div id="score-display" class="hud-text">Distance: 0m</div>
+        </div>
+    </div>
+    <div id="overlay">
+        <h1 id="title-text">James's River Hop</h1>
+        <p id="desc-text">Tap to jump from pad to pad!<br>Tap twice in the air to double-jump.</p>
+        <button id="start-btn">Play Now</button>
+    </div>
+</div>
+
+<script>
+const assets = {
+    james_idle: { src: "assets/james_idle.png", img: null },
+    james_jump: { src: "assets/james_jump.png", img: null },
+    james_surprised: { src: "assets/james_surprised.png", img: null }
+};
+
+let loadedCount = 0;
+function loadAssets(onComplete) {
+    const keys = Object.keys(assets);
+    if(keys.length === 0) return onComplete();
+    
+    keys.forEach(key => {
+        const img = new Image();
+        img.onload = () => {
+            assets[key].img = img;
+            loadedCount++;
+            if (loadedCount === keys.length) setTimeout(onComplete, 200);
+        };
+        img.onerror = () => {
+            console.warn("Failed to load", assets[key].src);
+            loadedCount++;
+            if (loadedCount === keys.length) setTimeout(onComplete, 200);
+        };
+        img.src = assets[key].src;
+    });
+}
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = true;
+
+let gameState = "MENU"; 
+let score = 0;
+let lastTime = 0;
+let worldSpeed = 250;
+let distanceTraveled = 0;
+
+let shakeTime = 0;
+let shakeMag = 0;
+
+let particles = [];
+let ripples = [];
+let platforms = [];
+
+const GRAVITY = 1800;
+const JUMP_FORCE = 750;
+
+const james = {
+    x: 200, 
+    y: 400, 
+    vy: 0,
+    targetHeight: 140,
+    wobble: 0,
+    grounded: true,
+    doubleJumpUsed: false,
+    state: "idle" // idle, jump, surprised
+};
+
+function triggerShake(magnitude, duration) {
+    shakeMag = magnitude;
+    shakeTime = duration;
+}
+
+function createSplash(x, y) {
+    for(let i=0; i<40; i++) {
+        particles.push({
+            x: x + (Math.random()-0.5)*40, 
+            y: y,
+            vx: (Math.random() - 0.5) * 500, vy: -Math.random() * 400 - 100,
+            life: 1.0, color: Math.random() > 0.5 ? "#E0F7FA" : "#4DD0E1", size: Math.random() * 8 + 4
+        });
+    }
+}
+
+function createRipple(x, y, w) {
+    ripples.push({
+        x: x, y: y,
+        w: w, life: 1.0
+    });
+}
+
+function spawnPlatform(xOffset) {
+    const isLog = Math.random() > 0.6;
+    const w = isLog ? 180 : 100;
+    // Keep platforms within reachable jump heights
+    const lastY = platforms.length > 0 ? platforms[platforms.length-1].y : 450;
+    let y = lastY + (Math.random() - 0.4) * 150;
+    if (y < 300) y = 300;
+    if (y > 500) y = 500;
+
+    platforms.push({
+        x: xOffset,
+        y: y,
+        w: w,
+        h: 20,
+        type: isLog ? "log" : "lilypad",
+        passed: false
+    });
+}
+
+// Controls
+canvas.addEventListener("mousedown", handleJump);
+canvas.addEventListener("touchstart", (e) => { e.preventDefault(); handleJump(); }, {passive: false});
+window.addEventListener("keydown", (e) => {
+    if (e.code === "Space") handleJump();
+});
+
+function handleJump() {
+    if (gameState !== "PLAYING") return;
+    
+    if (james.grounded) {
+        james.vy = -JUMP_FORCE;
+        james.grounded = false;
+        james.doubleJumpUsed = false;
+        james.state = "jump";
+        createRipple(james.x, james.y, 40);
+    } else if (!james.doubleJumpUsed) {
+        james.vy = -JUMP_FORCE * 0.8;
+        james.doubleJumpUsed = true;
+        james.state = "jump";
+        // Mid-air puff
+        for(let i=0; i<10; i++) {
+            particles.push({
+                x: james.x + (Math.random()-0.5)*20, 
+                y: james.y,
+                vx: (Math.random() - 0.5) * 100, vy: (Math.random() - 0.5) * 100,
+                life: 0.6, color: "rgba(255,255,255,0.8)", size: Math.random() * 6 + 2
+            });
+        }
+    }
+}
+
+function gameOver() {
+    gameState = "GAMEOVER";
+    document.getElementById("overlay").style.display = "flex";
+    document.getElementById("title-text").innerText = "Splash!";
+    document.getElementById("title-text").style.color = "#4DD0E1";
+    document.getElementById("desc-text").innerText = `You hopped ${score} meters down the river!`;
+    document.getElementById("start-btn").innerText = "Try Again";
+}
+
+function update(dt) {
+    if (gameState !== "PLAYING") return;
+
+    if (shakeTime > 0) shakeTime -= dt;
+
+    // World speed increases slowly over time
+    worldSpeed += 5 * dt;
+    if (worldSpeed > 600) worldSpeed = 600;
+
+    distanceTraveled += worldSpeed * dt;
+    score = Math.floor(distanceTraveled / 100);
+    document.getElementById("score-display").innerText = "Distance: " + score + "m";
+
+    // Physics
+    const previousY = james.y;
+    james.vy += GRAVITY * dt;
+    james.y += james.vy * dt;
+    
+    if (!james.grounded) {
+        james.wobble += 10 * dt; // Spin slightly in air? No, just tilt.
+    } else {
+        james.wobble = Math.sin(performance.now() / 200) * 0.05;
+        james.state = "idle";
+    }
+
+    james.grounded = false; // Assume falling until we hit a platform
+
+    // Platforms
+    let rightmostX = 0;
+    for (let i = platforms.length - 1; i >= 0; i--) {
+        let p = platforms[i];
+        p.x -= worldSpeed * dt; // Scroll left
+
+        if (p.x + p.w > rightmostX) rightmostX = p.x + p.w;
+
+        // Collision logic (AABB but only on the top edge when falling)
+        // Hitbox for James's feet is narrow
+        const jamesLeft = james.x - 20;
+        const jamesRight = james.x + 20;
+        
+        if (james.vy >= 0) {
+            // Check if we crossed the platform's Y threshold this frame
+            if (previousY <= p.y + 10 && james.y >= p.y) {
+                // Check X bounds
+                if (jamesRight > p.x && jamesLeft < p.x + p.w) {
+                    james.y = p.y;
+                    james.vy = 0;
+                    james.grounded = true;
+                    james.doubleJumpUsed = false;
+                    
+                    if (!p.passed) {
+                        p.passed = true;
+                        createRipple(james.x, james.y, p.type==="log"?80:40);
+                    }
+                }
+            }
+        }
+
+        // Remove offscreen
+        if (p.x + p.w < -100) {
+            platforms.splice(i, 1);
+        }
+    }
+
+    // Spawn new platforms
+    while (rightmostX < 1200) {
+        // Gap based on speed so it's always jumpable
+        const minGap = 100 + (worldSpeed * 0.3);
+        const maxGap = 200 + (worldSpeed * 0.5);
+        const gap = minGap + Math.random() * (maxGap - minGap);
+        spawnPlatform(rightmostX + gap);
+        rightmostX += gap + 100; // rough width addition
+    }
+
+    // Hit Water
+    if (james.y > 650) {
+        james.y = 650;
+        james.state = "surprised";
+        createSplash(james.x, 600);
+        triggerShake(15, 0.4);
+        gameOver();
+    }
+
+    // Effects
+    for (let i = ripples.length - 1; i >= 0; i--) {
+        let r = ripples[i];
+        r.life -= dt * 1.5;
+        r.w += 40 * dt;
+        if (r.life <= 0) ripples.splice(i, 1);
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        let p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.x -= worldSpeed * dt; // Particles scroll with world
+        p.vy += 800 * dt; 
+        p.life -= dt * 1.5;
+        if (p.life <= 0) particles.splice(i, 1);
+    }
+}
+
+// Procedural Art
+function drawBackground(ctx) {
+    // Water gradient
+    const bgGradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    bgGradient.addColorStop(0, "#81D4FA"); // Sky blue
+    bgGradient.addColorStop(0.3, "#4FC3F7"); // Horizon
+    bgGradient.addColorStop(0.31, "#0288D1"); // Deep water
+    bgGradient.addColorStop(1, "#01579B"); // Darkest water
+    ctx.fillStyle = bgGradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Riverbank (Parallax background)
+    ctx.fillStyle = "#81C784";
+    ctx.beginPath();
+    const bankOffset = (distanceTraveled * 0.2) % 400;
+    ctx.moveTo(0, 200);
+    for (let i = -100; i <= canvas.width + 100; i+= 100) {
+        ctx.lineTo(i - bankOffset, 200 + Math.sin(i * 0.05)*20);
+    }
+    ctx.lineTo(canvas.width, 0);
+    ctx.lineTo(0, 0);
+    ctx.fill();
+
+    // Distant Trees
+    ctx.fillStyle = "#388E3C";
+    for(let i=0; i<8; i++) {
+        const tx = (i * 150 - bankOffset * 0.8 + 800) % 900 - 50;
+        ctx.beginPath(); ctx.arc(tx, 150, 40, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(tx-20, 170, 30, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(tx+20, 170, 30, 0, Math.PI*2); ctx.fill();
+    }
+
+    // Water waves (Parallax foreground)
+    ctx.strokeStyle = "rgba(255,255,255,0.2)";
+    ctx.lineWidth = 3;
+    const waveOffset = (distanceTraveled * 0.8) % 100;
+    for(let y=250; y<600; y+= 60) {
+        ctx.beginPath();
+        for(let x=-50; x<900; x+=50) {
+            ctx.lineTo(x - waveOffset, y + Math.sin(x*0.05 + y)*10);
+        }
+        ctx.stroke();
+    }
+}
+
+function drawPlatform(ctx, p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    
+    // Cast shadow on water
+    ctx.fillStyle = "rgba(0,0,0,0.3)";
+    ctx.beginPath(); ctx.ellipse(p.w/2, 20, p.w/2, 10, 0, 0, Math.PI*2); ctx.fill();
+
+    if (p.type === "lilypad") {
+        ctx.fillStyle = "#4CAF50";
+        ctx.strokeStyle = "#1B5E20";
+        ctx.lineWidth = 4;
+        
+        ctx.beginPath();
+        // Lilypad with a slice cut out
+        ctx.arc(p.w/2, 0, p.w/2, 0.2, Math.PI*2 - 0.2);
+        ctx.lineTo(p.w/2, 0);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        
+        // Lilypad veins
+        ctx.strokeStyle = "#388E3C";
+        ctx.lineWidth = 2;
+        for(let i=1; i<5; i++) {
+            ctx.beginPath(); ctx.moveTo(p.w/2, 0);
+            ctx.lineTo(p.w/2 + Math.cos(i*1.2)*p.w*0.4, Math.sin(i*1.2)*p.w*0.4);
+            ctx.stroke();
+        }
+
+    } else if (p.type === "log") {
+        ctx.fillStyle = "#795548";
+        ctx.strokeStyle = "#3E2723";
+        ctx.lineWidth = 4;
+        
+        // Log body
+        ctx.beginPath();
+        ctx.roundRect(0, -10, p.w, 20, 10);
+        ctx.fill(); ctx.stroke();
+        
+        // Wood grain
+        ctx.strokeStyle = "#5D4037";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(20, -5); ctx.bezierCurveTo(p.w/2, -10, p.w/2, 0, p.w-20, -5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(10, 5); ctx.bezierCurveTo(p.w/2, 0, p.w/2, 10, p.w-10, 5); ctx.stroke();
+    }
+
+    ctx.restore();
+}
+
+function drawImageUnsquished(ctx, img, x, y, targetHeight) {
+    if (!img || !img.complete || img.height === 0) return;
+    const aspect = img.width / img.height;
+    const w = targetHeight * aspect;
+    ctx.drawImage(img, x - w/2, y - targetHeight/2, w, targetHeight);
+}
+
+function draw() {
+    ctx.save();
+    
+    if (shakeTime > 0) {
+        const dx = (Math.random() - 0.5) * shakeMag;
+        const dy = (Math.random() - 0.5) * shakeMag;
+        ctx.translate(dx, dy);
+    }
+
+    drawBackground(ctx);
+
+    // Draw Ripples (under platforms)
+    ripples.forEach(r => {
+        ctx.globalAlpha = Math.max(0, r.life);
+        ctx.strokeStyle = "rgba(255,255,255,0.6)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(r.x, r.y, r.w, r.w*0.3, 0, 0, Math.PI*2);
+        ctx.stroke();
+    });
+    ctx.globalAlpha = 1.0;
+
+    // Draw Platforms
+    platforms.forEach(p => drawPlatform(ctx, p));
+
+    // Draw James
+    if (gameState !== "GAMEOVER" || james.y < 650) {
+        ctx.save();
+        ctx.translate(james.x, james.y);
+        
+        // Dynamic tilt based on jump velocity
+        let rot = james.wobble;
+        if (!james.grounded) {
+            rot = james.vy * 0.0005; // tilt up when rising, down when falling
+        }
+        ctx.rotate(rot); 
+        
+        ctx.shadowColor = "rgba(0,0,0,0.5)";
+        ctx.shadowBlur = 15;
+        ctx.shadowOffsetY = 15;
+        
+        const spriteKey = "james_" + james.state;
+        if (assets[spriteKey] && assets[spriteKey].img && assets[spriteKey].img.complete) {
+            drawImageUnsquished(ctx, assets[spriteKey].img, 0, -james.targetHeight/2, james.targetHeight);
+        }
+        ctx.restore();
+    }
+
+    // Particles
+    particles.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha = 1.0;
+
+    // Vignette
+    const gradient = ctx.createRadialGradient(canvas.width/2, canvas.height/2, canvas.width * 0.4, canvas.width/2, canvas.height/2, canvas.width * 0.8);
+    gradient.addColorStop(0, "rgba(0,0,0,0)");
+    gradient.addColorStop(1, "rgba(0,0,0,0.4)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.restore(); 
+}
+
+function gameLoop(timestamp) {
+    let dt = (timestamp - lastTime) / 1000;
+    if (dt > 0.1) dt = 0.1;
+    lastTime = timestamp;
+
+    update(dt);
+    draw();
+
+    requestAnimationFrame(gameLoop);
+}
+
+document.getElementById("start-btn").addEventListener("click", () => {
+    if (loadedCount < Object.keys(assets).length) {
+        document.getElementById("start-btn").innerText = "Loading...";
+        loadAssets(() => startGame());
+    } else {
+        startGame();
+    }
+});
+
+function startGame() {
+    document.getElementById("overlay").style.display = "none";
+    gameState = "PLAYING";
+    
+    worldSpeed = 250;
+    distanceTraveled = 0;
+    score = 0;
+    
+    james.y = 400;
+    james.vy = 0;
+    james.state = "idle";
+    
+    platforms = [];
+    particles = [];
+    ripples = [];
+    
+    // Starting platform right under him
+    platforms.push({ x: 100, y: 400, w: 200, h: 20, type: "log", passed: true });
+    
+    // Pre-populate some ahead
+    let rx = 400;
+    for(let i=0; i<4; i++) {
+        spawnPlatform(rx);
+        rx += 250;
+    }
+
+    lastTime = performance.now();
+    requestAnimationFrame(gameLoop);
+}
+</script>
+</body>
+</html>

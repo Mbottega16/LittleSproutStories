@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slug": "garden-harvest",
+  "name": "garden-harvest",
+  "state": "stalled",
+  "summary": "Standalone HTML5 catch-the-falling-fruit minigame for Little Sprout Stories (ages 5-6).",
+  "finish_line": "Playable game with Sprout watercolor art and juice, ready to plug into the site.",
+  "progress_pct": null,
+  "next_action": "Build the HTML game loop and generate the character, background and item art.",
+  "blockers": [
+    {
+      "what": "Created 2026-09-18; no later activity recorded.",
+      "needs": "unclear"
+    }
+  ],
+  "active_agent": "none",
+  "last_session": {},
+  "paths": {
+    "repo": ".",
+    "context": "context.md",
+    "history": "",
+    "test": ""
+  },
+  "updated": "2026-11-24",
+  "seeded_from": "context.md read 2026-11-24"
+}

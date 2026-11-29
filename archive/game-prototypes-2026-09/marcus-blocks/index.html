@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Sprouts: Marcus's Block Balance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background-color: #1a1a1a;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+        }
+        #game-container {
+            position: relative; width: 800px; height: 600px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+            border-radius: 12px; overflow: hidden;
+        }
+        canvas { display: block; }
+        #ui-layer {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 24px; box-sizing: border-box;
+        }
+        .hud-text {
+            color: white; font-size: 38px; font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            text-shadow: 0px 4px 10px rgba(0,0,0,0.6), 0px 1px 3px rgba(0,0,0,0.8);
+            transition: transform 0.1s;
+        }
+        .top-hud { display: flex; justify-content: space-between; width: 100%; }
+        
+        #overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; pointer-events: auto;
+            backdrop-filter: blur(8px);
+        }
+        
+        h1 { font-family: 'Fredoka', sans-serif; font-size: 64px; margin-bottom: 5px; text-shadow: 0 5px 15px rgba(0,0,0,0.5); text-align: center; color: #4CAF50; }
+        p { font-size: 26px; margin-bottom: 35px; text-shadow: 0 3px 8px rgba(0,0,0,0.5); text-align: center; font-weight: 600; color: #f0f0f0; }
+        
+        button {
+            padding: 16px 48px; font-size: 30px; font-family: 'Fredoka', sans-serif; font-weight: 600;
+            background: linear-gradient(180deg, #4CAF50 0%, #388E3C 100%);
+            color: white; border: 4px solid #fff;
+            border-radius: 50px; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 2px 5px rgba(255,255,255,0.4);
+            transition: all 0.15s; margin: 5px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0,0,0,0.5), inset 0 2px 5px rgba(255,255,255,0.5); }
+        button:active { transform: translateY(2px); box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+        
+        .score-pop { transform: scale(1.2); color: #ffeb3b; }
+        .score-bad { transform: scale(1.1); color: #ff5252; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <div id="ui-layer">
+        <div class="top-hud">
+            <div id="score-display" class="hud-text">Tower Height: 0</div>
+        </div>
+    </div>
+    <div id="overlay">
+        <h1 id="title-text">Marcus's Blocks</h1>
+        <p id="desc-text">Tap the screen to drop a block.<br>Build the tallest tower you can!</p>
+        <button id="start-btn">Play Now</button>
+    </div>
+</div>
+
+<script>
+const assets = {
+    marcus_idle: { src: "assets/marcus_idle.png", img: null },
+    marcus_cheer: { src: "assets/marcus_cheer.png", img: null },
+    marcus_surprised: { src: "assets/marcus_surprised.png", img: null },
+    marcus_reaching: { src: "assets/marcus_reaching.png", img: null },
+    marcus_hands: { src: "assets/marcus_hands.png", img: null }
+};
+
+let loadedCount = 0;
+function loadAssets(onComplete) {
+    const keys = Object.keys(assets);
+    if(keys.length === 0) return onComplete();
+    
+    keys.forEach(key => {
+        const img = new Image();
+        img.onload = () => {
+            assets[key].img = img;
+            loadedCount++;
+            if (loadedCount === keys.length) setTimeout(onComplete, 200);
+        };
+        img.onerror = () => {
+            console.warn("Failed to load", assets[key].src);
+            loadedCount++;
+            if (loadedCount === keys.length) setTimeout(onComplete, 200);
+        };
+        img.src = assets[key].src;
+    });
+}
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = true;
+ctx.imageSmoothingQuality = 'high';
+
+let gameState = "MENU"; 
+let score = 0;
+let lastTime = 0;
+let cameraY = 0;
+let targetCameraY = 0;
+
+let shakeTime = 0;
+let shakeMag = 0;
+
+let particles = [];
+let floatingTexts = [];
+let placedBlocks = [];
+
+let crane = {
+    angle: 0,
+    speed: 2,
+    length: 200,
+    x: 400,
+    y: -50
+};
+
+let activeBlock = null; 
+const blockColors = ["#E63946", "#F4A261", "#E9C46A", "#2A9D8F", "#264653", "#9D4EDD"];
+
+const marcus = {
+    x: 120, 
+    y: 500, 
+    targetHeight: 180,
+    state: "idle",
+    stateTime: 0,
+    wobble: 0
+};
+
+// Intro Animation Variables
+let introPhase = 0;
+let introTimer = 0;
+let ropeY = 0;
+let hoistY = 0;
+
+function triggerShake(magnitude, duration) {
+    shakeMag = magnitude;
+    shakeTime = duration;
+}
+
+function createParticles(x, y, color) {
+    for(let i=0; i<30; i++) {
+        particles.push({
+            x: x + (Math.random()-0.5)*40, 
+            y: y,
+            vx: (Math.random() - 0.5) * 400, vy: -Math.random() * 400,
+            life: 1.0, color: color, size: Math.random() * 8 + 4
+        });
+    }
+}
+
+function createFloatingText(x, y, text, color) {
+    floatingTexts.push({
+        x: x, y: y, text: text, color: color, life: 1.0, vy: -40
+    });
+}
+
+function setMarcusState(state, duration) {
+    marcus.state = state;
+    marcus.stateTime = duration;
+}
+
+function getNextBlock() {
+    return {
+        w: 120, h: 80,
+        color: blockColors[Math.floor(Math.random() * blockColors.length)],
+        isFalling: false,
+        x: 0, y: 0, vy: 0,
+        grainSeed: Math.random() * 100 
+    };
+}
+
+canvas.addEventListener("mousedown", handleDrop);
+canvas.addEventListener("touchstart", (e) => { e.preventDefault(); handleDrop(); }, {passive: false});
+
+function handleDrop() {
+    if (gameState === "INTRO") {
+        // Skip intro if tapped
+        introPhase = 3;
+        introTimer = 999;
+        return;
+    }
+    if (gameState !== "PLAYING") return;
+    if (activeBlock && !activeBlock.isFalling) {
+        activeBlock.isFalling = true;
+    }
+}
+
+function gameOver() {
+    gameState = "GAMEOVER";
+    document.getElementById("overlay").style.display = "flex";
+    document.getElementById("title-text").innerText = "Oops!";
+    document.getElementById("title-text").style.color = "#ff5252";
+    document.getElementById("desc-text").innerText = `The tower fell! You placed ${score} blocks.`;
+    document.getElementById("start-btn").innerText = "Try Again";
+}
+
+function update(dt) {
+    if (gameState === "INTRO") {
+        introTimer += dt;
+        marcus.wobble = Math.sin(performance.now() / 300) * 0.05;
+
+        if (introPhase === 1) {
+            marcus.state = "reaching";
+            let progress = introTimer / 0.6; // 0.6s throw rope
+            if (progress >= 1) {
+                progress = 1;
+                introPhase = 2;
+                introTimer = 0;
+            }
+            // Marcus hand is roughly at y=450. Hook is at hoistY
+            ropeY = 450 - (450 - hoistY) * progress;
+            crane.y = hoistY;
+        } 
+        else if (introPhase === 2) {
+            let progress = introTimer / 1.8; // 1.8s hoisting
+            
+            if (Math.floor(introTimer / 0.25) % 2 === 0) {
+                marcus.state = "hands";
+            } else {
+                marcus.state = "reaching";
+            }
+
+            // Ease out cubic
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+            hoistY = 250 - (250 - (-50)) * easeOut; 
+            crane.y = hoistY;
+
+            if (progress >= 1) {
+                introPhase = 3;
+            }
+        }
+        else if (introPhase === 3) {
+            gameState = "PLAYING";
+            marcus.state = "idle";
+            crane.speed = 2;
+            crane.y = -50;
+            if(!activeBlock) activeBlock = getNextBlock();
+            activeBlock.isFalling = false;
+        }
+        return; // Skip rest of update during intro
+    }
+
+    if (gameState !== "PLAYING") return;
+
+    if (shakeTime > 0) shakeTime -= dt;
+
+    if (marcus.stateTime > 0) {
+        marcus.stateTime -= dt;
+        if (marcus.stateTime <= 0) marcus.state = "idle";
+    }
+
+    marcus.wobble = Math.sin(performance.now() / 300) * 0.05; 
+
+    let highestY = 560; 
+    if (placedBlocks.length > 0) {
+        highestY = placedBlocks[placedBlocks.length - 1].y;
+    }
+    
+    let desiredCamera = (600 - highestY) - 150; 
+    if (desiredCamera < 0) desiredCamera = 0;
+    targetCameraY = desiredCamera;
+    
+    cameraY += (targetCameraY - cameraY) * 5 * dt;
+
+    crane.angle += crane.speed * dt;
+    const swingRange = Math.PI / 4;
+    const currentAngle = Math.sin(crane.angle) * swingRange;
+    
+    const hookX = crane.x + Math.sin(currentAngle) * crane.length;
+    const hookY = crane.y + cameraY + Math.cos(currentAngle) * crane.length;
+
+    if (!activeBlock) activeBlock = getNextBlock();
+
+    if (!activeBlock.isFalling) {
+        activeBlock.x = hookX;
+        activeBlock.y = hookY;
+    } else {
+        activeBlock.vy += 1800 * dt; 
+        activeBlock.y += activeBlock.vy * dt;
+
+        let hit = false;
+        let surfaceY = 550; 
+        let surfaceW = 400; 
+        let surfaceX = 400; 
+
+        if (placedBlocks.length > 0) {
+            const topBlock = placedBlocks[placedBlocks.length - 1];
+            surfaceY = topBlock.y - topBlock.h/2;
+            surfaceW = topBlock.w;
+            surfaceX = topBlock.x;
+        }
+
+        if (activeBlock.y + activeBlock.h/2 >= surfaceY) {
+            const overlapX = Math.abs(activeBlock.x - surfaceX);
+            
+            if (overlapX < (activeBlock.w/2 + surfaceW/2)) {
+                activeBlock.y = surfaceY - activeBlock.h/2;
+                activeBlock.isFalling = false;
+                
+                const diff = activeBlock.x - surfaceX;
+                if (Math.abs(diff) > 5) {
+                    const newW = activeBlock.w - Math.abs(diff);
+                    if (newW <= 10) {
+                        hit = "miss";
+                    } else {
+                        activeBlock.w = newW;
+                        activeBlock.x = surfaceX + diff/2;
+                        hit = "land";
+                    }
+                } else {
+                    hit = "perfect";
+                    activeBlock.x = surfaceX; 
+                }
+            } else {
+                hit = "miss";
+            }
+        }
+
+        if (hit === "perfect") {
+            placedBlocks.push({...activeBlock});
+            score++;
+            document.getElementById("score-display").innerText = "Tower Height: " + score;
+            createParticles(activeBlock.x, activeBlock.y + activeBlock.h/2, "#FFD700");
+            createFloatingText(activeBlock.x, activeBlock.y - 20, "Perfect!", "#FFD700");
+            setMarcusState("cheer", 1.0);
+            triggerShake(4, 0.1);
+            activeBlock = null;
+            crane.speed += 0.15; 
+        } else if (hit === "land") {
+            placedBlocks.push({...activeBlock});
+            score++;
+            document.getElementById("score-display").innerText = "Tower Height: " + score;
+            createParticles(activeBlock.x, activeBlock.y + activeBlock.h/2, "#FFFFFF");
+            triggerShake(8, 0.15);
+            activeBlock = null;
+            crane.speed += 0.15;
+        } else if (hit === "miss" || activeBlock.y > 800) {
+            triggerShake(20, 0.5);
+            setMarcusState("surprised", 2.0);
+            gameOver();
+        }
+    }
+
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        let ft = floatingTexts[i];
+        ft.y += ft.vy * dt;
+        ft.life -= dt * 1.5;
+        if (ft.life <= 0) floatingTexts.splice(i, 1);
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        let p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 1200 * dt; 
+        p.life -= dt * 2;
+        if (p.life <= 0) particles.splice(i, 1);
+    }
+}
+
+// Procedural Art Functions
+function drawRoundedRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x - width/2 + radius, y - height/2);
+    ctx.lineTo(x + width/2 - radius, y - height/2);
+    ctx.quadraticCurveTo(x + width/2, y - height/2, x + width/2, y - height/2 + radius);
+    ctx.lineTo(x + width/2, y + height/2 - radius);
+    ctx.quadraticCurveTo(x + width/2, y + height/2, x + width/2 - radius, y + height/2);
+    ctx.lineTo(x - width/2 + radius, y + height/2);
+    ctx.quadraticCurveTo(x - width/2, y + height/2, x - width/2, y + height/2 - radius);
+    ctx.lineTo(x - width/2, y - height/2 + radius);
+    ctx.quadraticCurveTo(x - width/2, y - height/2, x - width/2 + radius, y - height/2);
+    ctx.closePath();
+}
+
+function drawWoodBlock(ctx, block) {
+    ctx.save();
+    
+    ctx.shadowColor = "rgba(0,0,0,0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 6;
+
+    ctx.fillStyle = block.color;
+    drawRoundedRect(ctx, block.x, block.y, block.w, block.h, 6);
+    ctx.fill();
+    
+    ctx.shadowColor = "transparent";
+
+    ctx.save();
+    drawRoundedRect(ctx, block.x, block.y, block.w, block.h, 6);
+    ctx.clip(); 
+    
+    ctx.strokeStyle = "rgba(0,0,0,0.15)";
+    ctx.lineWidth = 2;
+    for (let i = -block.h/2; i < block.h/2; i += 8) {
+        ctx.beginPath();
+        let yOffset = block.y + i;
+        ctx.moveTo(block.x - block.w/2, yOffset + Math.sin(block.grainSeed)*3);
+        ctx.bezierCurveTo(
+            block.x - block.w/4, yOffset + Math.cos(i + block.grainSeed)*5,
+            block.x + block.w/4, yOffset - Math.sin(i - block.grainSeed)*5,
+            block.x + block.w/2, yOffset + Math.cos(block.grainSeed)*3
+        );
+        ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = "rgba(255,255,255,0.4)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(block.x - block.w/2 + 2, block.y + block.h/2 - 2);
+    ctx.lineTo(block.x - block.w/2 + 2, block.y - block.h/2 + 2);
+    ctx.lineTo(block.x + block.w/2 - 2, block.y - block.h/2 + 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(0,0,0,0.25)";
+    ctx.beginPath();
+    ctx.moveTo(block.x + block.w/2 - 2, block.y - block.h/2 + 2);
+    ctx.lineTo(block.x + block.w/2 - 2, block.y + block.h/2 - 2);
+    ctx.lineTo(block.x - block.w/2 + 2, block.y + block.h/2 - 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = "#3e2723";
+    ctx.lineWidth = 3;
+    drawRoundedRect(ctx, block.x, block.y, block.w, block.h, 6);
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+function drawBackground(ctx) {
+    const wallGradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    wallGradient.addColorStop(0, "#ffe0b2"); 
+    wallGradient.addColorStop(1, "#ffcc80"); 
+    ctx.fillStyle = wallGradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
+    for (let x = 50; x < canvas.width; x += 150) {
+        for (let y = 50; y < canvas.height + cameraY; y += 150) {
+            const py = (y + cameraY * 0.3) % (canvas.height + 150) - 50;
+            ctx.save();
+            ctx.translate(x, py);
+            ctx.beginPath();
+            for(let i=0; i<5; i++) {
+                ctx.lineTo(Math.cos((18+i*72)*Math.PI/180)*15, -Math.sin((18+i*72)*Math.PI/180)*15);
+                ctx.lineTo(Math.cos((54+i*72)*Math.PI/180)*6, -Math.sin((54+i*72)*Math.PI/180)*6);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+
+    ctx.save();
+    ctx.translate(0, cameraY);
+    
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 500, canvas.width, 30);
+    ctx.fillStyle = "#e0e0e0";
+    ctx.fillRect(0, 525, canvas.width, 5); 
+
+    ctx.fillStyle = "#8D6E63"; 
+    ctx.fillRect(0, 530, canvas.width, 100);
+    
+    ctx.strokeStyle = "#795548";
+    ctx.lineWidth = 2;
+    for (let i = -200; i < canvas.width + 200; i += 80) {
+        ctx.beginPath();
+        ctx.moveTo(i, 530);
+        ctx.lineTo(i + (i - canvas.width/2)*0.5, 650);
+        ctx.stroke();
+    }
+
+    ctx.strokeStyle = "#4e342e";
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(0, 530); ctx.lineTo(canvas.width, 530); ctx.stroke();
+
+    drawWoodBlock(ctx, { x: 400, y: 560, w: 400, h: 40, color: "#81c341", grainSeed: 42 });
+    
+    ctx.restore();
+}
+
+function drawImageUnsquished(ctx, img, x, y, targetHeight) {
+    if (!img || !img.complete || img.height === 0) return;
+    const aspect = img.width / img.height;
+    const w = targetHeight * aspect;
+    ctx.drawImage(img, x - w/2, y - targetHeight/2, w, targetHeight);
+}
+
+function draw() {
+    ctx.save();
+    
+    if (shakeTime > 0) {
+        const dx = (Math.random() - 0.5) * shakeMag;
+        const dy = (Math.random() - 0.5) * shakeMag;
+        ctx.translate(dx, dy);
+    }
+
+    drawBackground(ctx);
+
+    ctx.save();
+    ctx.translate(0, cameraY);
+    placedBlocks.forEach(b => drawWoodBlock(ctx, b));
+    if (activeBlock && activeBlock.isFalling) {
+        drawWoodBlock(ctx, activeBlock);
+    }
+    ctx.restore(); 
+    
+    const swingRange = Math.PI / 4;
+    const currentAngle = Math.sin(crane.angle) * swingRange;
+    const hookX = crane.x + Math.sin(currentAngle) * crane.length;
+    const hookY = crane.y + Math.cos(currentAngle) * crane.length;
+
+    // Draw Crane/Hook
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#37474F";
+    ctx.beginPath();
+    ctx.moveTo(crane.x, crane.y);
+    ctx.lineTo(hookX, hookY);
+    ctx.stroke();
+
+    ctx.fillStyle = "#FFC107";
+    ctx.beginPath(); ctx.arc(hookX, hookY, 12, 0, Math.PI*2); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = "#2b2b2b"; ctx.stroke();
+
+    if (activeBlock && !activeBlock.isFalling) {
+        const visualBlock = {...activeBlock, y: activeBlock.y - cameraY};
+        // In intro, block hangs at hoistY, so update it directly
+        if(gameState === "INTRO") visualBlock.y = hookY - cameraY;
+        drawWoodBlock(ctx, visualBlock);
+    }
+
+    // INTRO ANIMATION: Draw the throwing rope
+    if (gameState === "INTRO") {
+        ctx.save();
+        ctx.strokeStyle = "#D7CCC8"; // Rope color
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        // Marcus's hand roughly at x=140, y=430
+        const handX = marcus.x + 20;
+        const handY = marcus.y - 70;
+        ctx.moveTo(handX, handY);
+        
+        if (introPhase === 1) {
+            ctx.lineTo(hookX, ropeY);
+        } else if (introPhase === 2) {
+            ctx.lineTo(hookX, hoistY);
+        }
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    // ==========================================
+    // UI Space rendering
+    // ==========================================
+
+    ctx.save();
+    ctx.translate(marcus.x, marcus.y);
+    ctx.rotate(marcus.wobble); 
+    
+    ctx.shadowColor = "rgba(0,0,0,0.4)";
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 5;
+    
+    const spriteKey = "marcus_" + marcus.state;
+    if (assets[spriteKey] && assets[spriteKey].img && assets[spriteKey].img.complete) {
+        drawImageUnsquished(ctx, assets[spriteKey].img, 0, -marcus.targetHeight/2, marcus.targetHeight);
+    }
+    ctx.restore();
+
+    floatingTexts.forEach(ft => {
+        const screenY = ft.y + cameraY;
+        ctx.globalAlpha = Math.max(0, ft.life);
+        ctx.fillStyle = ft.color;
+        ctx.font = "bold 44px Fredoka";
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 6;
+        ctx.strokeText(ft.text, ft.x, screenY);
+        ctx.fillText(ft.text, ft.x, screenY);
+    });
+    ctx.globalAlpha = 1.0;
+
+    ctx.save();
+    ctx.translate(0, cameraY);
+    particles.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI*2); ctx.fill();
+    });
+    ctx.restore();
+    ctx.globalAlpha = 1.0;
+
+    const gradient = ctx.createRadialGradient(canvas.width/2, canvas.height/2, canvas.width * 0.4, canvas.width/2, canvas.height/2, canvas.width * 0.8);
+    gradient.addColorStop(0, "rgba(0,0,0,0)");
+    gradient.addColorStop(1, "rgba(0,0,0,0.3)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.restore(); 
+}
+
+function gameLoop(timestamp) {
+    let dt = (timestamp - lastTime) / 1000;
+    if (dt > 0.1) dt = 0.1;
+    lastTime = timestamp;
+
+    update(dt);
+    draw();
+
+    requestAnimationFrame(gameLoop);
+}
+
+document.getElementById("start-btn").addEventListener("click", () => {
+    if (loadedCount < Object.keys(assets).length) {
+        document.getElementById("start-btn").innerText = "Loading...";
+        loadAssets(() => startGame());
+    } else {
+        startGame();
+    }
+});
+
+function startGame() {
+    document.getElementById("overlay").style.display = "none";
+    gameState = "INTRO"; // Changed from PLAYING
+    introPhase = 1;
+    introTimer = 0;
+    hoistY = 250; // Start crane low
+    crane.y = hoistY;
+    crane.angle = 0;
+    crane.speed = 0;
+
+    score = 0; cameraY = 0; targetCameraY = 0;
+    placedBlocks = []; particles = []; floatingTexts = [];
+    activeBlock = getNextBlock();
+    activeBlock.isFalling = false;
+    
+    document.getElementById("score-display").innerText = "Tower Height: 0";
+    lastTime = performance.now();
+    requestAnimationFrame(gameLoop);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "slug": "james-river",
+  "name": "james-river",
+  "state": "shipping",
+  "summary": "Little Sprouts single-page minigame (\"James's River Hop\"), live on the site.",
+  "finish_line": "Revised version live on the Little Sprout Stories site.",
+  "progress_pct": null,
+  "next_action": "Owner-planned revision; no brief yet.",
+  "blockers": [],
+  "active_agent": "none",
+  "last_session": {},
+  "paths": {
+    "repo": ".",
+    "context": "",
+    "history": "",
+    "test": ""
+  },
+  "updated": "2026-11-24",
+  "seeded_from": "owner said shipped, revision planned 2026-11-24"
+}

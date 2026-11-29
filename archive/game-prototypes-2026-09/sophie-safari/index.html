@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Sprouts: Sophie's Bug Safari</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background-color: #1a1a1a;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+        }
+        #game-container {
+            position: relative; width: 800px; height: 600px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+            border-radius: 12px; overflow: hidden;
+            cursor: pointer;
+        }
+        canvas { display: block; }
+        #ui-layer {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 24px; box-sizing: border-box;
+        }
+        .hud-text {
+            color: white; font-size: 34px; font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            text-shadow: 0px 4px 10px rgba(0,0,0,0.6), 0px 1px 3px rgba(0,0,0,0.8);
+            transition: transform 0.1s;
+        }
+        .top-hud { display: flex; justify-content: space-between; width: 100%; }
+        
+        #overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; pointer-events: auto;
+            backdrop-filter: blur(6px);
+            z-index: 10;
+        }
+        
+        #turn-banner {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.6); padding: 10px 40px; border-radius: 50px;
+            font-size: 48px; font-family: 'Fredoka', sans-serif; font-weight: 700;
+            color: #ffeb3b; text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            opacity: 0; transition: opacity 0.3s; pointer-events: none;
+        }
+        
+        h1 { font-family: 'Fredoka', sans-serif; font-size: 64px; margin-bottom: 5px; text-shadow: 0 5px 15px rgba(0,0,0,0.5); text-align: center; color: #64B5F6; }
+        p { font-size: 26px; margin-bottom: 35px; text-shadow: 0 3px 8px rgba(0,0,0,0.5); text-align: center; font-weight: 600; color: #f0f0f0; }
+        
+        button {
+            padding: 16px 48px; font-size: 30px; font-family: 'Fredoka', sans-serif; font-weight: 600;
+            background: linear-gradient(180deg, #4FC3F7 0%, #0288D1 100%);
+            color: white; border: 4px solid #fff;
+            border-radius: 50px; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 2px 5px rgba(255,255,255,0.4);
+            transition: all 0.15s; margin: 5px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0,0,0,0.5), inset 0 2px 5px rgba(255,255,255,0.5); }
+        button:active { transform: translateY(2px); box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+        
+        .score-pop { transform: scale(1.2); color: #ffeb3b; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <div id="ui-layer">
+        <div class="top-hud">
+            <div id="score-you" class="hud-text">You: 0</div>
+            <div id="score-sophie" class="hud-text">Sophie: 0</div>
+        </div>
+        <div id="turn-banner">Your Turn!</div>
+    </div>
+    <div id="overlay">
+        <h1 id="title-text">Sophie's Bug Safari</h1>
+        <p id="desc-text">Drag to scratch the dirt and find bugs!<br>Can you find more than Sophie?</p>
+        <button id="start-btn">Play Now</button>
+    </div>
+</div>
+
+<script>
+const assets = {
+    sophie_idle: { src: "assets/sophie_idle.png", img: null },
+    sophie_point: { src: "assets/sophie_point.png", img: null },
+    sophie_surprised: { src: "assets/sophie_surprised.png", img: null },
+    sophie_cheer: { src: "assets/sophie_cheer.png", img: null }
+};
+
+let loadedCount = 0;
+function loadAssets(onComplete) {
+    const keys = Object.keys(assets);
+    if(keys.length === 0) return onComplete();
+    
+    keys.forEach(key => {
+        const img = new Image();
+        img.onload = () => {
+            assets[key].img = img;
+            loadedCount++;
+            if (loadedCount === keys.length) setTimeout(onComplete, 200);
+        };
+        img.onerror = () => {
+            console.warn("Failed to load", assets[key].src);
+            loadedCount++;
+            if (loadedCount === keys.length) setTimeout(onComplete, 200);
+        };
+        img.src = assets[key].src;
+    });
+}
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = true;
+
+// Grid settings
+const COLS = 5;
+const ROWS = 4;
+const TILE_SIZE = 95;
+const GAP = 12;
+const OFFSET_X = 50; 
+const OFFSET_Y = 100;
+
+let gameState = "MENU"; // MENU, PLAYER_TURN, SOPHIE_TURN, WAIT, GAMEOVER
+let playerScore = 0;
+let sophieScore = 0;
+let lastTime = 0;
+
+let mouseX = 0;
+let mouseY = 0;
+let isDragging = false;
+
+let grid = [];
+let totalBugs = 8;
+let revealedCount = 0;
+
+let particles = [];
+let floatingTexts = [];
+
+const sophie = {
+    x: 650, 
+    y: 400, 
+    targetHeight: 220,
+    state: "idle",
+    stateTime: 0,
+    wobble: 0
+};
+
+let sophieTimer = 0;
+let sophieTargetTile = null;
+
+function setSophieState(state, duration) {
+    sophie.state = state;
+    sophie.stateTime = duration;
+}
+
+function createParticles(x, y, color, count=15) {
+    for(let i=0; i<count; i++) {
+        particles.push({
+            x: x + (Math.random()-0.5)*40, 
+            y: y + (Math.random()-0.5)*40,
+            vx: (Math.random() - 0.5) * 300, vy: (Math.random() - 1) * 300,
+            life: 1.0, color: color, size: Math.random() * 6 + 3
+        });
+    }
+}
+
+function createFloatingText(x, y, text, color) {
+    floatingTexts.push({ x, y, text, color, life: 1.2, vy: -40 });
+}
+
+function showBanner(text, duration) {
+    const banner = document.getElementById("turn-banner");
+    banner.innerText = text;
+    banner.style.opacity = 1;
+    setTimeout(() => { banner.style.opacity = 0; }, duration);
+}
+
+function initGrid() {
+    grid = [];
+    let items = [];
+    for (let i=0; i < totalBugs; i++) items.push("bug");
+    for (let i=0; i < (COLS*ROWS - totalBugs); i++) items.push("dirt");
+    
+    // Shuffle
+    items.sort(() => Math.random() - 0.5);
+
+    let idx = 0;
+    for (let r=0; r<ROWS; r++) {
+        for (let c=0; c<COLS; c++) {
+            const types = ["ladybug", "caterpillar", "butterfly"];
+            grid.push({
+                c, r,
+                x: OFFSET_X + c * (TILE_SIZE + GAP),
+                y: OFFSET_Y + r * (TILE_SIZE + GAP),
+                type: items[idx] === "bug" ? types[Math.floor(Math.random()*types.length)] : "empty",
+                cover: 1.0,
+                revealed: false,
+                scratchNoise: Math.random() * 100 // Seed for procedural dirt rendering
+            });
+            idx++;
+        }
+    }
+}
+
+function getTileAtCoords(x, y) {
+    for (let tile of grid) {
+        if (x >= tile.x && x <= tile.x + TILE_SIZE && y >= tile.y && y <= tile.y + TILE_SIZE) {
+            return tile;
+        }
+    }
+    return null;
+}
+
+canvas.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    updateMousePos(e);
+});
+canvas.addEventListener("mousemove", updateMousePos);
+window.addEventListener("mouseup", () => { isDragging = false; });
+
+canvas.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    isDragging = true;
+    updateMousePos(e.touches[0]);
+}, {passive: false});
+canvas.addEventListener("touchmove", (e) => {
+    e.preventDefault();
+    updateMousePos(e.touches[0]);
+}, {passive: false});
+window.addEventListener("touchend", () => { isDragging = false; });
+
+function updateMousePos(e) {
+    const rect = canvas.getBoundingClientRect();
+    mouseX = (e.clientX || e.pageX) - rect.left;
+    mouseY = (e.clientY || e.pageY) - rect.top;
+}
+
+function revealTile(tile, isPlayer) {
+    tile.cover = 0;
+    tile.revealed = true;
+    revealedCount++;
+    
+    if (tile.type !== "empty") {
+        if (isPlayer) {
+            playerScore++;
+            document.getElementById("score-you").innerText = "You: " + playerScore;
+            document.getElementById("score-you").className = "hud-text score-pop";
+            setTimeout(() => { document.getElementById("score-you").className = "hud-text"; }, 150);
+            createFloatingText(tile.x + TILE_SIZE/2, tile.y - 20, "+1 Bug!", "#81C784");
+            setSophieState("surprised", 1.5); // Oh wow, you found one!
+        } else {
+            sophieScore++;
+            document.getElementById("score-sophie").innerText = "Sophie: " + sophieScore;
+            document.getElementById("score-sophie").className = "hud-text score-pop";
+            setTimeout(() => { document.getElementById("score-sophie").className = "hud-text"; }, 150);
+            createFloatingText(tile.x + TILE_SIZE/2, tile.y - 20, "Found One!", "#4FC3F7");
+            setSophieState("cheer", 2.0); // Yay!
+        }
+        createParticles(tile.x + TILE_SIZE/2, tile.y + TILE_SIZE/2, "#FFD700", 20);
+    } else {
+        if (isPlayer) {
+            createFloatingText(tile.x + TILE_SIZE/2, tile.y - 20, "Empty...", "#BCAAA4");
+        } else {
+            setSophieState("surprised", 1.0); // Oh, nothing here.
+            createFloatingText(tile.x + TILE_SIZE/2, tile.y - 20, "Aw, dirt.", "#BCAAA4");
+        }
+    }
+    
+    if (revealedCount >= COLS * ROWS) {
+        setTimeout(endGame, 1500);
+    } else {
+        gameState = "WAIT";
+        setTimeout(() => {
+            if (gameState === "GAMEOVER") return;
+            if (isPlayer) {
+                gameState = "SOPHIE_TURN";
+                sophieTimer = 0.5; // Think for 0.5s before picking
+                showBanner("Sophie's Turn", 1000);
+            } else {
+                gameState = "PLAYER_TURN";
+                showBanner("Your Turn!", 1000);
+            }
+        }, 1500);
+    }
+}
+
+function endGame() {
+    gameState = "GAMEOVER";
+    document.getElementById("overlay").style.display = "flex";
+    const title = document.getElementById("title-text");
+    
+    if (playerScore > sophieScore) {
+        title.innerText = "You Win!";
+        title.style.color = "#81C784";
+        setSophieState("surprised", 99);
+    } else if (sophieScore > playerScore) {
+        title.innerText = "Sophie Wins!";
+        title.style.color = "#4FC3F7";
+        setSophieState("cheer", 99);
+    } else {
+        title.innerText = "It's a Tie!";
+        title.style.color = "#FFD700";
+        setSophieState("idle", 99);
+    }
+    
+    document.getElementById("desc-text").innerText = `You found ${playerScore} bugs. Sophie found ${sophieScore} bugs.`;
+    document.getElementById("start-btn").innerText = "Play Again";
+}
+
+function update(dt) {
+    if (gameState === "MENU" || gameState === "GAMEOVER") return;
+
+    if (sophie.stateTime > 0) {
+        sophie.stateTime -= dt;
+        if (sophie.stateTime <= 0) sophie.state = "idle";
+    }
+
+    sophie.wobble = Math.sin(performance.now() / 300) * 0.03;
+
+    if (gameState === "PLAYER_TURN") {
+        if (isDragging) {
+            const tile = getTileAtCoords(mouseX, mouseY);
+            if (tile && !tile.revealed) {
+                tile.cover -= dt * 2.5; // Takes ~0.4s of rubbing to reveal
+                createParticles(mouseX, mouseY, "#5D4037", 2); // Dirt particles
+                
+                if (tile.cover <= 0.2) {
+                    revealTile(tile, true);
+                    isDragging = false;
+                }
+            }
+        }
+    } 
+    else if (gameState === "SOPHIE_TURN") {
+        if (sophieTimer > 0) {
+            sophieTimer -= dt;
+            if (sophieTimer <= 0) {
+                // Pick a tile
+                const hiddenTiles = grid.filter(t => !t.revealed);
+                if (hiddenTiles.length > 0) {
+                    sophieTargetTile = hiddenTiles[Math.floor(Math.random() * hiddenTiles.length)];
+                    setSophieState("point", 2.0);
+                }
+            }
+        } else if (sophieTargetTile && !sophieTargetTile.revealed) {
+            // Sophie is "scratching" it
+            sophieTargetTile.cover -= dt * 1.5;
+            
+            // Random particles from the center of the tile
+            if (Math.random() > 0.5) {
+                createParticles(sophieTargetTile.x + TILE_SIZE/2, sophieTargetTile.y + TILE_SIZE/2, "#5D4037", 2);
+            }
+
+            if (sophieTargetTile.cover <= 0.2) {
+                revealTile(sophieTargetTile, false);
+                sophieTargetTile = null;
+            }
+        }
+    }
+
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        let ft = floatingTexts[i];
+        ft.y += ft.vy * dt;
+        ft.life -= dt * 1.5;
+        if (ft.life <= 0) floatingTexts.splice(i, 1);
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        let p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 800 * dt; // Gravity
+        p.life -= dt * 2;
+        if (p.life <= 0) particles.splice(i, 1);
+    }
+}
+
+// Procedural Art Functions
+function drawLadybug(ctx, x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#E63946";
+    ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI, true); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = "#1a1a1a"; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-20); ctx.stroke();
+    ctx.fillStyle = "#1a1a1a";
+    ctx.beginPath(); ctx.arc(-8, -8, 4, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(8, -12, 3, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(5, -5, 4, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 2, 10, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "white";
+    ctx.beginPath(); ctx.arc(-4, 4, 3, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(4, 4, 3, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "black";
+    ctx.beginPath(); ctx.arc(-4, 5, 1.5, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(4, 5, 1.5, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+}
+
+function drawButterfly(ctx, x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#4FC3F7"; ctx.strokeStyle = "#0288D1"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(-30, -30, -20, 30, 0, 10); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(30, -30, 20, 30, 0, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#37474F"; ctx.beginPath(); ctx.ellipse(0, 5, 4, 15, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+}
+
+function drawCaterpillar(ctx, x, y, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#A2D149"; ctx.strokeStyle = "#33691E"; ctx.lineWidth = 2;
+    for(let i=0; i<4; i++) {
+        ctx.beginPath(); ctx.arc(0, -i*15, 12, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    }
+    const headY = -45;
+    ctx.fillStyle = "white";
+    ctx.beginPath(); ctx.arc(-5, headY-3, 3, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(5, headY-3, 3, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "black";
+    ctx.beginPath(); ctx.arc(-5, headY-3, 1.5, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(5, headY-3, 1.5, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+}
+
+function drawImageUnsquished(ctx, img, x, y, targetHeight) {
+    if (!img || !img.complete || img.height === 0) return;
+    const aspect = img.width / img.height;
+    const w = targetHeight * aspect;
+    ctx.drawImage(img, x - w/2, y - targetHeight/2, w, targetHeight);
+}
+
+function draw() {
+    ctx.clearRect(0,0,canvas.width, canvas.height);
+    
+    // Background
+    ctx.fillStyle = "#3E2723"; // Deep soil background
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Procedural roots/rocks in BG
+    ctx.strokeStyle = "#4E342E";
+    ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(0, 100); ctx.bezierCurveTo(200, 150, 400, 50, 800, 200); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, 400); ctx.bezierCurveTo(300, 500, 600, 300, 800, 500); ctx.stroke();
+
+    // Draw Grid
+    grid.forEach(tile => {
+        // Tile Base (The hole)
+        ctx.fillStyle = "#2D1B15"; // Darker dirt hole
+        ctx.beginPath(); ctx.roundRect(tile.x, tile.y, TILE_SIZE, TILE_SIZE, 8); ctx.fill();
+        
+        // The hidden item
+        const centerX = tile.x + TILE_SIZE/2;
+        const centerY = tile.y + TILE_SIZE/2 + 10;
+        if (tile.type === "ladybug") drawLadybug(ctx, centerX, centerY, 1.2);
+        if (tile.type === "butterfly") drawButterfly(ctx, centerX, centerY, 1.2);
+        if (tile.type === "caterpillar") drawCaterpillar(ctx, centerX, centerY, 1.0);
+
+        // The Dirt Cover (Procedural Scratch-off)
+        if (tile.cover > 0) {
+            ctx.save();
+            ctx.beginPath(); ctx.roundRect(tile.x, tile.y, TILE_SIZE, TILE_SIZE, 8);
+            ctx.clip(); // Keep dirt inside the tile bounds
+
+            // We simulate the scratching by drawing shrinking overlapping circles 
+            // based on the cover percentage.
+            ctx.fillStyle = "#8D6E63"; // Top soil
+            
+            // Background fill representing remaining cover
+            ctx.globalAlpha = Math.min(1.0, tile.cover * 2); 
+            ctx.fillRect(tile.x, tile.y, TILE_SIZE, TILE_SIZE);
+            
+            // Procedural dirt clods
+            ctx.fillStyle = "#795548";
+            const clods = 12;
+            for(let i=0; i<clods; i++) {
+                const cx = tile.x + TILE_SIZE/2 + Math.sin(tile.scratchNoise * i) * (TILE_SIZE/2.5);
+                const cy = tile.y + TILE_SIZE/2 + Math.cos(tile.scratchNoise * i) * (TILE_SIZE/2.5);
+                const r = 10 + Math.abs(Math.sin(i * tile.scratchNoise)) * 15;
+                ctx.beginPath(); ctx.arc(cx, cy, r * tile.cover, 0, Math.PI*2); ctx.fill();
+            }
+
+            ctx.restore();
+            
+            // Draw a thick border so it looks like a distinct block
+            ctx.strokeStyle = "#5D4037";
+            ctx.lineWidth = 4;
+            ctx.globalAlpha = tile.cover;
+            ctx.beginPath(); ctx.roundRect(tile.x, tile.y, TILE_SIZE, TILE_SIZE, 8); ctx.stroke();
+            ctx.globalAlpha = 1.0;
+        }
+    });
+
+    // Draw Sophie
+    ctx.save();
+    ctx.translate(sophie.x, sophie.y);
+    ctx.rotate(sophie.wobble); 
+    
+    ctx.shadowColor = "rgba(0,0,0,0.5)";
+    ctx.shadowBlur = 15;
+    ctx.shadowOffsetY = 8;
+    
+    // Face her towards the grid (left)
+    ctx.scale(-1, 1);
+    
+    const spriteKey = "sophie_" + sophie.state;
+    if (assets[spriteKey] && assets[spriteKey].img && assets[spriteKey].img.complete) {
+        drawImageUnsquished(ctx, assets[spriteKey].img, 0, -sophie.targetHeight/2, sophie.targetHeight);
+    }
+    ctx.restore();
+
+    // Floating Text
+    floatingTexts.forEach(ft => {
+        ctx.globalAlpha = Math.max(0, ft.life);
+        ctx.fillStyle = ft.color;
+        ctx.font = "bold 34px Fredoka";
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 5;
+        ctx.strokeText(ft.text, ft.x, ft.y);
+        ctx.fillText(ft.text, ft.x, ft.y);
+    });
+    ctx.globalAlpha = 1.0;
+
+    // Particles
+    particles.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha = 1.0;
+}
+
+function gameLoop(timestamp) {
+    let dt = (timestamp - lastTime) / 1000;
+    if (dt > 0.1) dt = 0.1;
+    lastTime = timestamp;
+
+    update(dt);
+    draw();
+
+    requestAnimationFrame(gameLoop);
+}
+
+document.getElementById("start-btn").addEventListener("click", () => {
+    if (loadedCount < Object.keys(assets).length) {
+        document.getElementById("start-btn").innerText = "Loading...";
+        loadAssets(() => startGame());
+    } else {
+        startGame();
+    }
+});
+
+function startGame() {
+    document.getElementById("overlay").style.display = "none";
+    
+    initGrid();
+    playerScore = 0; sophieScore = 0; revealedCount = 0;
+    document.getElementById("score-you").innerText = "You: 0";
+    document.getElementById("score-sophie").innerText = "Sophie: 0";
+    
+    particles = []; floatingTexts = [];
+    
+    gameState = "PLAYER_TURN";
+    showBanner("Your Turn!", 1500);
+
+    lastTime = performance.now();
+    requestAnimationFrame(gameLoop);
+}
+</script>
+</body>
+</html>

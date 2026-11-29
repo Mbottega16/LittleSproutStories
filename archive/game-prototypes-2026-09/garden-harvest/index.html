@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Sprouts: Garden Harvest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background-color: #1a1a1a;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+        }
+        #game-container {
+            position: relative; width: 800px; height: 600px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+            border-radius: 12px; overflow: hidden;
+        }
+        canvas { display: block; }
+        #ui-layer {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            display: flex; flex-direction: column; justify-content: space-between;
+            padding: 24px; box-sizing: border-box;
+        }
+        .hud-text {
+            color: white; font-size: 38px; font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            text-shadow: 0px 4px 10px rgba(0,0,0,0.6), 0px 1px 3px rgba(0,0,0,0.8);
+            transition: transform 0.1s;
+        }
+        .top-hud { display: flex; justify-content: space-between; width: 100%; }
+        
+        #overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; pointer-events: auto;
+            backdrop-filter: blur(8px);
+        }
+        
+        h1 { font-family: 'Fredoka', sans-serif; font-size: 64px; margin-bottom: 5px; text-shadow: 0 5px 15px rgba(0,0,0,0.5); text-align: center; color: #ffeb3b; }
+        p { font-size: 26px; margin-bottom: 35px; text-shadow: 0 3px 8px rgba(0,0,0,0.5); text-align: center; font-weight: 600; color: #f0f0f0; }
+        
+        button {
+            padding: 16px 48px; font-size: 30px; font-family: 'Fredoka', sans-serif; font-weight: 600;
+            background: linear-gradient(180deg, #81c341 0%, #5d9e26 100%);
+            color: white; border: 4px solid #fff;
+            border-radius: 50px; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 2px 5px rgba(255,255,255,0.4);
+            transition: all 0.15s; margin: 5px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        button:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0,0,0,0.5), inset 0 2px 5px rgba(255,255,255,0.5); }
+        button:active { transform: translateY(2px); box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+        
+        .leaderboard {
+            background: rgba(255,255,255,0.1); padding: 15px 35px; border-radius: 20px;
+            margin-bottom: 25px; font-size: 24px; font-weight: 700; text-align: center;
+            border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .score-pop { transform: scale(1.2); color: #ffeb3b; }
+        .score-bad { transform: scale(1.1); color: #ff5252; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <div id="ui-layer">
+        <div class="top-hud">
+            <div id="score-display" class="hud-text">Score: 0</div>
+            <div id="time-display" class="hud-text">Time: 60</div>
+        </div>
+    </div>
+    <div id="overlay">
+        <h1 id="title-text">Garden Harvest</h1>
+        <p id="desc-text">Help Maya catch healthy food!<br>Avoid the sour, wrinkly green tomatoes!</p>
+        <div class="leaderboard" id="leaderboard">
+            Best Score: <span id="high-score">0</span>
+        </div>
+        <button id="start-btn">Play Now</button>
+    </div>
+</div>
+
+<script>
+const assets = {
+    bg: { src: "assets/garden_harvest_bg.jpg", img: null, transparent: false },
+    // BIG FIX: Maya's sprites are already transparent PNGs. Processing them was destroying their clean edges!
+    maya_idle: { src: "assets/maya_idle.png", img: null, transparent: false },
+    maya_transition: { src: "assets/maya_transition.png", img: null, transparent: false },
+    maya_walk: { src: "assets/maya_walk.png", img: null, transparent: false },
+    maya_run: { src: "assets/maya_run.png", img: null, transparent: false },
+    maya_skid: { src: "assets/maya_skid.png", img: null, transparent: false },
+    
+    // Generated JPGs still need background removal
+    item1: { src: "assets/garden_harvest_item1.jpg", img: null, transparent: true },
+    item2: { src: "assets/garden_harvest_item2.jpg", img: null, transparent: true },
+    bad: { src: "assets/garden_harvest_bad.jpg", img: null, transparent: true }
+};
+
+function removeWhiteBackground(img) {
+    const canvas = document.createElement("canvas");
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0);
+    
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imageData.data;
+    
+    const isWhiteIsh = (r, g, b, a) => (r > 220 && g > 220 && b > 220 && a > 0);
+    const visited = new Uint8Array(canvas.width * canvas.height);
+    const stack = [];
+    
+    for (let x = 0; x < canvas.width; x++) { stack.push([x, 0]); stack.push([x, canvas.height - 1]); }
+    for (let y = 0; y < canvas.height; y++) { stack.push([0, y]); stack.push([canvas.width - 1, y]); }
+    
+    while (stack.length > 0) {
+        const [x, y] = stack.pop();
+        if (x < 0 || x >= canvas.width || y < 0 || y >= canvas.height) continue;
+        
+        const pId = y * canvas.width + x;
+        if (visited[pId]) continue;
+        
+        const idx = pId * 4;
+        if (isWhiteIsh(data[idx], data[idx+1], data[idx+2], data[idx+3])) {
+            visited[pId] = 1;
+            data[idx+3] = 0; 
+            stack.push([x+1, y]); stack.push([x-1, y]);
+            stack.push([x, y+1]); stack.push([x, y-1]);
+        }
+    }
+    
+    // Simple 1px erode to soften the jagged edge left by flood fill
+    const erodedData = new Uint8ClampedArray(data);
+    for (let y = 1; y < canvas.height - 1; y++) {
+        for (let x = 1; x < canvas.width - 1; x++) {
+            const idx = (y * canvas.width + x) * 4;
+            if (data[idx+3] > 0) {
+                // Check neighbors
+                if (data[((y-1)*canvas.width+x)*4+3] === 0 || data[((y+1)*canvas.width+x)*4+3] === 0 ||
+                    data[(y*canvas.width+(x-1))*4+3] === 0 || data[(y*canvas.width+(x+1))*4+3] === 0) {
+                    erodedData[idx+3] = 128; // semi-transparent edge
+                }
+            }
+        }
+    }
+    imageData.data.set(erodedData);
+    
+    ctx.putImageData(imageData, 0, 0);
+    const newImg = new Image();
+    newImg.src = canvas.toDataURL("image/png");
+    return newImg;
+}
+
+let loadedCount = 0;
+const totalAssets = Object.keys(assets).length;
+
+function loadAssets(onComplete) {
+    for (let key in assets) {
+        const img = new Image();
+        img.onload = () => {
+            if (assets[key].transparent) {
+                assets[key].img = removeWhiteBackground(img);
+            } else {
+                assets[key].img = img;
+            }
+            loadedCount++;
+            if (loadedCount === totalAssets) {
+                setTimeout(onComplete, 200); 
+            }
+        };
+        img.onerror = () => {
+            console.warn("Failed to load", assets[key].src);
+            loadedCount++;
+            if (loadedCount === totalAssets) setTimeout(onComplete, 200);
+        };
+        img.src = assets[key].src + "?v=" + Date.now(); 
+    }
+}
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = true;
+ctx.imageSmoothingQuality = 'high';
+
+let gameState = "MENU"; 
+let score = 0;
+let timeLeft = 60;
+let lastTime = 0;
+let timeAccumulator = 0;
+
+let highScore = localStorage.getItem("gardenHighScore") || 0;
+document.getElementById("high-score").innerText = highScore;
+
+// Full Physics Player Model
+const player = {
+    x: 400, y: 460,
+    vx: 0,
+    targetHeight: 180, 
+    scale: 1, bounceTime: 0,
+    wobble: 0, runCycle: 0,
+    facing: 1,
+    targetX: 400,
+    isMouseDriving: false,
+    animState: "idle",
+    stateLock: 0, squashTime: 0
+};
+
+const accel = 1800;
+const friction = 1400;
+const maxSpeed = 700;
+
+let items = [];
+let spawnTimer = 0;
+let spawnRate = 1200;
+
+let particles = [];
+let floatingTexts = []; // New juice feature!
+let grassBlades = [];
+let bugs = [];
+
+// Screen Shake variables
+let shakeTime = 0;
+let shakeMag = 0;
+
+for(let i=0; i<18; i++) {
+    grassBlades.push({
+        x: Math.random() * canvas.width,
+        y: 560 + Math.random() * 30,
+        scale: 0.6 + Math.random() * 0.5,
+        bend: 0
+    });
+}
+for(let i=0; i<6; i++) {
+    bugs.push({
+        x: Math.random() * canvas.width,
+        y: 570 + Math.random() * 20,
+        vx: (Math.random()-0.5) * 50,
+        targetScale: 0.8 + Math.random() * 0.4,
+        facing: 1
+    });
+}
+
+const keys = {};
+window.addEventListener("keydown", e => { keys[e.code] = true; player.isMouseDriving = false; });
+window.addEventListener("keyup", e => keys[e.code] = false);
+
+canvas.addEventListener("mousedown", e => { 
+    player.targetX = e.clientX - canvas.getBoundingClientRect().left; 
+    player.isMouseDriving = true;
+});
+canvas.addEventListener("touchstart", e => {
+    e.preventDefault();
+    player.targetX = e.touches[0].clientX - canvas.getBoundingClientRect().left;
+    player.isMouseDriving = true;
+}, {passive: false});
+
+function spawnItem() {
+    const rand = Math.random();
+    let type = "item1";
+    if (rand > 0.7) type = "bad";
+    else if (rand > 0.35) type = "item2";
+
+    items.push({
+        x: Math.random() * (canvas.width - 100) + 50,
+        y: -50, targetSize: type==="bad"?80:65, 
+        speed: 150 + Math.random() * 150 + (60 - timeLeft)*3.0, 
+        type: type,
+        rotation: 0, rotSpeed: (Math.random() - 0.5) * 4,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 30 + Math.random() * 50 // New juice: falling objects drift like leaves
+    });
+}
+
+function createParticles(x, y, color) {
+    for(let i=0; i<25; i++) {
+        particles.push({
+            x: x, y: y,
+            vx: (Math.random() - 0.5) * 600, vy: (Math.random() - 1) * 600,
+            life: 1.0, color: color, size: Math.random() * 10 + 4
+        });
+    }
+}
+
+function createFloatingText(x, y, text, color) {
+    floatingTexts.push({
+        x: x, y: y, text: text, color: color, life: 1.0, vy: -60
+    });
+}
+
+function triggerShake(magnitude, duration) {
+    shakeMag = magnitude;
+    shakeTime = duration;
+}
+
+function updateScoreUI(amount) {
+    const sd = document.getElementById("score-display");
+    sd.innerText = "Score: " + score;
+    sd.className = "hud-text " + (amount > 0 ? "score-pop" : "score-bad");
+    setTimeout(() => { sd.className = "hud-text"; }, 150);
+}
+
+function endGame() {
+    gameState = "GAMEOVER";
+    document.getElementById("overlay").style.display = "flex";
+    document.getElementById("title-text").innerText = "Time's Up!";
+    document.getElementById("desc-text").innerText = "You harvested a score of " + score + "!";
+    document.getElementById("start-btn").innerText = "Play Again";
+    if (score > highScore) {
+        highScore = score;
+        localStorage.setItem("gardenHighScore", highScore);
+        document.getElementById("high-score").innerText = highScore;
+        document.getElementById("title-text").innerText = "New High Score!";
+    }
+}
+
+function update(dt) {
+    if (gameState !== "PLAYING") return;
+
+    if (shakeTime > 0) shakeTime -= dt;
+
+    timeAccumulator += dt;
+    if (timeAccumulator >= 1.0) {
+        timeLeft--;
+        timeAccumulator = 0;
+        document.getElementById("time-display").innerText = "Time: " + timeLeft;
+        if (timeLeft <= 0) endGame();
+    }
+
+    let directionInput = 0;
+    let isMoving = false;
+    
+    if (player.isMouseDriving) {
+        if (Math.abs(player.targetX - player.x) > 20) {
+            directionInput = player.targetX > player.x ? 1 : -1;
+            isMoving = true;
+        } else {
+            player.isMouseDriving = false;
+        }
+    } else {
+        if (keys["ArrowLeft"]) { directionInput = -1; isMoving = true; }
+        if (keys["ArrowRight"]) { directionInput = 1; isMoving = true; }
+    }
+
+    if (isMoving) {
+        player.vx += directionInput * accel * dt;
+    } else {
+        if (player.vx > 0) player.vx = Math.max(0, player.vx - friction * dt);
+        if (player.vx < 0) player.vx = Math.min(0, player.vx + friction * dt);
+    }
+
+    if (player.vx > maxSpeed) player.vx = maxSpeed;
+    if (player.vx < -maxSpeed) player.vx = -maxSpeed;
+
+    player.x += player.vx * dt;
+    const approxWidth = player.targetHeight * 0.8; 
+    
+    if (player.x < approxWidth/2) { player.x = approxWidth/2; player.vx = 0; }
+    if (player.x > canvas.width - approxWidth/2) { player.x = canvas.width - approxWidth/2; player.vx = 0; }
+
+    const speed = Math.abs(player.vx);
+    
+    if (speed > 5) {
+        player.facing = player.vx > 0 ? 1 : -1;
+    }
+
+    let targetState = "idle";
+    const isSkidding = (speed > 250) && (!isMoving || (directionInput !== 0 && directionInput !== player.facing));
+
+    if (isSkidding) {
+        targetState = "skid";
+    } else if (speed > 450) {
+        targetState = "run";
+    } else if (speed > 100) {
+        targetState = "walk";
+    } else if (speed > 10) {
+        targetState = "transition"; 
+    }
+
+    if (targetState !== player.animState) {
+        if (player.stateLock <= 0 || targetState === "skid") {
+            player.animState = targetState;
+            player.stateLock = 0.12; 
+            player.squashTime = 0.15; 
+        }
+    }
+    
+    if (player.stateLock > 0) player.stateLock -= dt;
+    if (player.squashTime > 0) player.squashTime -= dt;
+
+    player.runCycle += dt * (speed * 0.015);
+    
+    if (player.animState === "run") {
+        player.wobble = Math.sin(player.runCycle) * 0.2;
+    } else if (player.animState === "walk" || player.animState === "transition") {
+        player.wobble = Math.sin(player.runCycle) * 0.1;
+    } else if (player.animState === "skid") {
+        player.wobble = player.facing * -0.15; 
+    } else {
+        player.wobble *= 0.8;
+    }
+
+    grassBlades.forEach(grass => {
+        const dist = player.x - grass.x;
+        if (Math.abs(dist) < 100) {
+            grass.bend = (dist < 0 ? -1 : 1) * (1 - Math.abs(dist)/100) * 0.4;
+        } else {
+            grass.bend *= 0.9; 
+        }
+    });
+
+    bugs.forEach(bug => {
+        const dist = player.x - bug.x;
+        if (Math.abs(dist) < 150) { bug.vx = (dist < 0 ? 1 : -1) * 250; }
+        bug.x += bug.vx * dt;
+        bug.vx *= 0.95;
+        if(Math.abs(bug.vx) < 10) { if(Math.random() > 0.98) bug.vx = (Math.random()-0.5) * 80; }
+        if (bug.vx > 2) bug.facing = 1; else if (bug.vx < -2) bug.facing = -1;
+        if(bug.x > canvas.width + 20) bug.x = -20;
+        if(bug.x < -20) bug.x = canvas.width + 20;
+    });
+
+    if (player.bounceTime > 0) {
+        player.bounceTime -= dt;
+        player.scale = 1 + Math.sin(player.bounceTime * 20) * 0.25;
+    } else { player.scale = 1; }
+
+    spawnTimer -= dt * 1000;
+    if (spawnTimer <= 0) {
+        spawnItem();
+        spawnTimer = spawnRate;
+        spawnRate = Math.max(350, spawnRate - 20);
+    }
+
+    for (let i = items.length - 1; i >= 0; i--) {
+        let item = items[i];
+        item.y += item.speed * dt;
+        
+        // Premium Juice: Swaying horizontal movement
+        item.swayPhase += dt * 3;
+        item.x += Math.sin(item.swayPhase) * item.swaySpeed * dt;
+        
+        item.rotation += item.rotSpeed * dt;
+
+        const dx = player.x - item.x;
+        const dy = player.y - item.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        
+        if (dist < (approxWidth/2 + item.targetSize/2) * 0.5) {
+            if (item.type === "bad") {
+                score = Math.max(0, score - 20); 
+                player.bounceTime = 0.5;
+                createParticles(item.x, item.y, "#8cb441"); 
+                createFloatingText(item.x, item.y, "-20", "#ff5252");
+                triggerShake(15, 0.3); // Screen shake on hit!
+                updateScoreUI(-20);
+            } else {
+                score += 10;
+                player.bounceTime = 0.3;
+                createParticles(item.x, item.y, item.type === "item1" ? "#FFD700" : "#FF4500");
+                createFloatingText(item.x, item.y, "+10", "#81c341");
+                updateScoreUI(10);
+            }
+            items.splice(i, 1);
+            continue;
+        }
+
+        if (item.y > canvas.height + 50) items.splice(i, 1);
+    }
+
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        let ft = floatingTexts[i];
+        ft.y += ft.vy * dt;
+        ft.life -= dt * 1.5;
+        if (ft.life <= 0) floatingTexts.splice(i, 1);
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        let p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if(p.color !== "rgba(150, 130, 90, 0.7)") p.vy += 1200 * dt; 
+        p.life -= dt * 2;
+        if (p.life <= 0) particles.splice(i, 1);
+    }
+}
+
+function drawEllipse(ctx, x, y, rx, ry) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI*2);
+    ctx.fill();
+}
+
+function drawGrassClump(ctx, x, y, bend, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.transform(1, 0, bend, 1, 0, 0); 
+    
+    const blades = [
+        { cx: -15, cy: -20, ex: -30, ey: -45 },
+        { cx: -5, cy: -30, ex: -10, ey: -60 },
+        { cx: 5, cy: -35, ex: 15, ey: -55 },
+        { cx: 15, cy: -20, ex: 30, ey: -40 }
+    ];
+    
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#385e22"; 
+    ctx.fillStyle = "#81c341"; 
+    
+    for (let b of blades) {
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(b.cx, b.cy, b.ex, b.ey);
+        ctx.quadraticCurveTo(b.cx + 5, b.cy + 5, 8, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+    }
+    ctx.restore();
+}
+
+function drawBug(ctx, x, y, facing, scale) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale * facing, scale);
+    
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#2c1b1b"; 
+    
+    ctx.beginPath();
+    ctx.moveTo(-8, 3); ctx.lineTo(-12, 10);
+    ctx.moveTo(0, 4); ctx.lineTo(0, 12);
+    ctx.moveTo(8, 3); ctx.lineTo(12, 10);
+    ctx.stroke();
+
+    ctx.fillStyle = "#e63946";
+    ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI, true); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    
+    ctx.fillStyle = "#1d3557";
+    ctx.beginPath(); ctx.arc(10, -2, 5, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = "#1d3557";
+    ctx.beginPath(); ctx.arc(-4, -4, 2, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(2, -7, 2, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(5, -2, 1.5, 0, Math.PI*2); ctx.fill();
+    
+    ctx.restore();
+}
+
+function drawImageUnsquished(ctx, img, x, y, targetHeight) {
+    if (!img || !img.complete || img.height === 0) return;
+    const aspect = img.width / img.height;
+    const w = targetHeight * aspect;
+    ctx.drawImage(img, x - w/2, y - targetHeight/2, w, targetHeight);
+}
+
+function draw() {
+    ctx.save();
+    
+    // Apply Screen Shake
+    if (shakeTime > 0) {
+        const dx = (Math.random() - 0.5) * shakeMag;
+        const dy = (Math.random() - 0.5) * shakeMag;
+        ctx.translate(dx, dy);
+    }
+
+    ctx.clearRect(0,0,canvas.width, canvas.height);
+    
+    if (assets.bg.img) {
+        ctx.drawImage(assets.bg.img, 0, 0, canvas.width, canvas.height);
+    }
+
+    // Draw Ground Cast Shadows
+    ctx.fillStyle = "rgba(44, 74, 27, 0.4)"; 
+    ctx.globalCompositeOperation = "multiply";
+    bugs.forEach(bug => drawEllipse(ctx, bug.x, bug.y + 8, 12 * bug.targetScale, 4 * bug.targetScale));
+    items.forEach(item => drawEllipse(ctx, item.x, item.y + item.targetSize/2 - 5, item.targetSize/2, item.targetSize/6));
+    drawEllipse(ctx, player.x, player.y + player.targetHeight/2 - 8, player.targetHeight/3, player.targetHeight/10);
+    ctx.globalCompositeOperation = "source-over";
+
+    // Grass & Bugs
+    grassBlades.forEach(grass => drawGrassClump(ctx, grass.x, grass.y, grass.bend, grass.scale));
+    bugs.forEach(bug => drawBug(ctx, bug.x, bug.y, bug.facing, bug.targetScale));
+
+    // Items
+    items.forEach(item => {
+        ctx.save();
+        ctx.translate(item.x, item.y);
+        ctx.rotate(item.rotation);
+        
+        ctx.shadowColor = "rgba(0,0,0,0.5)";
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 6;
+        
+        if (assets[item.type] && assets[item.type].img && assets[item.type].img.complete) {
+            drawImageUnsquished(ctx, assets[item.type].img, 0, 0, item.targetSize);
+        } else {
+            ctx.fillStyle = item.type === "bad" ? "purple" : (item.type === "item1" ? "yellow" : "red");
+            ctx.beginPath(); ctx.arc(0, 0, item.targetSize/2, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
+    });
+
+    // Player
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.rotate(player.wobble); 
+    
+    let sx = 1.0; let sy = 1.0;
+    if (player.squashTime > 0) {
+        const progress = 1 - (player.squashTime / 0.15); 
+        const bounce = Math.sin(progress * Math.PI); 
+        sx = 1.0 + bounce * 0.15; 
+        sy = 1.0 - bounce * 0.15; 
+    }
+    
+    ctx.scale(player.scale * player.facing * sx, (1/player.scale) * sy);
+    
+    ctx.shadowColor = "rgba(0,0,0,0.3)";
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 5;
+    ctx.shadowOffsetX = -4 * player.facing;
+    
+    const spriteKey = "maya_" + (player.animState || "idle");
+    if (assets[spriteKey] && assets[spriteKey].img && assets[spriteKey].img.complete) {
+        drawImageUnsquished(ctx, assets[spriteKey].img, 0, 0, player.targetHeight);
+    }
+    ctx.restore();
+
+    // Floating Text
+    floatingTexts.forEach(ft => {
+        ctx.globalAlpha = Math.max(0, ft.life);
+        ctx.fillStyle = ft.color;
+        ctx.font = "bold 38px Fredoka";
+        ctx.textAlign = "center";
+        
+        // Text stroke for readability
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 4;
+        ctx.strokeText(ft.text, ft.x, ft.y);
+        ctx.fillText(ft.text, ft.x, ft.y);
+    });
+    ctx.globalAlpha = 1.0;
+
+    // Particles
+    particles.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha = 1.0;
+
+    // Premium Vignette Lighting Overlay
+    const gradient = ctx.createRadialGradient(canvas.width/2, canvas.height/2, canvas.width * 0.3, canvas.width/2, canvas.height/2, canvas.width * 0.8);
+    gradient.addColorStop(0, "rgba(0,0,0,0)");
+    gradient.addColorStop(1, "rgba(0,0,0,0.4)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.restore(); // Restore from Screen Shake translate
+}
+
+function gameLoop(timestamp) {
+    let dt = (timestamp - lastTime) / 1000;
+    if (dt > 0.1) dt = 0.1;
+    lastTime = timestamp;
+
+    update(dt);
+    draw();
+
+    requestAnimationFrame(gameLoop);
+}
+
+document.getElementById("start-btn").addEventListener("click", () => {
+    if (loadedCount < totalAssets) {
+        document.getElementById("start-btn").innerText = "Loading assets...";
+        loadAssets(() => startGame());
+    } else {
+        startGame();
+    }
+});
+
+function startGame() {
+    document.getElementById("overlay").style.display = "none";
+    gameState = "PLAYING";
+    score = 0; timeLeft = 60; timeAccumulator = 0;
+    items = []; particles = []; floatingTexts = []; spawnRate = 1200;
+    player.vx = 0; player.x = canvas.width / 2;
+    document.getElementById("score-display").innerText = "Score: 0";
+    document.getElementById("time-display").innerText = "Time: 60";
+    lastTime = performance.now();
+    requestAnimationFrame(gameLoop);
+}
+</script>
+</body>
+</html>
