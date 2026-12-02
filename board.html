@@ -130,20 +130,13 @@
 
   :focus-visible { outline:3px solid var(--sky-deep); outline-offset:3px; border-radius:6px; }
 </style>
+<link rel="stylesheet" href="brand.css">
 </head>
 <body>
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="index.html" class="logo">
-      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M20 36 C20 26 20 20 20 16" stroke="#3C7A52" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M20 22 C14 22 9 18 8 11 C16 11 20 15 20 22 Z" fill="#5BA672"/>
-        <path d="M20 18 C26 17 31 12 31 6 C24 6 20 11 20 18 Z" fill="#7CC68E"/>
-        <circle cx="20" cy="37" r="2.2" fill="#E1A400"/>
-      </svg>
-      LittleSprout
-    </a>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-sprout.webp" alt="" width="56" height="56"><span>LittleSprout</span></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html#library">Books</a>
       <a href="shop.html">Shop</a>
@@ -169,7 +162,6 @@
 
 <header class="head">
   <div class="wrap">
-    <span class="eyebrow">📌 Community board</span>
     <h1>What's happening</h1>
     <p>Events, articles, and groups shared by LittleSprout families &mdash; every post is reviewed before it appears here.</p>
   </div>
@@ -329,7 +321,7 @@
     submitApp.innerHTML = '';
     submitApp.appendChild(el(`
       <div class="card confirm">
-        <div class="confirm-icon" aria-hidden="true">📝</div>
+        <div class="confirm-icon" aria-hidden="true"><img src="assets/logo-sprout.webp" alt=""></div>
         <h2>Thanks!</h2>
         <p>Your post is waiting for review and will appear on the board once approved.</p>
         <button class="btn btn-ghost" id="postAnotherBtn" type="button">Share something else</button>

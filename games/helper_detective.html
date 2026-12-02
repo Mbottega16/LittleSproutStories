@@ -51,9 +51,10 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .play{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center}
 @media(max-width:680px){.play{grid-template-columns:1fr}}
 .buddy{text-align:center}
-.buddy img{width:100%;max-width:180px;height:220px;object-fit:contain}
+.buddy img{width:100%;max-width:180px;height:220px;object-fit:contain;animation:lookSway 3.4s ease-in-out infinite}
 .buddy b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--sprout-deep);font-size:17px}
 .buddy.cheer img{animation:hop .5s ease-in-out 2}
+@keyframes lookSway{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 @keyframes hop{50%{transform:translateY(-16px)}}
 .case{border:2px dashed var(--paper-line);border-radius:18px;padding:16px;margin-bottom:16px;background:var(--cream-deep)}
 .case-photo{width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:10px;background:var(--paper-line)}
@@ -92,10 +93,10 @@ body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .hint,body.ea
  </div>
 </div>
 <script>
-const SPRITES = {"maya_pointing": "../assets/sprites/maya_happy_pointing.png", "maya_jumping": "../assets/sprites/maya_happy_jumping.png",
- "marcus_pointing": "../assets/sprites/marcus_happy_pointing.png", "marcus_jumping": "../assets/sprites/marcus_happy_jumping.png",
- "sophie_pointing": "../assets/sprites/sophie_happy_pointing.png", "sophie_jumping": "../assets/sprites/sophie_happy_jumping.png",
- "james_pointing": "../assets/sprites/james_happy_pointing.png", "james_jumping": "../assets/sprites/james_happy_jumping.png"};
+const SPRITES = {"maya_looking": "../assets/sprites/maya_happy_looking.png", "maya_jumping": "../assets/sprites/maya_happy_jumping.png", "maya_neutral_looking": "../assets/sprites/maya_neutral_looking.png",
+ "marcus_looking": "../assets/sprites/marcus_happy_looking.png", "marcus_jumping": "../assets/sprites/marcus_happy_jumping.png", "marcus_neutral_looking": "../assets/sprites/marcus_neutral_looking.png",
+ "sophie_looking": "../assets/sprites/sophie_happy_looking.png", "sophie_jumping": "../assets/sprites/sophie_happy_jumping.png", "sophie_neutral_looking": "../assets/sprites/sophie_neutral_looking.png",
+ "james_looking": "../assets/sprites/james_happy_looking.png", "james_jumping": "../assets/sprites/james_happy_jumping.png", "james_neutral_looking": "../assets/sprites/james_neutral_looking.png"};
 const CHARS=[["maya","Maya"],["marcus","Marcus"],["sophie","Sophie"],["james","James"]];
 // Every helper's real name, job, and location -- pulled from the books'
 // own specs (each book's actual text_a lines), not invented.
@@ -117,7 +118,7 @@ function bg(place){return '../assets/backgrounds/'+place+'.jpg';}
 const caseEl=document.getElementById('case'),qEl=document.getElementById('q'),optsEl=document.getElementById('opts'),
  hintEl=document.getElementById('hint'),streakEl=document.getElementById('streak'),
  buddyEl=document.getElementById('buddy'),starEl=document.getElementById('stars');
-let stars=0,buddy,streak=0,lock=false,current,mode,correctIdx;
+let stars=0,buddy,streak=0,lock=false,current,mode,correctIdx,oopsTimer=null;
 
 function say(t,r){try{const u=new SpeechSynthesisUtterance(t);u.rate=r||.85;u.pitch=1.05;speechSynthesis.speak(u);}catch(e){}}
 function drawStars(){starEl.textContent="⭐".repeat(Math.min(stars,10));}
@@ -129,9 +130,10 @@ function setBuddy(pose,cheer){
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
 
 function newRound(){
+ clearTimeout(oopsTimer);
  lock=false;
  buddy=CHARS[Math.floor(Math.random()*CHARS.length)];
- setBuddy('pointing',false);
+ setBuddy('looking',false);
  current=HELPERS[Math.floor(Math.random()*HELPERS.length)];
  mode = Math.random()<0.5 ? 'whoWorksHere' : 'whereDoTheyWork';
 
@@ -164,6 +166,7 @@ function newRound(){
 function guess(btn,i){
  if(lock)return;
  if(i===correctIdx){
+  clearTimeout(oopsTimer);
   lock=true; btn.classList.add('right');
   stars=Math.min(10,stars+1); streak++; drawStars(); drawStreak(); saveGameStars(stars); sfxSuccess();
   if(stars%5===0)confettiBurst();
@@ -174,6 +177,9 @@ function guess(btn,i){
  } else {
   streak=0; drawStreak();
   btn.classList.add('wrong'); sfxOops();
+  setBuddy('neutral_looking',false);
+  clearTimeout(oopsTimer);
+  oopsTimer=setTimeout(function(){ if(!lock) setBuddy('looking',false); },700);
   hintEl.textContent='Not quite — try another.';
   setTimeout(()=>btn.classList.remove('wrong'),700);
  }

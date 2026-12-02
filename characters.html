@@ -110,20 +110,13 @@
   :focus-visible { outline: 3px solid var(--sky-deep); outline-offset: 2px; border-radius: 6px; }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
 </style>
+<link rel="stylesheet" href="brand.css">
 </head>
 <body>
 
 <nav class="nav">
   <div class="wrap nav-inner">
-    <a href="index.html" class="logo">
-      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M20 36 C20 26 20 20 20 16" stroke="#3C7A52" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M20 22 C14 22 9 18 8 11 C16 11 20 15 20 22 Z" fill="#5BA672"/>
-        <path d="M20 18 C26 17 31 12 31 6 C24 6 20 11 20 18 Z" fill="#7CC68E"/>
-        <circle cx="20" cy="37" r="2.2" fill="#E1A400"/>
-      </svg>
-      LittleSprout
-    </a>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-sprout.webp" alt="" width="56" height="56"><span>LittleSprout</span></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html#library">Books</a>
       <a href="index.html#games">Games</a>
@@ -145,12 +138,11 @@
 </nav>
 
 <div class="wrap a11y-bar">
-  <button type="button" id="muteBtn" onclick="toggleMute()" aria-pressed="false" title="Sound on/off">&#128266; Sound</button>
+  <button type="button" id="muteBtn" onclick="toggleMute()" aria-pressed="false" title="Sound on/off">Sound: on</button>
 </div>
 
 <header class="page-hero">
   <div class="wrap">
-    <span class="eyebrow">&#127807; Meet the Friends</span>
     <h1>Four friends, lots of feelings</h1>
     <p>Maya, Marcus, Sophie, and James explore their community together &mdash; and every story gives them a new big feeling to practice naming.</p>
   </div>
@@ -322,11 +314,11 @@ function sfxPop() { tone(520, .12, 'sine', .12); }
 function toggleMute() {
   var d = loadProgress(); d.muted = !d.muted; saveProgress(d);
   var b = document.getElementById('muteBtn');
-  b.innerHTML = d.muted ? '&#128263; Sound' : '&#128266; Sound';
+  b.textContent = d.muted ? 'Sound: off' : 'Sound: on';
   b.setAttribute('aria-pressed', d.muted ? 'true' : 'false');
 }
 if (loadProgress().muted) {
-  document.getElementById('muteBtn').innerHTML = '&#128263; Sound';
+  document.getElementById('muteBtn').innerHTML = 'Sound: off';
   document.getElementById('muteBtn').setAttribute('aria-pressed','true');
 }
 

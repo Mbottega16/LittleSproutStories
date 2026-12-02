@@ -1,0 +1,41 @@
+/* Shared look for the pages around the home page. Each page links this after its
+   own <style>, so these rules win. index.html carries the same ideas itself.
+   The idea: one watercolor logo, content straight on the paper, no floating
+   boxes, no label pills, no stripes. */
+
+.nav { background: #FBF6EC; backdrop-filter: none; }
+.nav-inner { min-height: 84px; }
+a.logo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 31px; line-height: 1; color: #2C5C3D; text-decoration: none; }
+a.logo .logo-mark { width: 56px; height: 56px; }
+.confirm-icon img { width: 84px; height: 84px; }
+
+.a11y-bar { justify-content: flex-end; }
+.a11y-bar button,
+.a11y-bar button[aria-pressed="true"] { background: none; border: 0; border-radius: 0; padding: 4px 0; text-decoration: underline; color: #4F5842; }
+.a11y-bar button[aria-pressed="true"] { color: #35704A; }
+
+.card, .card:hover, .nook-item, .nook-item:hover { background: transparent; border: 0; border-top: 2px solid #E2D5B9; border-radius: 0; box-shadow: none; transform: none; padding-left: 0; padding-right: 0; }
+.card-body { padding: 14px 0 0; }
+.note, .callout { background: transparent; border: 0; border-top: 2px solid #E2D5B9; border-radius: 0; padding: 14px 0 0; }
+.placeholder { background: transparent; border-top: 2px solid #E1A400; }
+.grants-cta { background: transparent; border: 0; padding: 0; text-align: left; }
+
+.footer { background: #F3EAD6; color: #36402C; border-top: 1px solid #E2D5B9; }
+.footer a { color: #4F5842; }
+.footer a:hover { color: #35704A; text-decoration: underline; }
+
+/* characters: friends and their feelings stand on the page itself */
+.friend-portrait { background: transparent; border: 0; border-radius: 0; padding: 0; }
+.mood, .mood:hover { background: transparent; border: 0; border-radius: 0; box-shadow: none; transform: none; }
+
+/* Book Nook list and privacy summary */
+ul.plain li { background: transparent; border: 0; border-top: 1px solid #E2D5B9; border-radius: 0; box-shadow: none; padding: 14px 0; }
+.summary { background: transparent; border: 0; border-top: 2px solid #E2D5B9; border-bottom: 2px solid #E2D5B9; border-radius: 0; padding: 22px 0; }
+
+/* the logo keeps a paper circle where it sits on dark green */
+.emblem img { background: #FBF6EC; border-radius: 50%; padding: 8px; width: 88px; height: 88px; }
+
+@media (max-width: 620px) {
+  a.logo { font-size: 27px; }
+  a.logo .logo-mark { width: 46px; height: 46px; }
+}

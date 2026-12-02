@@ -63,18 +63,17 @@
     .nav-toggle { display: block; }
   }
   .page-hero { padding: 56px 0 36px; text-align: center; }
-  .page-hero .eyebrow { display: inline-block; background: var(--sky); color: var(--sky-deep); font-weight: 800; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; padding: 7px 16px; border-radius: 50px; margin-bottom: 18px; }
   .page-hero h1 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 14px; }
   .page-hero p { font-size: 17px; color: var(--bark-soft); font-weight: 600; max-width: 640px; margin: 0 auto; }
   .section { padding: 46px 0; }
   .section h2 { font-size: 24px; margin-bottom: 8px; }
   .section > .wrap > p.lede { color: var(--bark-soft); font-weight: 600; margin-bottom: 24px; max-width: 720px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .card { background: #fff; border: 1px solid var(--paper-line); border-radius: 16px; padding: 20px; box-shadow: 0 4px 14px rgba(54,64,44,0.06); }
-  .card h3 { font-size: 16.5px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-  .card p { font-size: 13.5px; color: var(--bark-soft); font-weight: 600; margin-bottom: 10px; }
-  .card a.go { font-size: 13px; font-weight: 800; color: var(--sprout-dark); text-decoration: none; }
-  .card a.go:hover { text-decoration: underline; }
+  .nook-item { padding: 14px 0 0; border-top: 2px solid var(--paper-line); }
+  .nook-item h3 { font-size: 16.5px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .nook-item p { font-size: 13.5px; color: var(--bark-soft); font-weight: 600; margin-bottom: 10px; }
+  .nook-item a.go { font-size: 13px; font-weight: 800; color: var(--sprout-dark); text-decoration: none; }
+  .nook-item a.go:hover { text-decoration: underline; }
   ul.plain { list-style: none; display: grid; gap: 12px; }
   ul.plain li { background: #fff; border: 1px solid var(--paper-line); border-radius: 14px; padding: 16px 18px; font-size: 14px; font-weight: 600; color: var(--bark-soft); }
   ul.plain li b { color: var(--bark); font-weight: 800; }
@@ -83,20 +82,20 @@
   .btn-primary { background: var(--sprout); color: #fff; }
   .btn-primary:hover { background: var(--sprout-dark); }
   .btn-ghost { background: #fff; color: var(--sprout-dark); border: 2px solid var(--sprout); }
-  .placeholder { background: repeating-linear-gradient(45deg, #FFF9EC, #FFF9EC 12px, #FDF2D6 12px, #FDF2D6 24px); border-style: dashed; border-color: var(--sun-deep); }
-  .badge { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #8A6A00; background: var(--sun); padding: 2px 8px; border-radius: 50px; }
+  .placeholder { background: transparent; border-top: 2px solid var(--sun-deep); padding-top: 14px; }
   .disclaimer { font-size: 12.5px; color: var(--bark-soft); font-weight: 600; text-align: center; margin-top: 30px; opacity: 0.85; }
   .footer { background: var(--bark); color: #D9DDD0; padding: 40px 0; text-align: center; margin-top: 40px; }
   .footer a { color: #A8AE9C; font-weight: 700; text-decoration: none; margin: 0 10px; }
   .footer a:hover { color: var(--sun); }
   :focus-visible { outline: 3px solid var(--sky-deep); outline-offset: 2px; border-radius: 6px; }
 </style>
+<link rel="stylesheet" href="brand.css">
 </head>
 <body>
 
 <nav class="nav">
   <div class="wrap nav-inner">
-    <a class="logo" href="index.html">🌱 LittleSprout</a>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-sprout.webp" alt="" width="56" height="56"><span>LittleSprout</span></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html#library">Books</a>
       <a href="index.html#games">Games</a>
@@ -120,7 +119,6 @@
 
 <header class="page-hero">
   <div class="wrap">
-    <span class="eyebrow">📚 Pass it on</span>
     <h1>The Book Nook</h1>
     <p>When your reader outgrows their early books, those pages still have a lot of first days of school left in them. Here is how to send them on to the next new reader.</p>
   </div>
@@ -145,33 +143,28 @@
     <h2>Trusted programs that take books by mail</h2>
     <p class="lede">If you would rather ship a box, these are established nonprofits that redistribute gently used children's books. Send books via USPS <b>Media Mail</b> &mdash; it is much cheaper for books than regular parcel post.</p>
     <div class="grid">
-      <div class="card">
-        <h3>📗 The Children's Book Bank</h3>
-        <p>Collects gently used children's books and gets them to lower-income families and classrooms.</p>
-        <a class="go" href="https://www.childrensbookbank.org/" target="_blank" rel="noopener">childrensbookbank.org &#8594;</a>
-      </div>
-      <div class="card">
-        <h3>🍪 Milk + Bookies</h3>
+      <div class="nook-item">
+        <h3>Milk + Bookies</h3>
         <p>A national nonprofit that gets new and gently used books to children through youth-serving charities.</p>
         <a class="go" href="https://milkandbookies.org/" target="_blank" rel="noopener">milkandbookies.org &#8594;</a>
       </div>
-      <div class="card">
-        <h3>🌍 Books for Africa</h3>
+      <div class="nook-item">
+        <h3>Books for Africa</h3>
         <p>Ships donated books to schools and libraries across the African continent; accepts gently used current titles.</p>
         <a class="go" href="https://www.booksforafrica.org/" target="_blank" rel="noopener">booksforafrica.org &#8594;</a>
       </div>
-      <div class="card">
-        <h3>🏫 Scholastic Book Donations</h3>
+      <div class="nook-item">
+        <h3>Scholastic Book Donations</h3>
         <p>Scholastic's directory of vetted book-donation and literacy organisations, sortable by need.</p>
         <a class="go" href="https://www.scholastic.com/bookdonations/" target="_blank" rel="noopener">scholastic.com/bookdonations &#8594;</a>
       </div>
-      <div class="card">
-        <h3>📖 ALA donation directory</h3>
+      <div class="nook-item">
+        <h3>ALA donation directory</h3>
         <p>The American Library Association's maintained list of national and regional groups that accept book donations.</p>
         <a class="go" href="https://libguides.ala.org/book-donations" target="_blank" rel="noopener">libguides.ala.org/book-donations &#8594;</a>
       </div>
-      <div class="card">
-        <h3>📚 First Book</h3>
+      <div class="nook-item">
+        <h3>First Book</h3>
         <p>Provides free and low-cost books to programs serving kids in need; also a place classrooms can register to receive.</p>
         <a class="go" href="https://firstbook.org/" target="_blank" rel="noopener">firstbook.org &#8594;</a>
       </div>
@@ -204,8 +197,8 @@
 <section class="section" style="background:var(--cream-deep); border-top:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line);">
   <div class="wrap">
     <div class="grid">
-      <div class="card placeholder">
-        <h3>🔁 Pass a book to another Little Sprout family <span class="badge">Coming soon</span></h3>
+      <div class="nook-item placeholder">
+        <h3>Pass a book to another Little Sprout family</h3>
         <p>A simple way to list an outgrown book and have another family here claim it &mdash; grown-ups only, no addresses shown in public. Being designed carefully; not open yet.</p>
       </div>
     </div>

@@ -62,10 +62,7 @@
     .nav-dd-btn { padding: 10px 2px; width: 100%; justify-content: space-between; }
     .nav-toggle { display: block; }
   }
-  .page-hero { padding: 56px 0 30px; text-align: center; }
-  .page-hero .eyebrow { display: inline-block; background: var(--sky); color: var(--sky-deep); font-weight: 800; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; padding: 7px 16px; border-radius: 50px; margin-bottom: 18px; }
   .page-hero h1 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 14px; }
-  .page-hero p { font-size: 17px; color: var(--bark-soft); font-weight: 600; max-width: 680px; margin: 0 auto; }
   .page-hero .subnote { font-size: 14.5px; margin-top: 10px; }
   .page-hero .subnote a { color: var(--sprout-dark); font-weight: 700; }
   .a11y-bar { display: flex; justify-content: center; gap: 10px; padding: 14px 0 0; }
@@ -74,40 +71,41 @@
   body.easyread { letter-spacing: .04em; word-spacing: .14em; }
   body.easyread p, body.easyread li { line-height: 1.9; }
 
-  /* filter tabs */
-  .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 8px 0 40px; }
-  .filter-btn { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 14px; color: var(--sprout-dark); background: #fff; border: 2px solid var(--paper-line); border-radius: 50px; padding: 9px 18px; cursor: pointer; transition: .15s; }
-  .filter-btn:hover { border-color: var(--sprout); }
-  .filter-btn.active { background: var(--sprout); border-color: var(--sprout); color: #fff; }
-  .filter-count { display: block; text-align: center; font-size: 13px; font-weight: 700; color: var(--bark-soft); margin-bottom: 22px; }
-
+  /* directory */
+  .filters { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 0 0 8px; }
+  .filter-btn { font: inherit; font-weight: 700; font-size: 15px; background: none; border: 0; border-bottom: 3px solid transparent; padding: 6px 0; color: var(--bark-soft); cursor: pointer; }
+  .filter-btn.active { color: var(--sprout-deep); border-bottom-color: var(--sprout); }
+  .filter-count { display: block; font-size: 13px; font-weight: 700; color: var(--bark-soft); margin-bottom: 12px; }
   .section { padding: 0 0 56px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .card { background: #fff; border: 1px solid var(--paper-line); border-radius: 16px; padding: 0; box-shadow: 0 4px 14px rgba(54,64,44,0.06); display: flex; flex-direction: column; overflow: hidden; }
-  .card-photo { width: 100%; height: 160px; object-fit: cover; display: block; background: var(--cream-deep); }
-  .card-body { padding: 16px 20px 20px; display: flex; flex-direction: column; flex-grow: 1; }
-  .card h3 { font-size: 16.5px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
-  .card h3 .favicon { flex-shrink: 0; border-radius: 6px; background: var(--cream-deep); padding: 2px; }
-  .card p { font-size: 13.5px; color: var(--bark-soft); font-weight: 600; margin-bottom: 10px; flex-grow: 1; }
-  .card a.go { font-size: 13px; font-weight: 800; color: var(--sprout-dark); text-decoration: none; }
-  .card a.go:hover { text-decoration: underline; }
-  .reg-tag { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: var(--sky-deep); background: var(--sky); padding: 2px 9px; border-radius: 50px; margin-bottom: 8px; }
-  .cat-pill { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; color: var(--sprout-dark); background: var(--cream-deep); padding: 3px 10px; border-radius: 50px; margin-bottom: 22px; }
-  .grants-cta { text-align: center; background: #fff; border: 2px dashed var(--sun-deep); border-radius: 18px; padding: 24px; margin: 8px 0 40px; }
-  .grants-cta a { font-weight: 800; color: var(--sprout-dark); }
-  .disclaimer { font-size: 12.5px; color: var(--bark-soft); font-weight: 600; text-align: center; margin-top: 10px; opacity: 0.85; }
-  .footer { background: var(--bark); color: #D9DDD0; padding: 40px 0; text-align: center; margin-top: 20px; }
-  .footer a { color: #A8AE9C; font-weight: 700; text-decoration: none; margin: 0 10px; }
-  .footer a:hover { color: var(--sun); }
-  :focus-visible { outline: 3px solid var(--sky-deep); outline-offset: 2px; border-radius: 6px; }
+  .group { margin-top: 34px; }
+  .group h2 { font-size: 24px; padding-bottom: 8px; border-bottom: 2px solid var(--paper-line); margin-bottom: 18px; }
+  .group ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 44px; }
+  .res h3 { font-size: 18px; margin-bottom: 3px; }
+  .res h3 a { color: var(--sprout-dark); }
+  .region { font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; color: var(--bark-soft); }
+  .res p { font-size: 15px; font-weight: 600; color: var(--bark-soft); line-height: 1.5; }
+  .host { font-size: 13px; font-weight: 700; color: var(--bark-soft); overflow-wrap: anywhere; }
+  .grants-cta { margin: 36px 0 12px; font-weight: 700; }
+  .grants-cta a { color: var(--sprout-dark); font-weight: 800; }
+  .disclaimer { font-size: 13px; color: var(--bark-soft); font-weight: 600; }
+  .footer { padding: 32px 0; text-align: center; margin-top: 20px; }
+  .footer a { font-weight: 700; text-decoration: none; margin: 0 10px; }
+  .page-hero { padding: 34px 0 22px; }
+  .page-hero h1 { font-size: clamp(30px, 5vw, 46px); margin-bottom: 12px; }
+  .page-hero p { font-size: 17px; color: var(--bark-soft); font-weight: 600; max-width: 680px; }
+  .page-hero .subnote { font-size: 14.5px; margin-top: 10px; }
+  .page-hero .subnote a { color: var(--sprout-dark); font-weight: 700; }
+  :focus-visible { outline: 3px solid var(--sky-deep); outline-offset: 2px; }
+  @media (max-width: 760px) { .group ul { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
+<link rel="stylesheet" href="brand.css">
 </head>
 <body>
 
 <nav class="nav">
   <div class="wrap nav-inner">
-    <a class="logo" href="index.html">🌱 LittleSprout</a>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo-sprout.webp" alt="" width="56" height="56"><span>LittleSprout</span></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html#library">Books</a>
       <a href="index.html#games">Games</a>
@@ -135,239 +133,213 @@
 
 <header class="page-hero">
   <div class="wrap">
-    <span class="eyebrow">🏡 Your one-stop shop</span>
     <h1>Family Resources Hub</h1>
-    <p>Real Maryland programs, grants, nonprofits, clubs, and support groups for young families &mdash; in one searchable place instead of scattered across a dozen sites. Pick a category or browse everything.</p>
-    <p class="subnote">Looking for funding specifically, or curious how LittleSprout itself is supported? See <a href="grants.html">Grants &amp; Funding</a>.</p>
+    <p>Maryland programs, nonprofits, clubs, and support groups for young families, gathered in one place. Pick a topic or read them all.</p>
+    <p class="subnote">Looking for funding, or curious how LittleSprout itself is supported? See <a href="grants.html">Grants &amp; Funding</a>.</p>
   </div>
 </header>
 
 <section class="section">
   <div class="wrap">
-    <div class="filters" role="group" aria-label="Filter by category">
-      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (24)</button>
-      <button type="button" class="filter-btn" data-filter="state" aria-pressed="false">🏛️ State &amp; Health</button>
-      <button type="button" class="filter-btn" data-filter="childcare" aria-pressed="false">👪 Child Care</button>
-      <button type="button" class="filter-btn" data-filter="grants" aria-pressed="false">💰 Grants &amp; Funding</button>
-      <button type="button" class="filter-btn" data-filter="nonprofits" aria-pressed="false">🤝 Nonprofits</button>
-      <button type="button" class="filter-btn" data-filter="clubs" aria-pressed="false">🎯 Clubs &amp; Activities</button>
-      <button type="button" class="filter-btn" data-filter="special" aria-pressed="false">💛 Special Needs</button>
-      <button type="button" class="filter-btn" data-filter="learning" aria-pressed="false">📘 Learning &amp; SEL</button>
+    <div class="filters" role="group" aria-label="Filter by topic">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (30)</button>
+      <button type="button" class="filter-btn" data-filter="state" aria-pressed="false">State and health</button>
+      <button type="button" class="filter-btn" data-filter="childcare" aria-pressed="false">Child care and Pre-K</button>
+      <button type="button" class="filter-btn" data-filter="grants" aria-pressed="false">Free books and funding</button>
+      <button type="button" class="filter-btn" data-filter="nonprofits" aria-pressed="false">Nonprofits</button>
+      <button type="button" class="filter-btn" data-filter="clubs" aria-pressed="false">Clubs and activities</button>
+      <button type="button" class="filter-btn" data-filter="special" aria-pressed="false">Special needs</button>
+      <button type="button" class="filter-btn" data-filter="learning" aria-pressed="false">Learning and feelings</button>
     </div>
-    <p class="filter-count" id="filterCount" aria-live="polite">Showing all 24 resources</p>
+    <span class="filter-count" id="filterCount" aria-live="polite">Showing all 30 resources</span>
+    <section class="group" data-cat="state" aria-labelledby="g-state">
+      <h2 id="g-state">State and health</h2>
+      <ul>
+        <li class="res">
+          <h3><a href="https://211md.org/" target="_blank" rel="noopener">211 Maryland</a></h3>
+          <p>Call or text 211, or search online, for free 24/7 help finding almost any support service in the state &mdash; food, housing, child care, counseling, and more.</p>
+          <span class="host">211md.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://marylandchild.org/" target="_blank" rel="noopener">MSDE Office of Early Childhood</a></h3>
+          <p>The state&rsquo;s family site for child care, Pre-K, licensing, and parenting tips.</p>
+          <span class="host">marylandchild.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://marylandexcels.org/families/" target="_blank" rel="noopener">Maryland EXCELS</a></h3>
+          <p>The state&rsquo;s 1&ndash;5 quality rating system. Search and compare rated child care programs near you.</p>
+          <span class="host">marylandexcels.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://health.maryland.gov/phpa/wic/pages/home.aspx" target="_blank" rel="noopener">Maryland WIC</a></h3>
+          <p>Free healthy food, nutrition support, and referrals for pregnant women, new mothers, and children under 5.</p>
+          <span class="host">health.maryland.gov</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://health.maryland.gov/phpa/mch/pages/home_visiting.aspx" target="_blank" rel="noopener">Maryland Home Visiting Program</a></h3>
+          <p>Free, voluntary in-home support for pregnant families and parents of young children &mdash; parenting guidance, developmental screening, and referrals.</p>
+          <span class="host">health.maryland.gov</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://referral.mditp.org/" target="_blank" rel="noopener">Maryland Infants and Toddlers Program</a></h3>
+          <p>Free early intervention for babies and toddlers with developmental delays or disabilities. Anyone who knows the child can start a referral online.</p>
+          <span class="host">referral.mditp.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://health.maryland.gov/mmcp/chp/pages/home.aspx" target="_blank" rel="noopener">Maryland Children&rsquo;s Health Program (MCHP)</a></h3>
+          <p>Free health coverage for eligible uninsured children under 19 whose family earns too much for Medicaid.</p>
+          <span class="host">health.maryland.gov</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://health.maryland.gov/mmcp/Pages/maryland-healthy-smiles-dental-program.aspx" target="_blank" rel="noopener">Maryland Healthy Smiles Dental Program</a></h3>
+          <p>Dental care for people with full Medicaid coverage, with no premiums or copays.</p>
+          <span class="host">health.maryland.gov</span>
+        </li>
+      </ul>
+    </section>
+    <section class="group" data-cat="childcare" aria-labelledby="g-childcare">
+      <h2 id="g-childcare">Child care and Pre-K</h2>
+      <ul>
+        <li class="res">
+          <h3><a href="https://marylandfamilynetwork.org/" target="_blank" rel="noopener">Maryland Family Network</a></h3>
+          <p>Family support centers, plus LOCATE: Child Care &mdash; a free statewide child care search and referral service.</p>
+          <span class="host">marylandfamilynetwork.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://locatesearch.marylandfamilynetwork.org/" target="_blank" rel="noopener">LOCATE: Find Child Care</a></h3>
+          <p>Search licensed child care programs near your home, job, or ZIP code. Free and updated regularly.</p>
+          <span class="host">locatesearch.marylandfamilynetwork.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://marylandchild.org/family-support/judy-center-hubs-map/" target="_blank" rel="noopener">Judy Centers</a></h3>
+          <p>Maryland&rsquo;s school-readiness centers, based at Title I schools, offering free early learning and family support services.</p>
+          <span class="host">marylandchild.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://marylandchild.org/prek/" target="_blank" rel="noopener">Maryland Pre-K</a></h3>
+          <p>State-funded Pre-K for 3- and 4-year-olds. Full day is free for some families, based on income. Enroll through a local elementary school or a community Pre-K program.</p>
+          <span class="host">marylandchild.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://marylandchild.org/child-care-scholarship/" target="_blank" rel="noopener">Child Care Scholarship</a></h3>
+          <p>Helps eligible families pay for child care. Funding is limited, so some new applicants join a waitlist.</p>
+          <span class="host">marylandchild.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://marylandfamilynetwork.org/our-work/early-head-start/" target="_blank" rel="noopener">Early Head Start</a></h3>
+          <p>Free early education and family support for children from 6 weeks to 3 years old, for families that meet federal income rules.</p>
+          <span class="host">marylandfamilynetwork.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://marylandfamilynetwork.org/our-work/patty-center-family-support-programs/" target="_blank" rel="noopener">Patty Centers</a></h3>
+          <p>Free play-and-learn groups, parenting support, and adult education for families with children from birth through age four.</p>
+          <span class="host">marylandfamilynetwork.org</span>
+        </li>
+      </ul>
+    </section>
+    <section class="group" data-cat="grants" aria-labelledby="g-grants">
+      <h2 id="g-grants">Free books and funding</h2>
+      <ul>
+        <li class="res">
+          <h3><a href="https://imaginationlibrary.com/" target="_blank" rel="noopener">Dolly Parton&rsquo;s Imagination Library</a></h3>
+          <p>Mails one free, age-appropriate book a month to every enrolled child from birth to age five, in participating areas.</p>
+          <span class="host">imaginationlibrary.com</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://firstbook.org/" target="_blank" rel="noopener">First Book</a></h3>
+          <p>A national nonprofit that provides free and low-cost books to programs serving children from families facing financial need.</p>
+          <span class="host">firstbook.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://www.donorschoose.org/" target="_blank" rel="noopener">DonorsChoose</a></h3>
+          <p>Teachers post classroom funding requests &mdash; including books and reading technology &mdash; directly to public donors.</p>
+          <span class="host">donorschoose.org</span>
+        </li>
+      </ul>
+    </section>
+    <section class="group" data-cat="nonprofits" aria-labelledby="g-nonprofits">
+      <h2 id="g-nonprofits">Nonprofits</h2>
+      <ul>
+        <li class="res">
+          <h3><a href="https://mdfoodbank.org/" target="_blank" rel="noopener">Maryland Food Bank</a> <span class="region">(All but PG &amp; Montgomery Co.)</span></h3>
+          <p>Distributes food across Baltimore City and 21 counties to children, working families, and seniors facing hunger.</p>
+          <span class="host">mdfoodbank.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://uwcm.org/" target="_blank" rel="noopener">United Way of Central Maryland</a> <span class="region">(Central Maryland)</span></h3>
+          <p>Family Stability Sites, financial coaching, and the 211 helpline &mdash; serving Baltimore City and the surrounding counties.</p>
+          <span class="host">uwcm.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://familyleague.org/" target="_blank" rel="noopener">Family League of Baltimore</a> <span class="region">(Baltimore City)</span></h3>
+          <p>Baltimore City&rsquo;s Local Management Board, aligning resources so every child is born healthy and succeeds in school.</p>
+          <span class="host">familyleague.org</span>
+        </li>
+      </ul>
+    </section>
+    <section class="group" data-cat="clubs" aria-labelledby="g-clubs">
+      <h2 id="g-clubs">Clubs and activities</h2>
+      <ul>
+        <li class="res">
+          <h3><a href="https://extension.umd.edu/programs/4-h-youth-development" target="_blank" rel="noopener">Maryland 4-H</a></h3>
+          <p>Hands-on clubs, camps, and after-school programs for kids and teens, run through your county&rsquo;s Extension office.</p>
+          <span class="host">extension.umd.edu</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://www.bgcmaryland.org/" target="_blank" rel="noopener">MD Alliance of Boys &amp; Girls Clubs</a></h3>
+          <p>A statewide network of local Clubs offering affordable after-school and summer programming for kids.</p>
+          <span class="host">bgcmaryland.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://ymaryland.org/" target="_blank" rel="noopener">The Y in Central Maryland</a> <span class="region">(Central Maryland)</span></h3>
+          <p>Family memberships, swim lessons, sports, and Stay &amp; Play child care at Y centers across the region.</p>
+          <span class="host">ymaryland.org</span>
+        </li>
+      </ul>
+    </section>
+    <section class="group" data-cat="special" aria-labelledby="g-special">
+      <h2 id="g-special">Special needs</h2>
+      <ul>
+        <li class="res">
+          <h3><a href="https://thearcmd.org/" target="_blank" rel="noopener">The Arc Maryland</a></h3>
+          <p>The state&rsquo;s largest nonprofit for people with intellectual and developmental disabilities and their families &mdash; 9 local chapters.</p>
+          <span class="host">thearcmd.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://www.ppmd.org/" target="_blank" rel="noopener">Parents&rsquo; Place of Maryland</a></h3>
+          <p>Maryland&rsquo;s Parent Training and Information Center &mdash; free help with IEPs, special-education advocacy, and health information.</p>
+          <span class="host">ppmd.org</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://www.mdcoalition.org/" target="_blank" rel="noopener">Maryland Coalition of Families</a></h3>
+          <p>Free peer support for parents and caregivers of a loved one facing mental health, substance use, or gambling challenges &mdash; all 24 jurisdictions.</p>
+          <span class="host">mdcoalition.org</span>
+        </li>
+      </ul>
+    </section>
+    <section class="group" data-cat="learning" aria-labelledby="g-learning">
+      <h2 id="g-learning">Learning and feelings</h2>
+      <ul>
+        <li class="res">
+          <h3><a href="https://consciousdiscipline.com/" target="_blank" rel="noopener">Conscious Discipline</a></h3>
+          <p>A brain-based, adult-first social-emotional-learning approach with free tools for classrooms and homes.</p>
+          <span class="host">consciousdiscipline.com</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://consciousdiscipline.com/memberships/free-resources/" target="_blank" rel="noopener">Free SEL Resources</a></h3>
+          <p>Webinars, printables, and games to bring feelings-and-friendship skills into your day, from Conscious Discipline.</p>
+          <span class="host">consciousdiscipline.com</span>
+        </li>
+        <li class="res">
+          <h3><a href="https://www.bcpl.info/youth/1000-books" target="_blank" rel="noopener">1,000 Books Before Kindergarten</a> <span class="region">(Baltimore County)</span></h3>
+          <p>Read 1,000 books together before kindergarten and track them online or on paper, with a prize at the finish.</p>
+          <span class="host">bcpl.info</span>
+        </li>
+      </ul>
+    </section>
 
-    <div class="grid" id="resGrid">
-
-      <div class="card" data-cat="state">
-        <img class="card-photo" src="assets/resource-photos/state.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=211md.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> 211 Maryland</h3>
-        <p>Call or text 211, or search online, for free 24/7 help finding almost any support service in the state &mdash; food, housing, child care, counseling, and more.</p>
-        <a class="go" href="https://211md.org/" target="_blank" rel="noopener">211md.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="state">
-        <img class="card-photo" src="assets/resource-photos/state.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=earlychildhood.marylandpublicschools.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> MSDE Division of Early Childhood</h3>
-        <p>Maryland&rsquo;s official hub for early care and education, licensing, and family services.</p>
-        <a class="go" href="https://earlychildhood.marylandpublicschools.org/" target="_blank" rel="noopener">MSDE Early Childhood &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="state">
-        <img class="card-photo" src="assets/resource-photos/state.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=marylandexcels.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Maryland EXCELS</h3>
-        <p>The state&rsquo;s 1&ndash;5 quality rating system. Search and compare rated child care programs near you.</p>
-        <a class="go" href="https://marylandexcels.org/families/" target="_blank" rel="noopener">marylandexcels.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="state">
-        <img class="card-photo" src="assets/resource-photos/state.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=www.marylandlearninglinks.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Maryland Learning Links</h3>
-        <p>An MSDE + Johns Hopkins portal for early intervention, special education, and family guidance.</p>
-        <a class="go" href="https://www.marylandlearninglinks.org/" target="_blank" rel="noopener">marylandlearninglinks.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="state">
-        <img class="card-photo" src="assets/resource-photos/state.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=health.maryland.gov" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Maryland WIC</h3>
-        <p>Free healthy food, nutrition support, and referrals for pregnant women, new mothers, and children under 5.</p>
-        <a class="go" href="https://health.maryland.gov/phpa/wic/pages/home.aspx" target="_blank" rel="noopener">MD WIC &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="state">
-        <img class="card-photo" src="assets/resource-photos/state.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=health.maryland.gov" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Maryland Home Visiting Program</h3>
-        <p>Free, voluntary in-home support for pregnant families and parents of young children &mdash; parenting guidance, developmental screening, and referrals.</p>
-        <a class="go" href="https://health.maryland.gov/phpa/mch/pages/home_visiting.aspx" target="_blank" rel="noopener">health.maryland.gov &#8594;</a>
-        </div>
-      </div>
-
-      <div class="card" data-cat="childcare">
-        <img class="card-photo" src="assets/resource-photos/childcare.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=marylandfamilynetwork.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Maryland Family Network</h3>
-        <p>Family support centers, plus LOCATE: Child Care &mdash; a free statewide child care search and referral service.</p>
-        <a class="go" href="https://marylandfamilynetwork.org/" target="_blank" rel="noopener">marylandfamilynetwork.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="childcare">
-        <img class="card-photo" src="assets/resource-photos/childcare.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=locatesearch.marylandfamilynetwork.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> LOCATE: Find Child Care</h3>
-        <p>Search licensed child care programs near your home, job, or ZIP code. Free and updated regularly.</p>
-        <a class="go" href="https://locatesearch.marylandfamilynetwork.org/" target="_blank" rel="noopener">locatesearch.marylandfamilynetwork.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="childcare">
-        <img class="card-photo" src="assets/resource-photos/childcare.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=www.readyatfive.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Ready At Five</h3>
-        <p>A Maryland partnership focused on school readiness and supporting families at home before kindergarten.</p>
-        <a class="go" href="https://www.readyatfive.org/" target="_blank" rel="noopener">readyatfive.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="childcare">
-        <img class="card-photo" src="assets/resource-photos/childcare.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=earlychildhood.marylandpublicschools.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Judy Centers</h3>
-        <p>Maryland&rsquo;s school-readiness centers, based at Title I schools, offering free early learning and family support services.</p>
-        <a class="go" href="https://earlychildhood.marylandpublicschools.org/judy-centers" target="_blank" rel="noopener">MSDE Judy Centers &#8594;</a>
-        </div>
-      </div>
-
-      <div class="card" data-cat="grants">
-        <img class="card-photo" src="assets/resource-photos/grants.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=imaginationlibrary.com" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Dolly Parton&rsquo;s Imagination Library</h3>
-        <p>Mails one free, age-appropriate book a month to every enrolled child from birth to age five, in participating areas.</p>
-        <a class="go" href="https://imaginationlibrary.com/" target="_blank" rel="noopener">imaginationlibrary.com &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="grants">
-        <img class="card-photo" src="assets/resource-photos/grants.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=firstbook.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> First Book</h3>
-        <p>A national nonprofit that provides free and low-cost books to programs serving children from families facing financial need.</p>
-        <a class="go" href="https://firstbook.org/" target="_blank" rel="noopener">firstbook.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="grants">
-        <img class="card-photo" src="assets/resource-photos/grants.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=www.donorschoose.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> DonorsChoose</h3>
-        <p>Teachers post classroom funding requests &mdash; including books and reading technology &mdash; directly to public donors.</p>
-        <a class="go" href="https://www.donorschoose.org/" target="_blank" rel="noopener">donorschoose.org &#8594;</a>
-        </div>
-      </div>
-
-      <div class="card" data-cat="nonprofits">
-        <img class="card-photo" src="assets/resource-photos/nonprofits.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=mdfoodbank.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Maryland Food Bank</h3>
-        <span class="reg-tag">All but PG &amp; Montgomery Co.</span>
-        <p>Distributes food across Baltimore City and 21 counties to children, working families, and seniors facing hunger.</p>
-        <a class="go" href="https://mdfoodbank.org/" target="_blank" rel="noopener">mdfoodbank.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="nonprofits">
-        <img class="card-photo" src="assets/resource-photos/nonprofits.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=uwcm.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> United Way of Central Maryland</h3>
-        <span class="reg-tag">Central Maryland</span>
-        <p>Family Stability Sites, financial coaching, and the 211 helpline &mdash; serving Baltimore City and the surrounding counties.</p>
-        <a class="go" href="https://uwcm.org/" target="_blank" rel="noopener">uwcm.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="nonprofits">
-        <img class="card-photo" src="assets/resource-photos/nonprofits.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=familyleague.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Family League of Baltimore</h3>
-        <span class="reg-tag">Baltimore City</span>
-        <p>Baltimore City&rsquo;s Local Management Board, aligning resources so every child is born healthy and succeeds in school.</p>
-        <a class="go" href="https://familyleague.org/" target="_blank" rel="noopener">familyleague.org &#8594;</a>
-        </div>
-      </div>
-
-      <div class="card" data-cat="clubs">
-        <img class="card-photo" src="assets/resource-photos/clubs.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=extension.umd.edu" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Maryland 4-H</h3>
-        <p>Hands-on clubs, camps, and after-school programs for kids and teens, run through your county&rsquo;s Extension office.</p>
-        <a class="go" href="https://extension.umd.edu/programs/4-h-youth-development" target="_blank" rel="noopener">extension.umd.edu &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="clubs">
-        <img class="card-photo" src="assets/resource-photos/clubs.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=www.bgcmaryland.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> MD Alliance of Boys &amp; Girls Clubs</h3>
-        <p>A statewide network of local Clubs offering affordable after-school and summer programming for kids.</p>
-        <a class="go" href="https://www.bgcmaryland.org/" target="_blank" rel="noopener">bgcmaryland.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="clubs">
-        <img class="card-photo" src="assets/resource-photos/clubs.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=ymaryland.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> The Y in Central Maryland</h3>
-        <span class="reg-tag">Central Maryland</span>
-        <p>Family memberships, swim lessons, sports, and Stay &amp; Play child care at Y centers across the region.</p>
-        <a class="go" href="https://ymaryland.org/" target="_blank" rel="noopener">ymaryland.org &#8594;</a>
-        </div>
-      </div>
-
-      <div class="card" data-cat="special">
-        <img class="card-photo" src="assets/resource-photos/special.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=thearcmd.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> The Arc Maryland</h3>
-        <p>The state&rsquo;s largest nonprofit for people with intellectual and developmental disabilities and their families &mdash; 9 local chapters.</p>
-        <a class="go" href="https://thearcmd.org/" target="_blank" rel="noopener">thearcmd.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="special">
-        <img class="card-photo" src="assets/resource-photos/special.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=www.ppmd.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Parents&rsquo; Place of Maryland</h3>
-        <p>Maryland&rsquo;s Parent Training and Information Center &mdash; free help with IEPs, special-education advocacy, and health information.</p>
-        <a class="go" href="https://www.ppmd.org/" target="_blank" rel="noopener">ppmd.org &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="special">
-        <img class="card-photo" src="assets/resource-photos/special.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=www.mdcoalition.org" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Maryland Coalition of Families</h3>
-        <p>Free peer support for parents and caregivers of a loved one facing mental health, substance use, or gambling challenges &mdash; all 24 jurisdictions.</p>
-        <a class="go" href="https://www.mdcoalition.org/" target="_blank" rel="noopener">mdcoalition.org &#8594;</a>
-        </div>
-      </div>
-
-      <div class="card" data-cat="learning">
-        <img class="card-photo" src="assets/resource-photos/learning.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=consciousdiscipline.com" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Conscious Discipline</h3>
-        <p>A brain-based, adult-first social-emotional-learning approach with free tools for classrooms and homes.</p>
-        <a class="go" href="https://consciousdiscipline.com/" target="_blank" rel="noopener">consciousdiscipline.com &#8594;</a>
-        </div>
-      </div>
-      <div class="card" data-cat="learning">
-        <img class="card-photo" src="assets/resource-photos/learning.jpg" alt="" loading="lazy">
-        <div class="card-body">
-<h3><img class="favicon" src="https://www.google.com/s2/favicons?sz=64&domain=consciousdiscipline.com" alt="" width="24" height="24" loading="lazy" onerror="this.remove()"> Free SEL Resources</h3>
-        <p>Webinars, printables, and games to bring feelings-and-friendship skills into your day, from Conscious Discipline.</p>
-        <a class="go" href="https://consciousdiscipline.com/professional-development/free-for-all/" target="_blank" rel="noopener">consciousdiscipline.com &#8594;</a>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="grants-cta">
-      <p>Looking specifically for grants and funding &mdash; for your family or your classroom? <a href="grants.html">See the full Grants &amp; Funding page &#8594;</a></p>
-    </div>
-
-    <p class="disclaimer">External links open in a new tab. LittleSprout is not affiliated with the organizations listed above and doesn&rsquo;t guarantee eligibility, availability, or outcomes &mdash; confirm current details on each program&rsquo;s own site. Region tags note when a program serves part of the state rather than all of it; everything else here is statewide.</p>
+    <p class="grants-cta">Looking for grants and funding for your family or classroom? <a href="grants.html">See the Grants &amp; Funding page &#8594;</a></p>
+    <p class="disclaimer">External links open in a new tab. LittleSprout is not affiliated with the organizations listed above and doesn&rsquo;t guarantee eligibility, availability, or outcomes, so confirm current details on each program&rsquo;s own site. A place name in brackets means the program serves that area only. Links checked December 2026.</p>
   </div>
 </section>
 
@@ -404,11 +376,8 @@
 
   (function () {
     var btns = document.querySelectorAll('.filter-btn');
-    var cards = document.querySelectorAll('#resGrid .card');
+    var groups = document.querySelectorAll('.group');
     var countEl = document.getElementById('filterCount');
-    var labels = {};
-    btns.forEach(function (b) { labels[b.dataset.filter] = b.textContent.replace(/\s*\(\d+\)/, '').trim(); });
-
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         btns.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
@@ -416,14 +385,14 @@
         btn.setAttribute('aria-pressed', 'true');
         var f = btn.dataset.filter;
         var shown = 0;
-        cards.forEach(function (card) {
-          var match = (f === 'all' || card.dataset.cat === f);
-          card.style.display = match ? '' : 'none';
-          if (match) shown++;
+        groups.forEach(function (g) {
+          var match = f === 'all' || g.dataset.cat === f;
+          g.hidden = !match;
+          if (match) shown += g.querySelectorAll('.res').length;
         });
         countEl.textContent = f === 'all'
           ? 'Showing all ' + shown + ' resources'
-          : 'Showing ' + shown + ' ' + labels[f] + ' resource' + (shown === 1 ? '' : 's');
+          : 'Showing ' + shown + ' resource' + (shown === 1 ? '' : 's');
       });
     });
   })();

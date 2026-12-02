@@ -4,7 +4,7 @@ Interactive phonics storybooks (ages 4–7) and educational mini-games (ages 3�
 
 **History:** [`HISTORY.md`](HISTORY.md), newest first — read it when a task touches past work.
 **Business side:** the owner's my-brain vault, `projects/little-sprout-stories/context.md`.
-- **Repo:** PC `~/OneDrive/Desktop/LittleSprouts`, Mac `projects/little-sprout-stories/app` in the vault (`Mbottega16/LittleSproutStories`, **public**)
+- **Repo:** PC `~/OneDrive/Desktop/AI Projects/LittleSprouts`, Mac `projects/little-sprout-stories/app` in the vault (`Mbottega16/LittleSproutStories`, **public**)
 - **Live Site:** https://mbottega16.github.io/LittleSproutStories/ (GitHub Pages deploys straight from `main`)
 
 ## What this is
@@ -43,11 +43,13 @@ The frontend is **zero-dependency vanilla HTML5/CSS3/ES6 JS** (no bundler, no `p
 | `books/` | 18 generated storybooks (`Book1`–`Book12`, `Book14`–`Book19`; Book 13 was scrapped intentionally — never renumber). |
 | `games/` | 12 standalone HTML5/JS mini-games (`feelings_faces`, `pose_parade`, `rhyme_time`, `sentence_builder`, `sound_it_out`, `whos_missing`, `word_dash`, `helper_detective`, `garden_harvest`, `block_balance`, `bug_safari`, `river_hop`) sharing sprites and `localStorage` star progress. |
 | `rewards-api/` | Standalone FastAPI + SQLAlchemy + Stripe + Printify backend for the $10 physical reward box, merch shop, and community cork-board moderation. Deployed separately on Render (`render.yaml`, `rootDir: rewards-api`). |
+| `brand.css` | Shared look for every page except `index.html` (which carries its own): the watercolor logo, no floating cards, no label pills, no stripes. |
+| `assets/game-art/` | One picture per game, cropped from book pages by `scripts/make_game_art.py`. The logo (`assets/logo-sprout.webp`) comes from `scripts/paint_logo.py`; the painted spot icons (`assets/spot-*.webp`) from `scripts/cut_out_spot_icons.py`. |
 | `scripts/` | Verification, art import, and build guards (`link_check.py`, `cache_bump_guard.py`, `placeholder_audit.py`, `pipeline_roundtrip.py`, `analyze_decodability.py`, `generate_sitemap.py`, `import_character_art.py`, `import_background_art.py`). |
 
 **Root HTML pages (13 active entry points — not loose scratch files)**
 - **Reader & Family Pages:** `index.html` (main catalog, badge shelf, 5-stage reading plan), `characters.html` ("Meet the Friends": Maya, Marcus, Sophie, James), `reading-passport.html` (printable 14-location passport), `book-nook.html` & `book-nook-bookplate.html` (book donation hub & printable bookplates).
-- **Maryland & Educator Pages:** `resources.html` (Maryland Family Resources Hub — 24 vetted orgs across 7 domains), `grants.html` (Maryland ECE grants & scholarships), `stats.html` (Common Core RL/SL crosswalk, 4-tier phonics levels), `board.html` (moderated community cork board).
+- **Maryland & Educator Pages:** `resources.html` (Maryland Family Resources Hub — 30 programs and organizations under 7 topics), `grants.html` (Maryland ECE grants & scholarships), `stats.html` (Common Core RL/SL crosswalk, 4-tier phonics levels), `board.html` (moderated community cork board).
 - **Commerce, Legal & Admin:** `rewards.html` ($10 Stripe Checkout reward box), `shop.html` (Printify merch shop), `privacy.html` (COPPA-compliant policy: client-side `localStorage` only, 90-day address auto-purge), `admin.html` (cookie-gated moderation & order fulfillment dashboard).
 
 ## Commands & Verification
@@ -86,6 +88,10 @@ To keep context clean and avoid scanning thousands of vendor/binary files, **nev
 
 ## Rules & Gotchas
 
+- **Look (owner, 2026-12-02):** no boxed panels, label pills, eyebrow labels, emoji decoration or captions under every picture. Content sits on the paper. Keep the soft watercolor finish. Name the two engines "Phonics" and "Social-emotional learning".
+- **Home page items use `.item` and `.item-launch`.** `renderProgress()` marks finished books and played games through those classes.
+- **Reward box counts the 14 community-helper books only** (`HELPER_BOOKS` in `index.html`). The badge shelf counts all 18.
+
 - **Bump `CACHE_VERSION` in `sw.js` when changing site assets.** `.git/hooks/pre-push` (on the PC) runs `scripts/cache_bump_guard.py` and `scripts/link_check.py` and will block pushes if cached files changed without bumping `CACHE_VERSION`. The agent docs (`CLAUDE.md`, `AGENTS.md`, `HISTORY.md`, `.claudeignore`) are not cached and don't need a bump.
 - **PR #10's three features are in (2026-11-22):** the split read-aloud ("Read the story to me" reads only the story; the small "Hint" button reads only the child's practice line), the "Practice these words" line in the For Grown-Ups panel, and the reading-level tag on each cover. They live in the templates and `render.py`.
 - **`analyze_decodability.py --check` fails on the published text, on purpose.** The 12-page books use many words that are not in the approved list (for example fire, hose, safe, care, keep, time, right, soil, learn). Whether to approve them (Tier 3 words with picture support) or rewrite the lines is the owner's call. Do not approve words just to make the check pass, and keep `--check` out of the pre-push hook until that is decided.
@@ -101,10 +107,11 @@ To keep context clean and avoid scanning thousands of vendor/binary files, **nev
 
 *Overwrite this at the end of every session; move the previous handoff into `HISTORY.md` first.*
 
-- **Last Worked On (2026-11-22, cloud Claude, the owner's ask: merge PR #17 and finish everything):** merged PR #17 into `main`. Rebuilt the book pipeline: the specs were old (8 pages vs 12 live), so `extract_spec.py` and `render.py` were rewritten, the shared head and script moved to `build_pipeline/templates/`, and all 18 specs were rebuilt from the live books. Added `scripts/pipeline_roundtrip.py` (also run in CI). Ported PR #10's three features (split read-aloud, practice words, cover level tag). Corrected 13 of 18 reading levels on `index.html` and `stats.html` (PR #17 had used the old specs). `CACHE_VERSION` is `littlesprout-v46`.
-- **Current State (2026-11-22):** on branch `claude/sync-render-py` (a pull request, not yet merged unless `main` says otherwise). `pipeline_roundtrip.py`, `link_check.py`, `placeholder_audit.py`, `cache_bump_guard.py` pass. Headless browser: all 18 books load, the two read-aloud buttons speak the right blocks, no page errors. `analyze_decodability.py --check` FAILS on the published text by design (see Gotchas).
+- **Last Worked On (2026-12-02, PC; Claude, then Gemini/Antigravity, then Claude):** the owner's polish list. New watercolor logo; home page rebuilt (scene pictures, two engines, level shelves, badge medallions); other pages flattened; new in-game poses and motion; paper start screens for the four action games; one text line on book covers; resources page rebuilt with 8 new Maryland entries and the dead links fixed. `CACHE_VERSION` is `littlesprout-v49`.
+- **Current State (2026-12-02):** on branch `polish/2026-12-anti-slop`, **not merged**, so the live site is unchanged. `pipeline_roundtrip.py` (now passes on Windows too), `link_check.py`, `placeholder_audit.py` pass. Headless: home page checks, all 12 games, all 18 books pass. Not checked: a real phone, Safari, and sound.
 - **Next Up:**
-  1. Owner decision: approve the flagged Stream B words in `10_Decodable_Word_List.md` (Tier 3, picture-supported) or rewrite those lines. Run `python scripts/analyze_decodability.py` for the list.
-  2. `Little Sprout Stories Web.url` points to `littlesproutstories.com`, which did not load in a test; confirm whether that domain is real.
-  3. Homepage card text for Book 15 reads "visit All our friends at the Series Finale" (a template line); write a real description.
-  4. Deploy `rewards-api/` to Render + connect live Stripe keys only when the owner gives explicit spend/publish sign-off.
+  1. Owner review of the branch, then merge on the owner's word only.
+  2. Owner decision: approve the flagged Stream B words in `10_Decodable_Word_List.md` or rewrite those lines (`python scripts/analyze_decodability.py`).
+  3. `Little Sprout Stories Web.url` points to `littlesproutstories.com`, which did not load in a test; confirm whether that domain is real.
+  4. Deploy `rewards-api/` and connect live Stripe keys only with explicit spend/publish sign-off.
+  5. The `/sprout-access` checklist still looks for `.hotspot` and `.helper-slot`, which the current books no longer have.

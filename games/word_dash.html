@@ -51,9 +51,10 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .play{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center}
 @media(max-width:680px){.play{grid-template-columns:1fr}}
 .buddy{text-align:center}
-.buddy img{width:100%;max-width:180px;height:220px;object-fit:contain}
+.buddy img{width:100%;max-width:180px;height:220px;object-fit:contain;animation:dashBob 2.2s ease-in-out infinite}
 .buddy b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--sprout-deep);font-size:17px}
 .buddy.cheer img{animation:hop .5s ease-in-out 2}
+@keyframes dashBob{50%{transform:translateY(-5px) rotate(-1.5deg)}}
 @keyframes hop{50%{transform:translateY(-16px)}}
 .clue{text-align:center;font-weight:700;color:var(--bark-soft);font-size:17px;margin-bottom:6px;min-height:24px}
 .clue b{color:var(--sprout-deep);font-family:'Fredoka',sans-serif;letter-spacing:.06em}
@@ -91,7 +92,7 @@ body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .hint,body.ea
  </div>
 </div>
 <script>
-const SPRITES = {"maya_standing": "../assets/sprites/maya_happy_standing.png", "maya_jumping": "../assets/sprites/maya_happy_jumping.png", "maya_pointing": "../assets/sprites/maya_happy_pointing.png", "marcus_standing": "../assets/sprites/marcus_happy_standing.png", "marcus_jumping": "../assets/sprites/marcus_happy_jumping.png", "marcus_pointing": "../assets/sprites/marcus_happy_pointing.png", "sophie_standing": "../assets/sprites/sophie_happy_standing.png", "sophie_jumping": "../assets/sprites/sophie_happy_jumping.png", "sophie_pointing": "../assets/sprites/sophie_happy_pointing.png", "james_standing": "../assets/sprites/james_happy_standing.png", "james_jumping": "../assets/sprites/james_happy_jumping.png", "james_pointing": "../assets/sprites/james_happy_pointing.png"};
+const SPRITES = {"maya_running": "../assets/sprites/maya_happy_running.png", "maya_jumping": "../assets/sprites/maya_happy_jumping.png", "maya_neutral_standing": "../assets/sprites/maya_neutral_standing.png", "marcus_running": "../assets/sprites/marcus_happy_running.png", "marcus_jumping": "../assets/sprites/marcus_happy_jumping.png", "marcus_neutral_standing": "../assets/sprites/marcus_neutral_standing.png", "sophie_running": "../assets/sprites/sophie_happy_running.png", "sophie_jumping": "../assets/sprites/sophie_happy_jumping.png", "sophie_neutral_standing": "../assets/sprites/sophie_neutral_standing.png", "james_running": "../assets/sprites/james_happy_running.png", "james_jumping": "../assets/sprites/james_happy_jumping.png", "james_neutral_standing": "../assets/sprites/james_neutral_standing.png"};
 const CHARS=[["maya","Maya"],["marcus","Marcus"],["sophie","Sophie"],["james","James"]];
 // Real words pulled straight from the books' own decodable lines (see
 // scripts/analyze_decodability.py's "practice_words" -- the trickier
@@ -123,7 +124,7 @@ const slotsEl=document.getElementById('slots'),tilesEl=document.getElementById('
  hintEl=document.getElementById('hint'),picEl=document.getElementById('pic'),
  clueEl=document.getElementById('clue'),streakEl=document.getElementById('streak'),
  buddyEl=document.getElementById('buddy'),starEl=document.getElementById('stars');
-let word,step,stars=0,buddy,streak=0,used=[];
+let word,step,stars=0,buddy,streak=0,used=[],oopsTimer=null;
 
 function say(t,r){try{const u=new SpeechSynthesisUtterance(t);u.rate=r||.85;u.pitch=1.05;speechSynthesis.speak(u);}catch(e){}}
 function drawStars(){starEl.textContent="⭐".repeat(Math.min(stars,10));}
@@ -145,12 +146,13 @@ function pickWord(){
 }
 
 function next(){
+ clearTimeout(oopsTimer);
  buddy=CHARS[Math.floor(Math.random()*CHARS.length)];
  const entry=pickWord();
  word=entry.w; step=0;
  picEl.textContent=entry.emoji;
  clueEl.innerHTML=entry.clue.replace('___','<b>___</b>');
- setBuddy('pointing',false);
+ setBuddy('running',false);
  slotsEl.innerHTML='';
  for(let i=0;i<word.length;i++){
   const d=document.createElement('div'); d.className='slot'; d.id='s'+i; slotsEl.appendChild(d);
@@ -178,6 +180,7 @@ function tap(btn,c){
   s.textContent=c; s.classList.add('filled');
   btn.disabled=true; sfxPop(); step++;
   if(step===word.length){
+   clearTimeout(oopsTimer);
    stars=Math.min(10,stars+1); streak++; drawStars(); drawStreak(); saveGameStars(stars); sfxSuccess();
    if(stars%5===0)confettiBurst();
    setBuddy('jumping',true);
@@ -187,6 +190,9 @@ function tap(btn,c){
   } else hintEl.textContent='Next letter...';
  } else {
   streak=0; drawStreak(); sfxOops();
+  setBuddy('neutral_standing',false);
+  clearTimeout(oopsTimer);
+  oopsTimer=setTimeout(function(){ if(step<word.length) setBuddy('running',false); },700);
   hintEl.textContent='Try another letter.';
   btn.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260});
  }

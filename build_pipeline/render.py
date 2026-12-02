@@ -30,7 +30,7 @@ TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
 
 def _template(name: str) -> str:
-    return read_exact(TEMPLATES_DIR / name)
+    return read_exact(TEMPLATES_DIR / name).replace("\r\n", "\n")
 
 
 def _fill(template: str, **values: str) -> str:
@@ -75,15 +75,16 @@ def render_cover(spec: dict) -> str:
     art = _art_html(spec, cover, f"{amp(spec['title'])} — cover art", 'fetchpriority="high"')
     level = spec.get("reading_level")
     level_html = (
+        '  <p class="level-line">Little Sprout Stories &middot; '
         '<span class="level-tag" title="Relative to the other Little Sprout books, based on how many '
         'blend/digraph/multi-syllable words this book actually uses — not an outside grade standard.">'
-        f'{LEVEL_LABELS.get(level, f"Level {level}")}</span>'
-        if level else ""
+        f'{LEVEL_LABELS.get(level, f"Level {level}")}</span></p>\n'
+        if level else '  <p class="level-line">Little Sprout Stories</p>\n'
     )
     return (
         f'<div class="page-wrap" id="p0" style="display:block">\n'
         f'<section class="page cover">\n'
-        f'  <div class="banner">Little Sprout Stories</div>{level_html}\n'
+        f'{level_html}'
         f'  <h1>{cover["h1_html"]}</h1>\n'
         f'  <p class="subtitle">{cover["subtitle"]}</p>\n'
         f'  {art}\n'

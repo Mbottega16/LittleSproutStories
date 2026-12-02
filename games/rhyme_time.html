@@ -51,9 +51,10 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .play{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center}
 @media(max-width:680px){.play{grid-template-columns:1fr}}
 .buddy{text-align:center}
-.buddy img{width:100%;max-width:180px;height:220px;object-fit:contain}
+.buddy img{width:100%;max-width:180px;height:220px;object-fit:contain;animation:sway 2.8s ease-in-out infinite}
 .buddy b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--sprout-deep);font-size:17px}
 .buddy.cheer img{animation:hop .5s ease-in-out 2}
+@keyframes sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2deg)}}
 @keyframes hop{50%{transform:translateY(-16px)}}
 .pic{text-align:center;font-size:60px;margin-bottom:4px}
 .target-word{text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:30px;
@@ -97,21 +98,22 @@ const WORDS=[
 const buddyEl=document.getElementById('buddy'),picEl=document.getElementById('pic'),
  targetWordEl=document.getElementById('targetWord'),answersEl=document.getElementById('answers'),
  hintEl=document.getElementById('hint'),starEl=document.getElementById('stars');
-let stars=0, target=null, correct=null, buddy=null, lock=false;
+let stars=0, target=null, correct=null, buddy=null, lock=false, oopsTimer=null;
 
 function say(t,r){try{const u=new SpeechSynthesisUtterance(t);u.rate=r||.8;u.pitch=1.15;speechSynthesis.speak(u);}catch(e){}}
 function drawStars(){starEl.textContent="⭐".repeat(Math.min(stars,10));}
 function spritePath(id,expr,p){return '../assets/sprites/'+id+'_'+expr+'_'+p+'.png';}
-function setBuddy(pose,cheer){
+function setBuddy(pose,cheer,expr){
  buddyEl.className='buddy'+(cheer?' cheer':'');
- buddyEl.innerHTML='<img alt="" src="'+spritePath(buddy[0],'happy',pose)+'"><b>'+buddy[1]+'</b>';
+ buddyEl.innerHTML='<img alt="" src="'+spritePath(buddy[0],expr||'happy',pose)+'"><b>'+buddy[1]+'</b>';
 }
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
 
 function newRound(){
+ clearTimeout(oopsTimer);
  lock=false;
  buddy=CHARS[Math.floor(Math.random()*CHARS.length)];
- setBuddy('pointing',false);
+ setBuddy('hands',false);
  target=WORDS[Math.floor(Math.random()*WORDS.length)];
  const partners=WORDS.filter(w=>w.f===target.f&&w.w!==target.w);
  correct=partners[Math.floor(Math.random()*partners.length)];
@@ -135,6 +137,7 @@ function newRound(){
 function guess(btn,o){
  if(lock)return;
  if(o.w===correct.w){
+  clearTimeout(oopsTimer);
   lock=true; btn.classList.add('right');
   stars=Math.min(10,stars+1); drawStars(); saveGameStars(stars); sfxSuccess();
   if(stars%5===0)confettiBurst();
@@ -144,6 +147,9 @@ function guess(btn,o){
   setTimeout(newRound,2200);
  } else {
   btn.classList.add('wrong'); sfxOops();
+  setBuddy('hands',false,'neutral');
+  clearTimeout(oopsTimer);
+  oopsTimer=setTimeout(function(){ if(!lock) setBuddy('hands',false,'happy'); },700);
   hintEl.textContent='Try again.';
   say('Try again.');
   setTimeout(()=>btn.classList.remove('wrong'),700);

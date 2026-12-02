@@ -116,18 +116,18 @@
   .level h3 { font-size: 22px; padding-bottom: 8px; border-bottom: 2px solid var(--line); margin-bottom: 18px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .level h3 span { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px; color: var(--bark-soft); }
   .level-books { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px 18px; }
-  .card { position: relative; }
-  .card-launch { display: block; }
-  .card-art { display: block; position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 8px; margin-bottom: 9px; }
-  .card-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
-  .card-launch:hover .card-art img { transform: scale(1.05); }
-  .card-launch:hover .item-title { text-decoration: underline; }
+  .item { position: relative; }
+  .item-launch { display: block; }
+  .item-art { display: block; position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 8px; margin-bottom: 9px; }
+  .item-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+  .item-launch:hover .item-art img { transform: scale(1.05); }
+  .item-launch:hover .item-title { text-decoration: underline; }
   .item-title { display: block; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.25; }
   .item-lesson { display: block; font-weight: 800; font-size: 15px; color: var(--rust); margin-top: 3px; }
   .item-meta { display: block; font-weight: 700; font-size: 14px; color: var(--bark-soft); margin-top: 2px; }
   .book-pdf { display: inline-block; font-weight: 700; font-size: 13px; color: var(--bark-soft); text-decoration: underline; padding: 3px 0; }
-  .card.done .item-lesson::after { content: " \00b7  \2713 Finished"; color: var(--sprout-dark); }
-  .card.played .item-meta::after { content: " \00b7  \2605 Played"; color: var(--sprout-dark); }
+  .item.done .item-lesson::after { content: " \00b7  \2713 Finished"; color: var(--sprout-dark); }
+  .item.played .item-meta::after { content: " \00b7  \2605 Played"; color: var(--sprout-dark); }
 
   /* GAMES */
   .game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 20px; }
@@ -261,7 +261,6 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="#36402C" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
-  </div>
 </nav>
 
 <div class="wrap a11y-bar">
@@ -334,41 +333,41 @@
       <div class="level">
         <h3>Level 1 <span>Just starting out</span></h3>
         <div class="level-books">
-          <article class="card book">
-            <a class="card-launch" href="books/Book1_Maya_Marcus_FireStation.html">
-              <span class="card-art"><img src="assets/book1-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book1_Maya_Marcus_FireStation.html">
+              <span class="item-art"><img src="assets/book1-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Maya &amp; Marcus Visit the Fire Station</span>
               <span class="item-lesson">Nervousness</span>
             </a>
             <a class="book-pdf" href="books/Book1_Maya_Marcus_FireStation.pdf" download aria-label="Download Book 1 as a printable PDF">Book 1 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book5_AllFour_School.html">
-              <span class="card-art"><img src="assets/book5-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book5_AllFour_School.html">
+              <span class="item-art"><img src="assets/book5-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">All Four Visit the Elementary School</span>
               <span class="item-lesson">Missing a friend</span>
             </a>
             <a class="book-pdf" href="books/Book5_AllFour_School.pdf" download aria-label="Download Book 5 as a printable PDF">Book 5 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book11_AllFour_CommunityCenter.html">
-              <span class="card-art"><img src="assets/book11-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book11_AllFour_CommunityCenter.html">
+              <span class="item-art"><img src="assets/book11-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">All Four Visit the Community Center</span>
               <span class="item-lesson">Waiting your turn</span>
             </a>
             <a class="book-pdf" href="books/Book11_AllFour_CommunityCenter.pdf" download aria-label="Download Book 11 as a printable PDF">Book 11 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book15_AllFour_Finale.html">
-              <span class="card-art"><img src="assets/book15-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book15_AllFour_Finale.html">
+              <span class="item-art"><img src="assets/book15-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">We Are Community Helpers Too</span>
               <span class="item-lesson">Pride</span>
             </a>
             <a class="book-pdf" href="books/Book15_AllFour_Finale.pdf" download aria-label="Download Book 15 as a printable PDF">Book 15 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book17_Maya_Toy_Rabbit.html">
-              <span class="card-art"><img src="assets/book17-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book17_Maya_Toy_Rabbit.html">
+              <span class="item-art"><img src="assets/book17-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Maya and the Velveteen Rabbit</span>
               <span class="item-lesson">Empathy</span>
             </a>
@@ -379,33 +378,33 @@
       <div class="level">
         <h3>Level 2 <span>Building confidence</span></h3>
         <div class="level-books">
-          <article class="card book">
-            <a class="card-launch" href="books/Book3_Maya_Sophie_Library.html">
-              <span class="card-art"><img src="assets/book3-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book3_Maya_Sophie_Library.html">
+              <span class="item-art"><img src="assets/book3-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Maya &amp; Sophie Visit the Library</span>
               <span class="item-lesson">Embarrassment</span>
             </a>
             <a class="book-pdf" href="books/Book3_Maya_Sophie_Library.pdf" download aria-label="Download Book 3 as a printable PDF">Book 3 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book8_Sophie_Marcus_Garden.html">
-              <span class="card-art"><img src="assets/book8-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book8_Sophie_Marcus_Garden.html">
+              <span class="item-art"><img src="assets/book8-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Sophie &amp; Marcus Visit the Garden</span>
               <span class="item-lesson">Impatience</span>
             </a>
             <a class="book-pdf" href="books/Book8_Sophie_Marcus_Garden.pdf" download aria-label="Download Book 8 as a printable PDF">Book 8 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book12_Marcus_James_FireStation2.html">
-              <span class="card-art"><img src="assets/book12-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book12_Marcus_James_FireStation2.html">
+              <span class="item-art"><img src="assets/book12-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Marcus &amp; James Revisit the Fire Station</span>
               <span class="item-lesson">Helping a friend</span>
             </a>
             <a class="book-pdf" href="books/Book12_Marcus_James_FireStation2.pdf" download aria-label="Download Book 12 as a printable PDF">Book 12 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book14_AllFour_Garden.html">
-              <span class="card-art"><img src="assets/book14-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book14_AllFour_Garden.html">
+              <span class="item-art"><img src="assets/book14-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">All Four Help in the Garden</span>
               <span class="item-lesson">Sharing jobs</span>
             </a>
@@ -416,41 +415,41 @@
       <div class="level">
         <h3>Level 3 <span>Getting stronger</span></h3>
         <div class="level-books">
-          <article class="card book">
-            <a class="card-launch" href="books/Book6_Marcus_Sophie_Barbershop.html">
-              <span class="card-art"><img src="assets/book6-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book6_Marcus_Sophie_Barbershop.html">
+              <span class="item-art"><img src="assets/book6-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Marcus &amp; Sophie Visit the Barbershop</span>
               <span class="item-lesson">Fear of the new</span>
             </a>
             <a class="book-pdf" href="books/Book6_Marcus_Sophie_Barbershop.pdf" download aria-label="Download Book 6 as a printable PDF">Book 6 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book7_Maya_James_Bakery.html">
-              <span class="card-art"><img src="assets/book7-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book7_Maya_James_Bakery.html">
+              <span class="item-art"><img src="assets/book7-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Maya &amp; James Visit the Bakery</span>
               <span class="item-lesson">Making mistakes</span>
             </a>
             <a class="book-pdf" href="books/Book7_Maya_James_Bakery.pdf" download aria-label="Download Book 7 as a printable PDF">Book 7 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book10_Sophie_James_RepairShop.html">
-              <span class="card-art"><img src="assets/book10-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book10_Sophie_James_RepairShop.html">
+              <span class="item-art"><img src="assets/book10-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Sophie &amp; James Visit the Repair Shop</span>
               <span class="item-lesson">Letting go</span>
             </a>
             <a class="book-pdf" href="books/Book10_Sophie_James_RepairShop.pdf" download aria-label="Download Book 10 as a printable PDF">Book 10 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book16_Marcus_Garden_Seeds.html">
-              <span class="card-art"><img src="assets/book16-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book16_Marcus_Garden_Seeds.html">
+              <span class="item-art"><img src="assets/book16-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Marcus and Sophie in the Secret Garden</span>
               <span class="item-lesson">Patience</span>
             </a>
             <a class="book-pdf" href="books/Book16_Marcus_Garden_Seeds.pdf" download aria-label="Download Book 16 as a printable PDF">Book 16 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book18_James_Marcus_River_Picnic.html">
-              <span class="card-art"><img src="assets/book18-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book18_James_Marcus_River_Picnic.html">
+              <span class="item-art"><img src="assets/book18-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">James and Marcus by the River</span>
               <span class="item-lesson">Sharing</span>
             </a>
@@ -461,33 +460,33 @@
       <div class="level">
         <h3>Level 4 <span>Confident reader</span></h3>
         <div class="level-books">
-          <article class="card book">
-            <a class="card-launch" href="books/Book2_Sophie_James_PoliceStation.html">
-              <span class="card-art"><img src="assets/book2-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book2_Sophie_James_PoliceStation.html">
+              <span class="item-art"><img src="assets/book2-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Sophie &amp; James Visit the Police Station</span>
               <span class="item-lesson">Frustration</span>
             </a>
             <a class="book-pdf" href="books/Book2_Sophie_James_PoliceStation.pdf" download aria-label="Download Book 2 as a printable PDF">Book 2 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book4_Marcus_James_Doctor.html">
-              <span class="card-art"><img src="assets/book4-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book4_Marcus_James_Doctor.html">
+              <span class="item-art"><img src="assets/book4-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Marcus &amp; James Visit the Doctor</span>
               <span class="item-lesson">Anxiety</span>
             </a>
             <a class="book-pdf" href="books/Book4_Marcus_James_Doctor.pdf" download aria-label="Download Book 4 as a printable PDF">Book 4 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book9_Maya_Marcus_PostOffice.html">
-              <span class="card-art"><img src="assets/book9-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book9_Maya_Marcus_PostOffice.html">
+              <span class="item-art"><img src="assets/book9-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Maya &amp; Marcus Visit the Post Office</span>
               <span class="item-lesson">Self-doubt</span>
             </a>
             <a class="book-pdf" href="books/Book9_Maya_Marcus_PostOffice.pdf" download aria-label="Download Book 9 as a printable PDF">Book 9 &middot; PDF</a>
           </article>
-          <article class="card book">
-            <a class="card-launch" href="books/Book19_Sophie_Little_Mouse.html">
-              <span class="card-art"><img src="assets/book19-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
+          <article class="item book">
+            <a class="item-launch" href="books/Book19_Sophie_Little_Mouse.html">
+              <span class="item-art"><img src="assets/book19-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
               <span class="item-title">Sophie and the Little Mouse</span>
               <span class="item-lesson">Kindness</span>
             </a>
@@ -506,86 +505,86 @@
       <p>Short games for ages 3&ndash;12: sounding out words, naming feelings, rhyming, building sentences, spelling, and knowing your community helpers.</p>
     </div>
     <div class="game-grid">
-        <article class="card game">
-          <a class="card-launch" href="games/sound_it_out.html">
-            <span class="card-art"><img src="assets/game-art/sound_it_out.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/sound_it_out.html">
+            <span class="item-art"><img src="assets/game-art/sound_it_out.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">Sound It Out</span>
             <span class="item-meta">CVC words &middot; ages 4&ndash;7</span>
           </a>
         </article>
-        <article class="card game">
-          <a class="card-launch" href="games/whos_missing.html">
-            <span class="card-art"><img src="assets/game-art/whos_missing.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/whos_missing.html">
+            <span class="item-art"><img src="assets/game-art/whos_missing.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">Who&rsquo;s Missing?</span>
             <span class="item-meta">Memory &middot; ages 4&ndash;7</span>
           </a>
         </article>
-        <article class="card game">
-          <a class="card-launch" href="games/pose_parade.html">
-            <span class="card-art"><img src="assets/game-art/pose_parade.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/pose_parade.html">
+            <span class="item-art"><img src="assets/game-art/pose_parade.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">Pose Parade</span>
             <span class="item-meta">SEL &middot; ages 4&ndash;7</span>
           </a>
         </article>
-        <article class="card game">
-          <a class="card-launch" href="games/feelings_faces.html">
-            <span class="card-art"><img src="assets/game-art/feelings_faces.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/feelings_faces.html">
+            <span class="item-art"><img src="assets/game-art/feelings_faces.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">Feelings Faces</span>
             <span class="item-meta">SEL &middot; ages 3&ndash;5</span>
           </a>
         </article>
-        <article class="card game">
-          <a class="card-launch" href="games/rhyme_time.html">
-            <span class="card-art"><img src="assets/game-art/rhyme_time.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/rhyme_time.html">
+            <span class="item-art"><img src="assets/game-art/rhyme_time.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">Rhyme Time</span>
             <span class="item-meta">Rhyming &middot; ages 5&ndash;7</span>
           </a>
         </article>
-        <article class="card game">
-          <a class="card-launch" href="games/sentence_builder.html">
-            <span class="card-art"><img src="assets/game-art/sentence_builder.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/sentence_builder.html">
+            <span class="item-art"><img src="assets/game-art/sentence_builder.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">Sentence Builder</span>
             <span class="item-meta">Word order &middot; ages 6&ndash;9</span>
           </a>
         </article>
-        <article class="card game">
-          <a class="card-launch" href="games/word_dash.html">
-            <span class="card-art"><img src="assets/game-art/word_dash.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/word_dash.html">
+            <span class="item-art"><img src="assets/game-art/word_dash.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">Word Dash</span>
             <span class="item-meta">Spelling &middot; ages 9&ndash;12</span>
           </a>
         </article>
-        <article class="card game">
-          <a class="card-launch" href="games/garden_harvest.html">
-            <span class="card-art"><img src="assets/game-art/garden_harvest.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/garden_harvest.html">
+            <span class="item-art"><img src="assets/game-art/garden_harvest.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">Garden Harvest</span>
             <span class="item-meta">Catching &middot; ages 4&ndash;7</span>
           </a>
         </article>
-        <article class="card game">
-          <a class="card-launch" href="games/helper_detective.html">
-            <span class="card-art"><img src="assets/game-art/helper_detective.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/helper_detective.html">
+            <span class="item-art"><img src="assets/game-art/helper_detective.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">Helper Detective</span>
             <span class="item-meta">Community helpers &middot; ages 8&ndash;12</span>
           </a>
         </article>
-        <article class="card game">
-          <a class="card-launch" href="games/block_balance.html">
-            <span class="card-art"><img src="assets/game-art/block_balance.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/block_balance.html">
+            <span class="item-art"><img src="assets/game-art/block_balance.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">Block Balance</span>
             <span class="item-meta">Stacking &middot; ages 5&ndash;9</span>
           </a>
         </article>
-        <article class="card game">
-          <a class="card-launch" href="games/bug_safari.html">
-            <span class="card-art"><img src="assets/game-art/bug_safari.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/bug_safari.html">
+            <span class="item-art"><img src="assets/game-art/bug_safari.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">Bug Safari</span>
             <span class="item-meta">Taking turns &middot; ages 4&ndash;7</span>
           </a>
         </article>
-        <article class="card game">
-          <a class="card-launch" href="games/river_hop.html">
-            <span class="card-art"><img src="assets/game-art/river_hop.webp" alt="" loading="lazy" width="600" height="400"></span>
+        <article class="item game">
+          <a class="item-launch" href="games/river_hop.html">
+            <span class="item-art"><img src="assets/game-art/river_hop.webp" alt="" loading="lazy" width="600" height="400"></span>
             <span class="item-title">River Hop</span>
             <span class="item-meta">Jumping &middot; ages 5&ndash;9</span>
           </a>
@@ -642,7 +641,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Early childhood in Maryland</h2>
-      <p>A few places to start. The Family Resources Hub lists <span id="resCount">RESOURCE_COUNT</span> programs and organizations.</p>
+      <p>A few places to start. The Family Resources Hub lists 30 programs and organizations.</p>
     </div>
     <ul class="md-list">
       <li><a href="https://211md.org/" target="_blank" rel="noopener">211 Maryland</a><p>Free 24/7 help finding almost any family support service in the state.</p></li>
@@ -690,7 +689,6 @@
           <a href="characters.html">James</a>
         </div>
       </div>
-    </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; <span id="year"></span> LittleSprout. Made for little readers.</span>
@@ -816,9 +814,9 @@
     var gameIds = Object.keys(games).filter(function(k){ return games[k] && games[k].stars > 0; });
 
     // tick finished book cards and played game cards
-    var cards = [].slice.call(document.querySelectorAll('.card'));
+    var cards = [].slice.call(document.querySelectorAll('.item'));
     cards.forEach(function(card) {
-      var a = card.querySelector('a.card-launch');
+      var a = card.querySelector('a.item-launch');
       if (!a) return;
       var href = a.getAttribute('href') || '';
       var bm = href.match(/books\/(.+)\.html$/);

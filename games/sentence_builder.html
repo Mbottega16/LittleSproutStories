@@ -51,9 +51,10 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .play{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center}
 @media(max-width:680px){.play{grid-template-columns:1fr}}
 .buddy{text-align:center}
-.buddy img{width:100%;max-width:180px;height:220px;object-fit:contain}
+.buddy img{width:100%;max-width:180px;height:220px;object-fit:contain;animation:bob 3s ease-in-out infinite}
 .buddy b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--sprout-deep);font-size:17px}
 .buddy.cheer img{animation:hop .5s ease-in-out 2}
+@keyframes bob{50%{transform:translateY(-4px)}}
 @keyframes hop{50%{transform:translateY(-16px)}}
 .slots{display:flex;gap:10px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
 .slot{min-width:70px;height:52px;border:4px dashed var(--paper-line);border-radius:16px;display:flex;
@@ -86,30 +87,30 @@ body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .hint,body.ea
 <script>
 const CHARS=[["maya","Maya"],["marcus","Marcus"],["sophie","Sophie"],["james","James"]];
 const SENTENCES=[
- "Maya reads a book",
- "Marcus shares his hat",
- "Sophie helps her friend",
- "James feels very happy",
- "Maya waves to Sophie",
- "Marcus jumps over the log",
- "Sophie sits in the sun",
- "James gives Maya a hug",
- "Maya points at the tree",
- "Marcus and James play together",
- "Sophie is a good friend",
- "James runs to the park"
+ {t:"Maya reads a book",p:"sitting"},
+ {t:"Marcus shares his hat",p:"giving"},
+ {t:"Sophie helps her friend",p:"reaching"},
+ {t:"James feels very happy",p:"hands"},
+ {t:"Maya waves to Sophie",p:"waving"},
+ {t:"Marcus jumps over the log",p:"jumping"},
+ {t:"Sophie sits in the sun",p:"sitting"},
+ {t:"James gives Maya a hug",p:"giving"},
+ {t:"Maya points at the tree",p:"pointing"},
+ {t:"Marcus and James play together",p:"running"},
+ {t:"Sophie is a good friend",p:"waving"},
+ {t:"James runs to the park",p:"running"}
 ];
 const buddyEl=document.getElementById('buddy'),slotsEl=document.getElementById('slots'),
  tilesEl=document.getElementById('tiles'),hintEl=document.getElementById('hint'),
  starEl=document.getElementById('stars');
-let words=[], step=0, stars=0, buddy=null, sentence='';
+let words=[], step=0, stars=0, buddy=null, sentence='', currentPose='pointing', oopsTimer=null;
 
 function say(t,r){try{const u=new SpeechSynthesisUtterance(t);u.rate=r||.8;u.pitch=1.15;speechSynthesis.speak(u);}catch(e){}}
 function drawStars(){starEl.textContent="⭐".repeat(Math.min(stars,10));}
 function spritePath(id,expr,p){return '../assets/sprites/'+id+'_'+expr+'_'+p+'.png';}
-function setBuddy(pose,cheer){
+function setBuddy(pose,cheer,expr){
  buddyEl.className='buddy'+(cheer?' cheer':'');
- buddyEl.innerHTML='<img alt="" src="'+spritePath(buddy[0],'happy',pose)+'"><b>'+buddy[1]+'</b>';
+ buddyEl.innerHTML='<img alt="" src="'+spritePath(buddy[0],expr||'happy',pose)+'"><b>'+buddy[1]+'</b>';
 }
 function pickBuddy(s){
  const first=s.split(' ')[0].toLowerCase();
@@ -119,10 +120,12 @@ function pickBuddy(s){
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
 
 function next(){
- sentence=SENTENCES[Math.floor(Math.random()*SENTENCES.length)];
+ clearTimeout(oopsTimer);
+ const entry=SENTENCES[Math.floor(Math.random()*SENTENCES.length)];
+ sentence=entry.t; currentPose=entry.p;
  words=sentence.split(' '); step=0;
  buddy=pickBuddy(sentence);
- setBuddy('pointing',false);
+ setBuddy(currentPose,false);
  slotsEl.innerHTML='';
  words.forEach((w,i)=>{const d=document.createElement('div');d.className='slot';d.id='s'+i;slotsEl.appendChild(d);});
  const tileWords=shuffle(words.slice());
@@ -142,6 +145,7 @@ function tap(btn,w){
   s.textContent=w; s.classList.add('filled');
   btn.disabled=true; sfxPop(); step++;
   if(step===words.length){
+   clearTimeout(oopsTimer);
    stars++; drawStars(); saveGameStars(stars); sfxSuccess(); if(stars%5===0)confettiBurst();
    setBuddy('jumping',true);
    hintEl.textContent=sentence+'!';
@@ -150,6 +154,9 @@ function tap(btn,w){
   } else hintEl.textContent='Next word...';
  } else {
   sfxOops();
+  setBuddy('looking',false,'neutral');
+  clearTimeout(oopsTimer);
+  oopsTimer=setTimeout(function(){ if(step<words.length) setBuddy(currentPose,false,'happy'); },700);
   hintEl.textContent='Try another word.';
   btn.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260});
  }

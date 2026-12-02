@@ -19,6 +19,16 @@ This repo is public, so private planning notes stay in the owner's vault, not he
 
 ---
 
+## 2026-12-02 — polish pass: logo, home page, games, books, Maryland resources
+
+*PC · Claude, then Gemini/Antigravity, then Claude · branch `polish/2026-12-anti-slop`*
+- **Changed:** Painted logo on every page. Home page: pictures where the friends act inside each scene, two engines with two icons each, four reading-level shelves, two centred rows of badge medallions (the shelf now counts all 18 books, not 14). Twelve different game pictures; more poses, idle motion and a neutral reaction to a miss inside the games; paper start screens for the four action games. Book covers carry one text line instead of two pills. Resources page is a plain directory with 30 entries.
+- **Why:** The owner said the site still looked AI-made (panels, pills, captions) and asked for a readable watercolor logo and more Maryland early childhood resources.
+- **Verified:** book round trip, internal links, placeholder audit; headless checks of the home page, 12 games and 18 books. Anti-slop audit on `index.html` 45 → 86 (part of that gain comes from renamed classes, not visible change). NOT checked: a real phone, Safari, sound, the printable PDFs.
+- **Left open:** owner review and merge. Removed Ready At Five (site gone), Maryland Learning Links (now forwards elsewhere) and the Children's Book Bank (now Portland, Oregon only).
+
+---
+
 ## 2026-11-22 — build pipeline back in step; reading levels corrected; PR #10 features in
 
 *Cloud · Claude · branch `claude/sync-render-py`*

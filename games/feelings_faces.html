@@ -56,7 +56,9 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .face-tile img{width:100%;height:190px;object-fit:contain}
 .face-tile b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;color:var(--sprout-deep);margin-top:4px}
 .face-tile.right{background:#E8F4DC;border-color:var(--sprout)}
+.face-tile.right img{animation:hop .5s ease-in-out 2}
 .face-tile.wrong{background:#FCE0EE;border-color:var(--berry)}
+@keyframes hop{50%{transform:translateY(-14px)}}
 .msg{text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;
  color:var(--sprout-deep);min-height:34px;margin-top:16px}
 body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .hint,body.easyread .sub{line-height:1.9}.topbar-right{display:flex;align-items:center;gap:10px}.aa{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--sprout-dark);background:#fff;border:2px solid var(--paper-line);border-radius:50px;padding:8px 16px;cursor:pointer}.aa[aria-pressed="true"]{background:var(--sprout);color:#fff;border-color:var(--sprout)}.btn,.tile,.aa,.back{transition:transform .12s ease}.btn:active,.tile:not(:disabled):active,.aa:active,.back:active{transform:scale(.93)}.confetti-piece{position:fixed;top:-12px;width:10px;height:14px;opacity:.95;pointer-events:none;z-index:999;animation:confettiFall linear forwards}@keyframes confettiFall{to{transform:translateY(110vh) rotate(560deg);opacity:.6}}@media(prefers-reduced-motion:reduce){.btn:active,.tile:active,.aa:active,.back:active{transform:none}.confetti-piece{display:none}}</style></head><body>
@@ -73,7 +75,7 @@ const CHARS=[["maya","Maya"],["marcus","Marcus"],["sophie","Sophie"],["james","J
 const EXPRESSIONS=["happy","sad","surprised","frustrated","neutral"];
 const EXPR_EMOJI={happy:"😊",sad:"😢",surprised:"😲",frustrated:"😤",neutral:"😐"};
 const EXPR_LABEL={happy:"Happy",sad:"Sad",surprised:"Surprised",frustrated:"Frustrated",neutral:"Calm"};
-const POSES=["standing","waving","hands","looking"];
+const POSES=["standing","waving","hands","looking","sitting","kneeling"];
 const promptEl=document.getElementById('prompt'), stage=document.getElementById('stage'),
       msg=document.getElementById('msg'), starEl=document.getElementById('stars');
 let stars=0, target=null, roundChars=[], lock=false;

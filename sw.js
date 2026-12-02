@@ -6,11 +6,12 @@
        so a book a child has read once will still open with no connection.
    Bump CACHE_VERSION whenever site files change, so old copies are cleared. */
 
-const CACHE_VERSION = 'littlesprout-v48';
+const CACHE_VERSION = 'littlesprout-v49';
 
 const SHELL = [
   './',
   './index.html',
+  './brand.css',
   './characters.html',
   './privacy.html',
   './grants.html',
@@ -23,6 +24,7 @@ const SHELL = [
   './reading-passport.html',
   './board.html',
   './manifest.json',
+  './assets/logo-sprout.webp',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'
 ];
@@ -66,8 +68,8 @@ const GAME_BACKGROUNDS = [
 
 const SPRITE_CHARACTERS = ['maya', 'marcus', 'sophie', 'james'];
 const SPRITE_MOODS = ['happy', 'sad', 'surprised', 'frustrated', 'neutral'];
-const HAPPY_POSES = ['standing', 'waving', 'hands', 'looking', 'jumping', 'pointing', 'kneeling', 'running', 'sitting'];
-const OTHER_POSES = ['standing', 'waving', 'hands', 'looking'];
+const HAPPY_POSES = ['standing', 'waving', 'hands', 'looking', 'jumping', 'pointing', 'kneeling', 'running', 'sitting', 'giving', 'reaching', 'walking'];
+const OTHER_POSES = ['standing', 'waving', 'hands', 'looking', 'sitting', 'kneeling'];
 
 function gameSpriteUrls() {
   var urls = [];

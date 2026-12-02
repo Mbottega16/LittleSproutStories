@@ -46,7 +46,7 @@ def main() -> int:
             continue
         spec = json.loads(specs[stem].read_text(encoding="utf-8"))
         wanted = render.render_book(spec)
-        actual = read_exact(books[stem])
+        actual = read_exact(books[stem]).replace("\r\n", "\n")
         if wanted != actual:
             first = next(
                 (line for line in difflib.unified_diff(

@@ -51,9 +51,10 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .play{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center}
 @media(max-width:680px){.play{grid-template-columns:1fr}}
 .buddy{text-align:center}
-.buddy img{width:100%;max-width:180px;height:220px;object-fit:contain}
+.buddy img{width:100%;max-width:180px;height:220px;object-fit:contain;animation:sway 3.2s ease-in-out infinite}
 .buddy b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:var(--sprout-deep);font-size:17px}
 .buddy.cheer img{animation:hop .5s ease-in-out 2}
+@keyframes sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2deg)}}
 @keyframes hop{50%{transform:translateY(-16px)}}
 .slots{display:flex;gap:12px;justify-content:center;margin-bottom:22px}
 .slot{width:76px;height:88px;border:4px dashed var(--paper-line);border-radius:18px;display:flex;
@@ -86,7 +87,7 @@ body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .hint,body.ea
  </div>
 </div>
 <script>
-const SPRITES = {"maya_standing": "../assets/sprites/maya_happy_standing.png", "maya_jumping": "../assets/sprites/maya_happy_jumping.png", "maya_pointing": "../assets/sprites/maya_happy_pointing.png", "marcus_standing": "../assets/sprites/marcus_happy_standing.png", "marcus_jumping": "../assets/sprites/marcus_happy_jumping.png", "marcus_pointing": "../assets/sprites/marcus_happy_pointing.png", "sophie_standing": "../assets/sprites/sophie_happy_standing.png", "sophie_jumping": "../assets/sprites/sophie_happy_jumping.png", "sophie_pointing": "../assets/sprites/sophie_happy_pointing.png", "james_standing": "../assets/sprites/james_happy_standing.png", "james_jumping": "../assets/sprites/james_happy_jumping.png", "james_pointing": "../assets/sprites/james_happy_pointing.png"};
+const SPRITES = {"maya_standing": "../assets/sprites/maya_happy_standing.png", "maya_jumping": "../assets/sprites/maya_happy_jumping.png", "maya_pointing": "../assets/sprites/maya_happy_pointing.png", "maya_neutral_looking": "../assets/sprites/maya_neutral_looking.png", "marcus_standing": "../assets/sprites/marcus_happy_standing.png", "marcus_jumping": "../assets/sprites/marcus_happy_jumping.png", "marcus_pointing": "../assets/sprites/marcus_happy_pointing.png", "marcus_neutral_looking": "../assets/sprites/marcus_neutral_looking.png", "sophie_standing": "../assets/sprites/sophie_happy_standing.png", "sophie_jumping": "../assets/sprites/sophie_happy_jumping.png", "sophie_pointing": "../assets/sprites/sophie_happy_pointing.png", "sophie_neutral_looking": "../assets/sprites/sophie_neutral_looking.png", "james_standing": "../assets/sprites/james_happy_standing.png", "james_jumping": "../assets/sprites/james_happy_jumping.png", "james_pointing": "../assets/sprites/james_happy_pointing.png", "james_neutral_looking": "../assets/sprites/james_neutral_looking.png"};
 const CHARS=[["maya","Maya"],["marcus","Marcus"],["sophie","Sophie"],["james","James"]];
 const WORDS=[["cat","\ud83d\udc31"],["dog","\ud83d\udc36"],["sun","\u2600\ufe0f"],["hat","\ud83c\udfa9"],
  ["bus","\ud83d\ude8c"],["pig","\ud83d\udc37"],["cup","\u2615"],["bed","\ud83d\udecf\ufe0f"],
@@ -94,7 +95,7 @@ const WORDS=[["cat","\ud83d\udc31"],["dog","\ud83d\udc36"],["sun","\u2600\ufe0f"
 const slotsEl=document.getElementById('slots'),tilesEl=document.getElementById('tiles'),
  hintEl=document.getElementById('hint'),picEl=document.getElementById('pic'),
  buddyEl=document.getElementById('buddy'),starEl=document.getElementById('stars');
-let word,emoji,step,stars=0,buddy;
+let word,emoji,step,stars=0,buddy,oopsTimer=null;
 
 function say(t,r){try{const u=new SpeechSynthesisUtterance(t);u.rate=r||.8;u.pitch=1.15;speechSynthesis.speak(u);}catch(e){}}
 function drawStars(){starEl.textContent="\u2b50".repeat(Math.min(stars,10));}
@@ -104,6 +105,7 @@ function setBuddy(pose,cheer){
 }
 
 function next(){
+ clearTimeout(oopsTimer);
  buddy=CHARS[Math.floor(Math.random()*CHARS.length)];
  const w=WORDS[Math.floor(Math.random()*WORDS.length)];
  word=w[0]; emoji=w[1]; step=0;
@@ -135,6 +137,7 @@ function tap(btn,c){
   s.textContent=c; s.classList.add('filled');
   btn.disabled=true; sfxPop(); say(c,.7); step++;
   if(step===word.length){
+   clearTimeout(oopsTimer);
    stars++; drawStars(); saveGameStars(stars); sfxSuccess(); if(stars%5===0)confettiBurst(); setBuddy('jumping',true);
    hintEl.textContent='You built '+word.toUpperCase()+'!';
    setTimeout(()=>say(word+'! You did it!',.8),350);
@@ -142,6 +145,9 @@ function tap(btn,c){
   } else hintEl.textContent='Next sound...';
  } else {
   sfxOops();
+  setBuddy('neutral_looking',false);
+  clearTimeout(oopsTimer);
+  oopsTimer=setTimeout(function(){ if(step<word.length) setBuddy('pointing',false); },700);
   hintEl.textContent='Try another letter.';
   btn.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260});
  }

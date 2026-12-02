@@ -50,9 +50,15 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 
 .stage{display:flex;justify-content:center;align-items:flex-end;gap:10px;min-height:250px;flex-wrap:wrap}
 .friend{width:150px;text-align:center;transition:opacity .35s,transform .35s}
-.friend img{width:100%;height:210px;object-fit:contain}
+.friend img{width:100%;height:210px;object-fit:contain;animation:sway 3.2s ease-in-out infinite}
+.friend:nth-child(2) img{animation-delay:-.8s}
+.friend:nth-child(3) img{animation-delay:-1.6s}
+.friend:nth-child(4) img{animation-delay:-2.4s}
+.friend.cheer img{animation:hop .5s ease-in-out 2}
 .friend b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;color:var(--sprout-deep)}
 .friend.gone{opacity:0;transform:translateY(14px) scale(.9)}
+@keyframes sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2deg)}}
+@keyframes hop{50%{transform:translateY(-16px)}}
 .curtain{background:linear-gradient(160deg,var(--berry),#8A3068);border-radius:22px;min-height:250px;
  display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fredoka',sans-serif;
  font-size:26px;font-weight:600}
@@ -75,38 +81,50 @@ body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .hint,body.ea
   <div class="row" style="margin-top:14px"><button class="btn" id="go">Start</button></div>
 </div>
 <script>
-const SPRITES = {"maya_standing": "../assets/sprites/maya_happy_standing.png", "maya_waving": "../assets/sprites/maya_happy_waving.png", "maya_hands": "../assets/sprites/maya_happy_hands.png", "marcus_standing": "../assets/sprites/marcus_happy_standing.png", "marcus_waving": "../assets/sprites/marcus_happy_waving.png", "marcus_hands": "../assets/sprites/marcus_happy_hands.png", "sophie_standing": "../assets/sprites/sophie_happy_standing.png", "sophie_waving": "../assets/sprites/sophie_happy_waving.png", "sophie_hands": "../assets/sprites/sophie_happy_hands.png", "james_standing": "../assets/sprites/james_happy_standing.png", "james_waving": "../assets/sprites/james_happy_waving.png", "james_hands": "../assets/sprites/james_happy_hands.png"};
+const SPRITES = {
+  "maya_waving": "../assets/sprites/maya_happy_waving.png", "maya_walking": "../assets/sprites/maya_happy_walking.png", "maya_giving": "../assets/sprites/maya_happy_giving.png", "maya_reaching": "../assets/sprites/maya_happy_reaching.png", "maya_jumping": "../assets/sprites/maya_happy_jumping.png", "maya_neutral_looking": "../assets/sprites/maya_neutral_looking.png",
+  "marcus_waving": "../assets/sprites/marcus_happy_waving.png", "marcus_walking": "../assets/sprites/marcus_happy_walking.png", "marcus_giving": "../assets/sprites/marcus_happy_giving.png", "marcus_reaching": "../assets/sprites/marcus_happy_reaching.png", "marcus_jumping": "../assets/sprites/marcus_happy_jumping.png", "marcus_neutral_looking": "../assets/sprites/marcus_neutral_looking.png",
+  "sophie_waving": "../assets/sprites/sophie_happy_waving.png", "sophie_walking": "../assets/sprites/sophie_happy_walking.png", "sophie_giving": "../assets/sprites/sophie_happy_giving.png", "sophie_reaching": "../assets/sprites/sophie_happy_reaching.png", "sophie_jumping": "../assets/sprites/sophie_happy_jumping.png", "sophie_neutral_looking": "../assets/sprites/sophie_neutral_looking.png",
+  "james_waving": "../assets/sprites/james_happy_waving.png", "james_walking": "../assets/sprites/james_happy_walking.png", "james_giving": "../assets/sprites/james_happy_giving.png", "james_reaching": "../assets/sprites/james_happy_reaching.png", "james_jumping": "../assets/sprites/james_happy_jumping.png", "james_neutral_looking": "../assets/sprites/james_neutral_looking.png"
+};
 const CHARS = [["maya","Maya"],["marcus","Marcus"],["sophie","Sophie"],["james","James"]];
-const POSES = ["standing", "waving", "hands"];
+const POSES = ["waving", "walking", "giving", "reaching"];
 const area=document.getElementById('area'), msg=document.getElementById('msg'),
       go=document.getElementById('go'), starEl=document.getElementById('stars');
-let stars=0, missing=null, phase='idle';
+let stars=0, missing=null, phase='idle', roundPoses={}, oopsTimer=null;
 
 function say(t){ try{const u=new SpeechSynthesisUtterance(t);u.rate=.85;u.pitch=1.15;speechSynthesis.speak(u);}catch(e){} }
 function drawStars(){ starEl.textContent="\u2b50".repeat(stars); }
-function pose(){ return POSES[Math.floor(Math.random()*POSES.length)]; }
+function shuffledPoses(){
+  const p=POSES.slice();
+  for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]];}
+  return p;
+}
 
-function showAll(){
+function showAll(keepPoses){
   area.innerHTML='<div class="stage" id="stage"></div>';
   const s=document.getElementById('stage');
-  CHARS.forEach(([id,name])=>{
+  const poses=keepPoses?null:shuffledPoses();
+  CHARS.forEach(([id,name],i)=>{
+    if(!keepPoses) roundPoses[id]=poses[i];
     const d=document.createElement('div');
     d.className='friend'; d.id='f_'+id;
-    d.innerHTML='<img alt="'+name+'" src="'+SPRITES[id+'_'+pose()]+'"><b>'+name+'</b>';
+    d.innerHTML='<img alt="'+name+'" src="'+SPRITES[id+'_'+roundPoses[id]]+'"><b>'+name+'</b>';
     s.appendChild(d);
   });
 }
 
 function round(){
+  clearTimeout(oopsTimer);
   phase='look'; go.style.display='none';
   msg.textContent='Look at all four friends...';
-  showAll(); say('Look at all four friends');
+  showAll(false); say('Look at all four friends');
   setTimeout(()=>{
     msg.textContent='Curtain up!';
     area.innerHTML='<div class="curtain">\ud83c\udfad</div>';
     setTimeout(()=>{
       missing = CHARS[Math.floor(Math.random()*CHARS.length)];
-      showAll();
+      showAll(true);
       document.getElementById('f_'+missing[0]).classList.add('gone');
       msg.textContent='Who is missing?';
       say('Who is missing?');
@@ -131,20 +149,39 @@ function askAnswers(){
 function guess(btn,id,name){
   if(phase!=='answer')return;
   if(id===missing[0]){
+    clearTimeout(oopsTimer);
     phase='done'; btn.classList.add('right');
     stars=Math.min(8,stars+1); drawStars(); saveGameStars(stars); sfxSuccess(); if(stars===8)confettiBurst();
     msg.textContent=name+' was missing! You got it.';
     say(name+' was missing! You got it.');
-    document.getElementById('f_'+id).classList.remove('gone');
+    const card=document.getElementById('f_'+id);
+    card.classList.remove('gone');
+    const img=card.querySelector('img');
+    if(img) img.src=SPRITES[id+'_jumping'];
+    card.classList.add('cheer');
     go.textContent='Play again'; go.style.display='inline-block';
   } else {
     btn.classList.add('wrong'); sfxOops();
+    CHARS.forEach(([cid])=>{
+      if(cid===missing[0]) return;
+      const img=document.querySelector('#f_'+cid+' img');
+      if(img) img.src=SPRITES[cid+'_neutral_looking'];
+    });
+    clearTimeout(oopsTimer);
+    oopsTimer=setTimeout(function(){
+      if(phase!=='answer') return;
+      CHARS.forEach(([cid])=>{
+        if(cid===missing[0]) return;
+        const img=document.querySelector('#f_'+cid+' img');
+        if(img) img.src=SPRITES[cid+'_'+roundPoses[cid]];
+      });
+    },600);
     msg.textContent='Not quite — look again.';
     say('Not quite. Look again.');
   }
 }
 
-go.onclick=round; drawStars(); showAll();
+go.onclick=round; drawStars(); showAll(false);
 
 function loadProgress(){try{return JSON.parse(localStorage.getItem('littlesprout')||'{}');}catch(e){return{};}}
 function saveProgress(d){try{localStorage.setItem('littlesprout',JSON.stringify(d));return true;}catch(e){return false;}}
