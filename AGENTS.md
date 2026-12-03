@@ -43,7 +43,7 @@ The frontend is **zero-dependency vanilla HTML5/CSS3/ES6 JS** (no bundler, no `p
 | `books/` | 18 generated storybooks (`Book1`–`Book12`, `Book14`–`Book19`; Book 13 was scrapped intentionally — never renumber). |
 | `games/` | 12 standalone HTML5/JS mini-games (`feelings_faces`, `pose_parade`, `rhyme_time`, `sentence_builder`, `sound_it_out`, `whos_missing`, `word_dash`, `helper_detective`, `garden_harvest`, `block_balance`, `bug_safari`, `river_hop`) sharing sprites and `localStorage` star progress. |
 | `rewards-api/` | Standalone FastAPI + SQLAlchemy + Stripe + Printify backend for the $10 physical reward box, merch shop, and community cork-board moderation. Deployed separately on Render (`render.yaml`, `rootDir: rewards-api`). |
-| `scripts/` | Verification, art import, and build guards (`link_check.py`, `cache_bump_guard.py`, `placeholder_audit.py`, `pipeline_roundtrip.py`, `analyze_decodability.py`, `build_phonics_scope.py`, `generate_sitemap.py`, `import_character_art.py`, `import_background_art.py`). |
+| `scripts/` | Verification, art import, and build guards (`link_check.py`, `cache_bump_guard.py`, `placeholder_audit.py`, `pipeline_roundtrip.py`, `analyze_decodability.py`, `build_phonics_scope.py`, `check_game_cache.py`, `generate_sitemap.py`, `import_character_art.py`, `import_background_art.py`). |
 
 **Root HTML pages (13 active entry points — not loose scratch files)**
 - **Reader & Family Pages:** `index.html` (main catalog, badge shelf, 5-stage reading plan), `characters.html` ("Meet the Friends": Maya, Marcus, Sophie, James), `reading-passport.html` (printable 14-location passport), `book-nook.html` & `book-nook-bookplate.html` (book donation hub & printable bookplates).
@@ -64,6 +64,7 @@ python scripts/link_check.py
 python scripts/cache_bump_guard.py
 python scripts/placeholder_audit.py
 python scripts/pipeline_roundtrip.py   # books/ must equal what the specs render (CI runs this)
+python scripts/check_game_cache.py     # every picture a game can load is in sw.js's offline cache
 
 # Headless browser smoke test: all books + games load with 0 console errors (needs Playwright
 # available to node; it is not a repo dependency). Serves this folder itself on a free port.

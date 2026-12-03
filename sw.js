@@ -6,7 +6,7 @@
        so a book a child has read once will still open with no connection.
    Bump CACHE_VERSION whenever site files change, so old copies are cleared. */
 
-const CACHE_VERSION = 'littlesprout-v50';
+const CACHE_VERSION = 'littlesprout-v51';
 
 const SHELL = [
   './',
@@ -64,6 +64,18 @@ const GAME_BACKGROUNDS = [
   './assets/games/garden_harvest_item2.jpg'
 ];
 
+// Art that single games load beyond the pose sets below. scripts/check_game_cache.py
+// reads every game and fails if a picture a game can show is missing from this cache.
+const GAME_ART = [
+  './assets/sprites/marcus_happy_reaching.png',   // Block Balance
+  './assets/sprites/maya_happy_walking.png',      // Garden Harvest
+  './assets/sprites/maya_surprised_running.png'   // Garden Harvest
+];
+
+// Helper Detective shows the background of each helper's place (games/helper_detective.html HELPERS).
+const HELPER_PLACES = ['firestation', 'police', 'library', 'doctor', 'school', 'barbershop',
+  'bakery', 'garden', 'postoffice', 'repair', 'center'];
+
 const SPRITE_CHARACTERS = ['maya', 'marcus', 'sophie', 'james'];
 const SPRITE_MOODS = ['happy', 'sad', 'surprised', 'frustrated', 'neutral'];
 const HAPPY_POSES = ['standing', 'waving', 'hands', 'looking', 'jumping', 'pointing', 'kneeling', 'running', 'sitting'];
@@ -82,17 +94,25 @@ function gameSpriteUrls() {
   return urls;
 }
 
-const PRECACHE = SHELL.concat(GAME_PAGES, GAME_BACKGROUNDS, gameSpriteUrls());
+const PRECACHE = Array.from(new Set(SHELL.concat(
+  GAME_PAGES,
+  GAME_BACKGROUNDS,
+  GAME_ART,
+  HELPER_PLACES.map(function (place) { return './assets/backgrounds/' + place + '.jpg'; }),
+  gameSpriteUrls()
+)));
+
+// Add each file on its own so one miss can't break install; returns the URLs that failed.
+function precache(cache, urls) {
+  return Promise.all(urls.map(function (url) {
+    return cache.add(url).then(function () { return null; }, function () { return url; });
+  })).then(function (failed) { return failed.filter(Boolean); });
+}
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_VERSION)
-      .then(function (cache) {
-        // addAll is all-or-nothing; add individually so one miss can't break install
-        return Promise.all(PRECACHE.map(function (url) {
-          return cache.add(url).catch(function () { return null; });
-        }));
-      })
+      .then(function (cache) { return precache(cache, PRECACHE); })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -103,6 +123,14 @@ self.addEventListener('activate', function (event) {
       return Promise.all(keys.map(function (k) {
         if (k !== CACHE_VERSION) return caches.delete(k);
       }));
+    }).then(function () {
+      // A file that failed during install (a dropped connection) would otherwise stay
+      // missing until the next CACHE_VERSION: try once more for anything not cached yet.
+      return caches.open(CACHE_VERSION).then(function (cache) {
+        return Promise.all(PRECACHE.map(function (url) {
+          return cache.match(url).then(function (hit) { return hit ? null : url; });
+        })).then(function (missing) { return precache(cache, missing.filter(Boolean)); });
+      }).catch(function () {});
     }).then(function () { return self.clients.claim(); })
   );
 });
