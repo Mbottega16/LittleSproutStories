@@ -74,6 +74,8 @@ const browser = await chromium.launch();
 let failed = 0;
 for (const path of pages) {
   const context = await browser.newContext();
+  // Keep the run silent: games speak their prompts, and headless Chrome would use the computer's voice.
+  await context.addInitScript(() => { if ('speechSynthesis' in window) speechSynthesis.speak = () => {}; });
   const page = await context.newPage();
   const errors = [];
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
