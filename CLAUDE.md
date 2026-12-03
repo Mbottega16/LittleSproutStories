@@ -65,6 +65,10 @@ python scripts/cache_bump_guard.py
 python scripts/placeholder_audit.py
 python scripts/pipeline_roundtrip.py   # books/ must equal what the specs render (CI runs this)
 
+# Headless browser smoke test: all books + games load with 0 console errors (needs Playwright
+# available to node; it is not a repo dependency). Serves this folder itself on a free port.
+node scripts/smoke_playwright.mjs
+
 # Reading levels and the approved-word check for every book's practice line
 python scripts/analyze_decodability.py          # report
 python scripts/analyze_decodability.py --write  # refresh reading_level + practice_words in the specs, then rebuild
