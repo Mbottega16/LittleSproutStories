@@ -13,7 +13,7 @@
       "index": 1,
       "image": "book1-page1.webp",
       "text_a": "Maya and Marcus were on their way to school when something enormous and gleaming stopped them mid-step — a fire truck, red as a ripe apple, parked outside the fire station with its ladders shining in the morning sun. “Whoa,” breathed Marcus. “It’s even bigger up close.”",
-      "text_b": "Maya and Marcus see a big red fire truck.",
+      "text_b": "Maya and Marcus see a big red truck.",
       "quiz": null
     },
     {
@@ -34,7 +34,7 @@
       "index": 4,
       "image": "book1-page4.webp",
       "text_a": "Alex showed them the great coiled hoses, thick as tree trunks, and the nozzle that shapes the water into a powerful stream. He let them hold a helmet — surprisingly heavy! — and pointed up at the ladder that could stretch taller than three giraffes. “Every tool has a job,” Alex said, “and we practice until using them feels easy.”",
-      "text_b": "Alex has a hose, a ladder, and a helmet.",
+      "text_b": "Alex has a bag, a ladder, and a helmet.",
       "quiz": null
     },
     {
@@ -48,14 +48,14 @@
       "index": 6,
       "image": "book1-page6.webp",
       "text_a": "Inside, the station smelled of toast and coffee. There was a kitchen with a long table, beds in a quiet room, and a list of chores on the wall — cooking, sweeping, washing the truck. “We live here on our work days,” said Alex, “so the crew becomes like a second family. But even at dinner, even at midnight, we must always, always be ready to go.”",
-      "text_b": "The fire station is like a home.",
+      "text_b": "The station is like a home.",
       "quiz": null
     },
     {
       "index": 7,
       "image": "book1-page7.webp",
       "text_a": "“The best fire,” Alex told them, kneeling down, “is the one that never starts.” He pressed the button on a smoke alarm — chirp! — and taught them the rules: if the alarm sounds, get out and stay out, and run to your family’s meeting spot. “Part of my job is teaching kids like you, so nobody gets hurt at all.”",
-      "text_b": "If the alarm beeps, go out and stay out.",
+      "text_b": "If the alarm rings, go out and stay out.",
       "quiz": null
     },
     {

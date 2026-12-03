@@ -20,7 +20,7 @@
       "index": 2,
       "image": "book8-page2.webp",
       "text_a": "“Whoa, there,” said a gentle voice. Tom the gardener stepped out from behind the sunflowers, with dirt on his knees and a trowel in his hand. “I’m glad you’re here, Sophie. But before we pick anything, there’s something a gardener knows: some flowers are ready, and some need more time.”",
-      "text_b": "Tom says some flowers need more time.",
+      "text_b": "Tom says some flowers wait a bit.",
       "quiz": null
     },
     {
@@ -48,14 +48,14 @@
       "index": 6,
       "image": "book8-page6.webp",
       "text_a": "“Who is all this for?” asked Marcus, looking at the mountains of tomatoes. Tom smiled. “Everyone.” Families from the neighborhood each tended a patch and carried home bags of beans and zucchini. Extra vegetables went into a sharing box by the gate. Bees drifted from flower to flower, doing their own important work, and a robin had built her nest in the hedge. “A garden doesn’t just grow food,” Tom said. “It grows a whole neighborhood — people, bees, birds, and all.”",
-      "text_b": "The garden feeds the whole neighborhood.",
+      "text_b": "The garden helps the whole neighborhood.",
       "quiz": null
     },
     {
       "index": 7,
       "image": "book8-page7.webp",
       "text_a": "Then Tom became a teacher. He knelt beside two flowers — one wide open like a little umbrella, one squeezed tight and green. “Plants tell us what they need, if we know how to look,” he said. “Soft, open petals mean ‘I’m ready.’ A tight, green bud means ‘Not yet — I’m still growing.’” Sophie looked very carefully. “Part of my job,” Tom said, “is teaching people to read what the garden is saying.”",
-      "text_b": "Open petals mean ready. Tight buds mean not yet.",
+      "text_b": "Open petals mean ready. Closed buds mean not yet.",
       "quiz": null
     },
     {
@@ -84,7 +84,7 @@
       "index": 10,
       "image": "book8-page10.webp",
       "text_a": "Now Sophie searched like Tom had taught her — bed by bed, bloom by bloom, reading each flower the way you read a page. No. Not yet. Still growing. And then — there! One bright flower, open all the way, ready and waiting as if it had been saving itself just for her. She picked it slowly and carefully, holding it like a tiny treasure. And do you know? Finding it herself, after the waiting, felt even better than grabbing the very first flower she saw.",
-      "text_b": "Waiting can lead to something better.",
+      "text_b": "Waiting can help you grow.",
       "quiz": {
         "question": "What did Sophie learn?",
         "options": [
