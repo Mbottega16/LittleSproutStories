@@ -32,6 +32,8 @@ body.easyread .text-a, body.easyread .text-b { line-height:1.95; }
 .topbar button { background:#fff; border:2px solid var(--sprout); color:var(--sprout-dark); border-radius:20px;
   padding:6px 14px; font-size:14px; font-weight:bold; cursor:pointer; font-family:inherit; }
 .topbar button[aria-pressed="true"] { background:var(--sprout); color:#fff; }
+.topbar .close-btn { margin-right:auto; background:#fff; border:2px solid var(--sprout); color:var(--sprout-dark); border-radius:20px;
+  padding:6px 14px; font-size:14px; font-weight:bold; text-decoration:none; font-family:inherit; }
 
 .page-wrap { max-width:640px; margin:0 auto; padding:12px 20px 20px; }
 .page { background:#fff; border-radius:20px; padding:24px; box-shadow:0 4px 16px rgba(0,0,0,0.1); }
@@ -117,6 +119,8 @@ h1 { color:var(--sprout); font-size:28px; }
 <body>
 
 <div class="topbar">
+  <a class="close-btn" id="closeBtn" href="../index.html#library"
+     title="Close the book (Esc)">&#10005; Close</a>
   <button type="button" id="muteBtn" onclick="toggleMute()" aria-pressed="false"
           title="Sound on/off">&#128266;</button>
   <button type="button" id="easyBtn" onclick="toggleEasy()" aria-pressed="false"

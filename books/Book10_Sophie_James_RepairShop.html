@@ -32,6 +32,8 @@ body.easyread .text-a, body.easyread .text-b { line-height:1.95; }
 .topbar button { background:#fff; border:2px solid var(--sprout); color:var(--sprout-dark); border-radius:20px;
   padding:6px 14px; font-size:14px; font-weight:bold; cursor:pointer; font-family:inherit; }
 .topbar button[aria-pressed="true"] { background:var(--sprout); color:#fff; }
+.topbar .close-btn { margin-right:auto; background:#fff; border:2px solid var(--sprout); color:var(--sprout-dark); border-radius:20px;
+  padding:6px 14px; font-size:14px; font-weight:bold; text-decoration:none; font-family:inherit; }
 
 .page-wrap { max-width:640px; margin:0 auto; padding:12px 20px 20px; }
 .page { background:#fff; border-radius:20px; padding:24px; box-shadow:0 4px 16px rgba(0,0,0,0.1); }
@@ -117,6 +119,8 @@ h1 { color:var(--sprout); font-size:28px; }
 <body>
 
 <div class="topbar">
+  <a class="close-btn" id="closeBtn" href="../index.html#library"
+     title="Close the book (Esc)">&#10005; Close</a>
   <button type="button" id="muteBtn" onclick="toggleMute()" aria-pressed="false"
           title="Sound on/off">&#128266;</button>
   <button type="button" id="easyBtn" onclick="toggleEasy()" aria-pressed="false"
@@ -459,10 +463,21 @@ function nextPage() { if (current<total-1) { current++; sfxWhoosh(); show(curren
 function prevPage() { if (current>0) { current--; sfxWhoosh(); show(current); } }
 function restart() { current = 0; show(0); }
 
+/* ---------- keyboard: arrows turn pages, Esc closes ----------
+   Arrows are ignored with a modifier held (Alt+Left is the browser's own
+   Back) or while typing in a field. Esc first stops read-aloud if it is
+   speaking; pressed again (or when nothing is speaking) it closes the book. */
+function closeBook() {
+  stopSpeech();
+  window.location.href = document.getElementById('closeBtn').href;
+}
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'ArrowRight') nextPage();
-  else if (e.key === 'ArrowLeft') prevPage();
-  else if (e.key === 'Escape') stopSpeech();
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); prevPage(); }
+  else if (e.key === 'Escape') { e.preventDefault(); if (activeBtn) stopSpeech(); else closeBook(); }
 });
 
 /* ---------- quiz ---------- */

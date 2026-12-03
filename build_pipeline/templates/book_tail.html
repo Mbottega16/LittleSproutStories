@@ -118,10 +118,21 @@ function nextPage() { if (current<total-1) { current++; sfxWhoosh(); show(curren
 function prevPage() { if (current>0) { current--; sfxWhoosh(); show(current); } }
 function restart() { current = 0; show(0); }
 
+/* ---------- keyboard: arrows turn pages, Esc closes ----------
+   Arrows are ignored with a modifier held (Alt+Left is the browser's own
+   Back) or while typing in a field. Esc first stops read-aloud if it is
+   speaking; pressed again (or when nothing is speaking) it closes the book. */
+function closeBook() {
+  stopSpeech();
+  window.location.href = document.getElementById('closeBtn').href;
+}
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'ArrowRight') nextPage();
-  else if (e.key === 'ArrowLeft') prevPage();
-  else if (e.key === 'Escape') stopSpeech();
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  var t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); nextPage(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); prevPage(); }
+  else if (e.key === 'Escape') { e.preventDefault(); if (activeBtn) stopSpeech(); else closeBook(); }
 });
 
 /* ---------- quiz ---------- */
