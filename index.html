@@ -100,16 +100,52 @@
   .section-head p { font-size: 17px; font-weight: 600; color: var(--bark-soft); }
   .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
 
-  /* TWO ENGINES */
-  .engines { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 28px; align-items: start; }
-  .engine > img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; mix-blend-mode: multiply; }
-  .engine h3 { font-size: 26px; color: var(--sprout-dark); margin: 14px 0 6px; }
-  .engine ul { list-style: none; }
-  .engine li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; margin-top: 14px; }
-  .engine li img { width: 72px; height: 72px; }
-  .engine li h4 { font-size: 18px; margin-bottom: 2px; }
-  .engine li p { font-size: 15px; font-weight: 600; color: var(--bark-soft); line-height: 1.45; }
-  .engine-plus { align-self: start; margin-top: 90px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 62px; color: var(--rust); line-height: 1; }
+  /* LIBRARY / CARDS */
+  .library { background: var(--cream-deep); border-top: 1px solid var(--paper-line); border-bottom: 1px solid var(--paper-line); }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; }
+  .tier-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 10px; }
+  .tier-btn { font: inherit; font-weight: 800; font-size: 15px; padding: 10px 18px; border-radius: 999px; border: 2px solid var(--paper-line); background: #fff; color: var(--bark); cursor: pointer; }
+  .tier-btn:hover { border-color: var(--sprout); }
+  .tier-btn[aria-pressed="true"] { background: var(--bark); border-color: var(--bark); color: #fff; }
+  .tier-btn:focus-visible { outline: 3px solid var(--sprout); outline-offset: 2px; }
+  .skill-filter { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 6px auto 6px; }
+  .skill-filter-label { font-weight: 800; color: var(--bark-soft); margin-right: 4px; }
+  .skill-btn { font: inherit; font-weight: 800; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 2px dashed var(--paper-line); background: #fff; color: var(--bark); cursor: pointer; }
+  .skill-btn .step { display: inline-block; min-width: 20px; height: 20px; line-height: 20px; border-radius: 50%; background: var(--cream-deep); font-size: 12px; margin-right: 4px; }
+  .skill-btn:hover { border-color: var(--sprout); }
+  .skill-btn[aria-pressed="true"] { background: var(--sprout); border: 2px solid var(--sprout); color: #fff; }
+  .skill-btn[aria-pressed="true"] .step { background: rgba(255,255,255,0.3); }
+  .skill-btn:focus-visible { outline: 3px solid var(--sprout); outline-offset: 2px; }
+  .skill-help { text-align: center; font-weight: 600; color: var(--bark-soft); margin: 0 auto 6px; max-width: 640px; min-height: 1.4em; }
+  .card-phonics { font-size: 14px; font-weight: 700; color: var(--bark); background: var(--cream-deep); border-radius: 10px; padding: 6px 10px; margin: 0 0 10px; }
+  .card-phonics[hidden] { display: none; }
+  .tier-count { text-align: center; font-weight: 700; color: var(--bark-soft); margin: 0 0 24px; }
+  .card[hidden] { display: none; }
+  .card { background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid var(--paper-line); box-shadow: 0 6px 22px rgba(54,64,44,0.06); display: flex; flex-direction: column; transition: transform 0.18s, box-shadow 0.18s; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(54,64,44,0.12); }
+  .card-art { height: 168px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .card-art-emoji { font-size: 76px; filter: drop-shadow(0 6px 8px rgba(0,0,0,0.12)); }
+  .card-art-chars { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 100%; padding-top: 10px; }
+  .card-art-chars img { height: 150px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(54,64,44,0.14)); }
+  .card-art-chars.four img { height: 130px; }
+  .card-tag { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.92); font-weight: 800; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; padding: 5px 12px; border-radius: 50px; }
+  .card-body { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+  .card-kicker { font-weight: 800; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--sprout); margin-bottom: 7px; }
+  .card-body h3 { font-size: 21px; color: var(--bark); margin-bottom: 8px; line-height: 1.15; }
+  .card-hint { display: block; font-size: 12.5px; font-weight: 800; color: var(--sprout); margin-bottom: 10px;
+    transition: opacity 0.2s ease; }
+  .card-desc { font-size: 14.5px; color: var(--bark-soft); font-weight: 600; max-height: 0; opacity: 0;
+    overflow: hidden; margin-bottom: 0;
+    transition: max-height 0.35s ease, opacity 0.25s ease, margin-bottom 0.35s ease; }
+  .card:hover .card-hint, .card:focus-within .card-hint, .card:active .card-hint { opacity: 0; height: 0; margin: 0; }
+  .card:hover .card-desc, .card:focus-within .card-desc, .card:active .card-desc { max-height: 220px; opacity: 1; margin-bottom: 18px; }
+  .card-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; margin-top: auto; }
+  .pill { font-size: 11.5px; font-weight: 800; padding: 4px 11px; border-radius: 50px; background: var(--cream-deep); color: var(--bark-soft); }
+  .pill-level { background: var(--sky); color: var(--sky-deep); }
+  .card-launch { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--sprout); color: #fff; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px; padding: 12px; border-radius: 14px; box-shadow: 0 3px 0 var(--sprout-dark); transition: transform 0.12s, box-shadow 0.12s; }
+  .card-launch:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--sprout-dark); }
+  .card.soon { opacity: 0.85; }
+  .card.soon .card-launch { background: #C9C2B2; box-shadow: 0 3px 0 #ABA593; cursor: default; pointer-events: none; }
 
   /* LIBRARY */
   .level { margin-top: 38px; }
@@ -330,49 +366,30 @@
       <h2>The library</h2>
       <p>18 books for ages 4&ndash;7, grouped by reading level. Each one has a &ldquo;Read the story to me&rdquo; button, so children can enjoy it before they can read alone.</p>
     </div>
-      <div class="level">
-        <h3>Level 1 <span>Just starting out</span></h3>
-        <div class="level-books">
-          <article class="item book">
-            <a class="item-launch" href="books/Book1_Maya_Marcus_FireStation.html">
-              <span class="item-art"><img src="assets/book1-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
-              <span class="item-title">Maya &amp; Marcus Visit the Fire Station</span>
-              <span class="item-lesson">Nervousness</span>
-            </a>
-            <a class="book-pdf" href="books/Book1_Maya_Marcus_FireStation.pdf" download aria-label="Download Book 1 as a printable PDF">Book 1 &middot; PDF</a>
-          </article>
-          <article class="item book">
-            <a class="item-launch" href="books/Book5_AllFour_School.html">
-              <span class="item-art"><img src="assets/book5-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
-              <span class="item-title">All Four Visit the Elementary School</span>
-              <span class="item-lesson">Missing a friend</span>
-            </a>
-            <a class="book-pdf" href="books/Book5_AllFour_School.pdf" download aria-label="Download Book 5 as a printable PDF">Book 5 &middot; PDF</a>
-          </article>
-          <article class="item book">
-            <a class="item-launch" href="books/Book11_AllFour_CommunityCenter.html">
-              <span class="item-art"><img src="assets/book11-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
-              <span class="item-title">All Four Visit the Community Center</span>
-              <span class="item-lesson">Waiting your turn</span>
-            </a>
-            <a class="book-pdf" href="books/Book11_AllFour_CommunityCenter.pdf" download aria-label="Download Book 11 as a printable PDF">Book 11 &middot; PDF</a>
-          </article>
-          <article class="item book">
-            <a class="item-launch" href="books/Book15_AllFour_Finale.html">
-              <span class="item-art"><img src="assets/book15-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
-              <span class="item-title">We Are Community Helpers Too</span>
-              <span class="item-lesson">Pride</span>
-            </a>
-            <a class="book-pdf" href="books/Book15_AllFour_Finale.pdf" download aria-label="Download Book 15 as a printable PDF">Book 15 &middot; PDF</a>
-          </article>
-          <article class="item book">
-            <a class="item-launch" href="books/Book17_Maya_Toy_Rabbit.html">
-              <span class="item-art"><img src="assets/book17-cover.webp" alt="" loading="lazy" width="1200" height="800"></span>
-              <span class="item-title">Maya and the Velveteen Rabbit</span>
-              <span class="item-lesson">Empathy</span>
-            </a>
-            <a class="book-pdf" href="books/Book17_Maya_Toy_Rabbit.pdf" download aria-label="Download Book 17 as a printable PDF">Book 17 &middot; PDF</a>
-          </article>
+    <div class="tier-filter" role="group" aria-label="Filter books by reading tier">
+      <button type="button" class="tier-btn" data-tier="all" aria-pressed="true">All books</button>
+      <button type="button" class="tier-btn" data-tier="1" aria-pressed="false">Tier 1 &middot; Ages 4&ndash;5</button>
+      <button type="button" class="tier-btn" data-tier="2" aria-pressed="false">Tier 2 &middot; Ages 5&ndash;6</button>
+      <button type="button" class="tier-btn" data-tier="3" aria-pressed="false">Tier 3 &middot; Ages 6&ndash;7</button>
+    </div>
+    <div class="skill-filter" role="group" aria-label="Filter books by phonics skill, in teaching order">
+      <span class="skill-filter-label">Phonics skill:</span>
+      <button type="button" class="skill-btn" data-skill="all" aria-pressed="true">Any skill</button>
+      <button type="button" class="skill-btn" data-skill="short" aria-pressed="false"><span class="step">1</span>Short vowels</button>
+      <button type="button" class="skill-btn" data-skill="blend" aria-pressed="false"><span class="step">2</span>Blends</button>
+      <button type="button" class="skill-btn" data-skill="digraph" aria-pressed="false"><span class="step">3</span>Digraphs</button>
+      <button type="button" class="skill-btn" data-skill="multi" aria-pressed="false"><span class="step">4</span>Two-syllable words</button>
+      <button type="button" class="skill-btn" data-skill="heart" aria-pressed="false"><span class="step">5</span>Heart words</button>
+    </div>
+    <p class="skill-help"></p>
+<!-- PHONICS-SCOPE:START (generated by scripts/build_phonics_scope.py; do not hand-edit) -->
+<script type="application/json" id="phonics-scope-data">{"Book10_Sophie_James_RepairShop":{"skills":{"blend":["broken","special","practices","first","proud","story"],"digraph":["whole","thank"],"heart":["feels","things"],"short":["fixed","tell","thank"]}},"Book11_AllFour_CommunityCenter":{"skills":{"blend":["friends","first","clap"],"digraph":["long","shows","watches","other","cheers"],"heart":["takes","waiting","feels"],"short":["kid","long","clap"]}},"Book12_Marcus_James_FireStation2":{"skills":{"blend":["brings","station","practice","drill","brave","crew"],"digraph":["brings","whole"],"heart":["feels","your","count"],"short":["brings","job","drill"]}},"Book14_AllFour_Garden":{"skills":{"blend":["friends","plant","first","try","best","grow"],"digraph":["checks","whole","back"],"heart":["same","take"],"short":["plant","checks","dig","job","kid","best"]}},"Book15_AllFour_Finale":{"skills":{"blend":["friends","felt","pretend","first","practice","classroom"],"digraph":["picks","teach"],"short":["felt","kid","picks","job","class"]}},"Book16_Marcus_Garden_Seeds":{"skills":{"blend":["green","plants","first","practice","sprouts"],"digraph":["checks","whole","share","back"],"short":["plants","checks","fills","pot","sun","back"]}},"Book17_Maya_Toy_Rabbit":{"skills":{"blend":["soft","hands","stories"],"digraph":["children","when","share"],"heart":["take","things","love","feels","real","read"],"multi":["rabbit","children","bigger"],"short":["an","box","soft","hands","when","hugs"]}},"Book18_James_Marcus_River_Picnic":{"skills":{"blend":["first","small","still","stay","grown","clean"],"digraph":["watch","shows","together","ducks"],"short":["sit","still","spill","got","jam","ducks"]}},"Book19_Sophie_Little_Mouse":{"skills":{"blend":["stuck","string","first","stop","must","soft"],"digraph":["something","stuck"],"short":["stuck","stop","must","soft","bin","let"]}},"Book1_Maya_Marcus_FireStation":{"skills":{"blend":["truck","practice","station","stay","scared","hand"],"digraph":["truck","checks","rings"],"multi":["ladder","helmet"],"short":["truck","checks","if","bell","rings","hand"]}},"Book2_Sophie_James_PoliceStation":{"skills":{"blend":["station","list","practice","stop","cross","frustrated"],"digraph":["checks","whole","share"],"heart":["things","feels"],"short":["checks","list","stop","cross","plan","bend"]}},"Book3_Maya_Sophie_Library":{"skills":{"blend":["practices","story"],"digraph":["shelf","teaches","check"],"heart":["feels","read","real"],"short":["shelf","check"]}},"Book4_Marcus_James_Doctor":{"skills":{"blend":["practice","clinic","stay","hands","stop","first"],"digraph":["whole","healthy","wash","pick"],"heart":["your","feels","loves"],"short":["hands","stop","pick","ask"]}},"Book5_AllFour_School":{"skills":{"blend":["friends","school","spot","practice"],"digraph":["school","teachers","teach","together"],"heart":["feels","paints","loves"],"multi":["lessons","helpers"],"short":["spot","us","tell","kids","miss"]}},"Book6_Marcus_Sophie_Barbershop":{"skills":{"blend":["cleans","clippers","scissors","practice","asks","first"],"digraph":["barbershop","fresh"],"multi":["clippers","better"],"short":["asks","fresh"]}},"Book7_Maya_James_Bakery":{"skills":{"blend":["starts","flour","just","practice","hands","snow"],"digraph":["checks","whole","wash","something"],"heart":["bake","real","your","takes","feels"],"short":["checks","just","hands"]}},"Book8_Sophie_Marcus_Garden":{"skills":{"blend":["flowers","plant","practice","hands","impatient","slow"],"digraph":["pick","checks","whole","shows","something","teaches"],"heart":["mean","feels","waiting"],"short":["pick","checks","plant","hands","buds","us"]}},"Book9_Maya_Marcus_PostOffice":{"skills":{"blend":["stamps","first","trip","practice","street","from"],"heart":["take","feels"],"multi":["letter","address"],"short":["stamps","trip","an","tells","from","trusts"]}}}</script>
+<!-- PHONICS-SCOPE:END -->
+    <p class="tier-count" aria-live="polite"></p>
+    <div class="card-grid">
+      <article class="card">
+        <div class="card-art" style="background:linear-gradient(160deg,#FFD9A0,#E8433F);">
+          <img class="card-cover" src="assets/book1-cover.webp" alt="Cover art" loading="lazy">          <span class="card-tag">Ready to read</span>
         </div>
       </div>
       <div class="level">
@@ -996,6 +1013,78 @@
 
   renderProgress();
   window.addEventListener('pageshow', renderProgress);
+
+  /* ---------- library filter: reading tier + phonics skill (scope & sequence) ----------
+     Tier buttons and skill buttons combine: a card shows when it matches both.
+     Skill data is generated from each book's child-read line by
+     scripts/build_phonics_scope.py and sits inline in #phonics-scope-data. */
+  (function() {
+    var grid = document.querySelector('.card-grid');
+    var tierButtons = document.querySelectorAll('.tier-btn');
+    var skillButtons = document.querySelectorAll('.skill-btn');
+    var count = document.querySelector('.tier-count');
+    var help = document.querySelector('.skill-help');
+    if (!grid || !tierButtons.length || !count) return;
+    var cards = grid.querySelectorAll('.card');
+    var scope = {};
+    try { scope = JSON.parse(document.getElementById('phonics-scope-data').textContent); } catch (e) { scope = {}; }
+    var SKILL_HELP = {
+      all: '',
+      short: 'Step 1 — one short vowel between consonants: sound out each letter.',
+      blend: 'Step 2 — two consonants side by side, both heard: bl, cr, st, tr…',
+      digraph: 'Step 3 — two letters that make one new sound: sh, ch, th, ck, ng, wh.',
+      multi: 'Step 4 — longer words made of simple parts: rab-bit, muf-fin.',
+      heart: 'Step 5 — tricky words taught before reading, learned “by heart”.'
+    };
+    var state = { tier: 'all', skill: 'all' };
+    /* Bands follow 10_Decodable_Word_List.md: Tier 1 = Books 1-5, Tier 2 = Books 6-12, Tier 3 = Books 14-19 */
+    Array.prototype.forEach.call(cards, function(card) {
+      var m = /Book\s+(\d+)/.exec(card.querySelector('.card-kicker').textContent);
+      var n = m ? parseInt(m[1], 10) : 0;
+      card.setAttribute('data-tier', n <= 5 ? '1' : n <= 12 ? '2' : '3');
+      var link = card.querySelector('.card-launch');
+      var id = link ? (/books\/([^\/]+)\.html/.exec(link.getAttribute('href')) || [])[1] : null;
+      var entry = id && scope[id];
+      card._skills = entry ? entry.skills : {};
+      card.setAttribute('data-skills', Object.keys(card._skills).join(' '));
+      var note = document.createElement('p');
+      note.className = 'card-phonics'; note.hidden = true;
+      var launch = card.querySelector('.card-launch');
+      if (launch) launch.parentNode.insertBefore(note, launch);
+      card._note = note;
+    });
+    function apply() {
+      var shown = 0;
+      Array.prototype.forEach.call(cards, function(card) {
+        var words = card._skills[state.skill];
+        var match = (state.tier === 'all' || card.getAttribute('data-tier') === state.tier) &&
+                    (state.skill === 'all' || !!words);
+        card.hidden = !match;
+        if (match) shown++;
+        if (state.skill !== 'all' && words) {
+          card._note.textContent = 'Practise: ' + words.join(', ');
+          card._note.hidden = false;
+        } else {
+          card._note.hidden = true;
+        }
+      });
+      Array.prototype.forEach.call(tierButtons, function(b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-tier') === state.tier ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(skillButtons, function(b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-skill') === state.skill ? 'true' : 'false');
+      });
+      if (help) help.textContent = SKILL_HELP[state.skill] || '';
+      count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' books';
+    }
+    Array.prototype.forEach.call(tierButtons, function(b) {
+      b.addEventListener('click', function() { state.tier = b.getAttribute('data-tier'); apply(); });
+    });
+    Array.prototype.forEach.call(skillButtons, function(b) {
+      b.addEventListener('click', function() { state.skill = b.getAttribute('data-skill'); apply(); });
+    });
+    apply();
+  })();
 
   /* ---------- offline support ---------- */
   if ('serviceWorker' in navigator) {
