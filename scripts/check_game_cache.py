@@ -6,7 +6,8 @@ Otherwise the game shows a broken picture when a child plays it with no connecti
 What it reads in each games/*.html:
   - every literal '../assets/...' file path (sprite maps, backgrounds, game art);
   - '../assets/backgrounds/'+place+'.jpg' -> each place:"..." in the game;
-  - spritePath(id, expr, pose) -> the game's CHARS x expressions x poses.
+  - spritePath(id, expr, pose) -> the game's CHARS x the (expression, pose) pairs it asks for
+    (setBuddy calls), or CHARS x expressions x poses where the game lists them separately.
 Any other path built at run time ('../assets/...'+x) fails the check, because it
 can't be verified; teach this script the new pattern when that happens.
 
@@ -60,12 +61,36 @@ def game_needs(html: str) -> tuple:
             needs.update(f"./assets/backgrounds/{p}.jpg" for p in places)
         elif prefix == "assets/sprites/" and "function spritePath" in html:
             ids = [c for c in re.findall(r"\[\s*['\"]([a-z]+)['\"]\s*,\s*['\"][A-Z]", html)]
-            exprs = js_list("EXPRESSIONS", html) or []
-            exprs += re.findall(r"spritePath\([^,]+,\s*['\"](\w+)['\"]", html)
-            poses = js_list("POSES", html) + re.findall(r"setBuddy\(\s*['\"](\w+)['\"]", html)
-            if not (ids and exprs and poses):
-                unknown.append(m.group(0))
-            needs.update(f"./assets/sprites/{i}_{e}_{p}.png" for i in ids for e in set(exprs) for p in set(poses))
+            if "function setBuddy" in html:
+                # Rhyme Time / Sentence Builder: the picture is spritePath(id, expr||'happy', pose), so the
+                # real combinations are the (expression, pose) pairs the setBuddy(...) calls ask for.
+                default = (re.findall(r"\bexpr\s*\|\|\s*['\"](\w+)['\"]", html) or [None])[0]
+                sentence_poses = re.findall(r"\bp\s*:\s*['\"](\w+)['\"]", html) + \
+                    re.findall(r"\bcurrentPose\s*=\s*['\"](\w+)['\"]", html)
+                pairs = set()
+                for call in re.finditer(r"(?<!function )setBuddy\(([^()]*)\)", html):
+                    args = [a.strip() for a in call.group(1).split(",")]
+                    lit = lambda a: (re.fullmatch(r"['\"](\w+)['\"]", a) or [None, None])[1]
+                    expr = lit(args[2]) if len(args) > 2 else default
+                    if lit(args[0]):
+                        poses = [lit(args[0])]
+                    elif args[0] == "currentPose" and sentence_poses:
+                        poses = sentence_poses
+                    else:
+                        poses = []
+                    if not (expr and poses):
+                        unknown.append(call.group(0))
+                    pairs.update((expr, pose) for pose in poses)
+                if not (ids and pairs):
+                    unknown.append(m.group(0))
+                needs.update(f"./assets/sprites/{i}_{e}_{p}.png" for i in ids for e, p in pairs)
+            else:
+                exprs = js_list("EXPRESSIONS", html) or []
+                exprs += re.findall(r"spritePath\([^,]+,\s*['\"](\w+)['\"]", html)
+                poses = js_list("POSES", html) + re.findall(r"setBuddy\(\s*['\"](\w+)['\"]", html)
+                if not (ids and exprs and poses):
+                    unknown.append(m.group(0))
+                needs.update(f"./assets/sprites/{i}_{e}_{p}.png" for i in ids for e in set(exprs) for p in set(poses))
         else:
             unknown.append(m.group(0))
     return needs, unknown
