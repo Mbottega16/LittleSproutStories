@@ -111,7 +111,6 @@
     }
   ],
   "end_screen": {
-    "badge_emoji": "&#127941;",
     "badge_label_html": "Garden Explorer",
     "ask": "What is something worth waiting for?",
     "words_to_grow": "sprout, bud, petal, bloom, soil, tend, patient, gentle, notice, ready. Point at the tools as you name them — trowel, watering can, gloves, wheelbarrow, seed packets, rain gauge.",

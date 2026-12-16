@@ -111,7 +111,6 @@
     }
   ],
   "end_screen": {
-    "badge_emoji": "&#127941;",
     "badge_label_html": "Fire Station Explorer",
     "ask": "Which fire station tool would you most like to hold, and why?",
     "words_to_grow": "gleaming, enormous, coiled, stream, practice, emergency, crew, steady, brave. Point at the tools as you name them — hose, nozzle, ladder, air tank, radio, helmet.",

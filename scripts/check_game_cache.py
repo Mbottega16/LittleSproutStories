@@ -99,7 +99,7 @@ def game_needs(html: str) -> tuple:
 def main() -> int:
     cached = precache_set()
     problems = 0
-    games = sorted((ROOT / "games").glob("*.html"))
+    games = sorted((ROOT / "games").glob("*.html")) + sorted((ROOT / "games").glob("*.css"))
     total = 0
     for game in games:
         needs, unknown = game_needs(game.read_text(encoding="utf-8"))
@@ -120,7 +120,7 @@ def main() -> int:
     if problems:
         print(f"\n{problems} problem(s). Add the files to sw.js (GAME_ART / HELPER_PLACES) and bump CACHE_VERSION.")
         return 1
-    print(f"OK: all {len(games)} games' {total} asset loads are precached and on disk.")
+    print(f"OK: all {len(games)} game files' {total} asset loads are precached and on disk.")
     return 0
 
 

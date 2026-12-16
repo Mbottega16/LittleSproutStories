@@ -24,8 +24,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Nunito',sans-serif;color:var(--bark);min-height:100vh;
  background-color:var(--cream);
- background-image:linear-gradient(rgba(251,246,236,.6),rgba(251,246,236,.6)),url('../assets/backgrounds/school_3.jpg');
- background-size:cover;background-position:center;background-repeat:no-repeat;
  display:flex;flex-direction:column;align-items:center;padding:18px;line-height:1.5}
 h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .topbar{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -38,8 +36,7 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 :focus-visible{outline:3px solid var(--sky-deep);outline-offset:3px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.stage{position:relative;width:100%;max-width:800px;aspect-ratio:4/3;border-radius:22px;overflow:hidden;
- box-shadow:0 12px 34px rgba(54,64,44,.22);background:#1a1a1a;container-type:inline-size}
+.stage{position:relative;width:100%;max-width:800px;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#1a1a1a;container-type:inline-size}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #ui-layer{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;
  justify-content:space-between;padding:3cqw}
@@ -56,7 +53,7 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .play-btn:active{transform:translateY(2px)}
 .leaderboard{padding:1cqw 0;margin-bottom:3cqw;font-size:clamp(14px,3cqw,24px);font-weight:700;color:#4F5842;border-bottom:2px solid #E2D5B9}
 .score-pop{transform:scale(1.2);color:#ffeb3b}
-body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .sub{line-height:1.9}.topbar-right{display:flex;align-items:center;gap:10px}.aa{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--sprout-dark);background:#fff;border:2px solid var(--paper-line);border-radius:50px;padding:8px 16px;cursor:pointer}.aa[aria-pressed="true"]{background:var(--sprout);color:#fff;border-color:var(--sprout)}.aa,.back{transition:transform .12s ease}.aa:active,.back:active{transform:scale(.93)}.confetti-piece{position:fixed;top:-12px;width:10px;height:14px;opacity:.95;pointer-events:none;z-index:999;animation:confettiFall linear forwards}@keyframes confettiFall{to{transform:translateY(110vh) rotate(560deg);opacity:.6}}@media(prefers-reduced-motion:reduce){.aa:active,.back:active{transform:none}.confetti-piece{display:none}}</style></head><body><div class="topbar"><a class="back" href="../index.html">&#8592; Back</a><div class="topbar-right"><button type="button" class="aa" id="easyBtn" onclick="toggleEasy()" aria-pressed="false" title="Easier-to-read spacing">Aa</button><button type="button" class="aa" id="muteBtn" onclick="toggleMute()" aria-pressed="false" title="Sound on/off">🔊</button><div class="stars" id="stars"></div></div></div>
+body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .sub{line-height:1.9}.topbar-right{display:flex;align-items:center;gap:10px}.aa{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--sprout-dark);background:#fff;border:2px solid var(--paper-line);border-radius:50px;padding:8px 16px;cursor:pointer}.aa[aria-pressed="true"]{background:var(--sprout);color:#fff;border-color:var(--sprout)}.aa,.back{transition:transform .12s ease}.aa:active,.back:active{transform:scale(.93)}.confetti-piece{position:fixed;top:-12px;width:10px;height:14px;opacity:.95;pointer-events:none;z-index:999;animation:confettiFall linear forwards}@keyframes confettiFall{to{transform:translateY(110vh) rotate(560deg);opacity:.6}}@media(prefers-reduced-motion:reduce){.aa:active,.back:active{transform:none}.confetti-piece{display:none}}</style><link rel="stylesheet" href="games.css"></head><body><div class="topbar"><a class="back" href="../index.html">&#8592; Back</a><div class="topbar-right"><button type="button" class="aa" id="easyBtn" onclick="toggleEasy()" aria-pressed="false" title="Easier-to-read spacing">Aa</button><button type="button" class="aa" id="muteBtn" onclick="toggleMute()" aria-pressed="false" title="Sound on/off">🔊</button><div class="stars" id="stars"></div></div></div>
 <h1 class="title">River Hop</h1>
 <p class="sub">Help James hop down the river. Tap (or press Space) to jump &mdash; tap again in the air to double-jump.</p>
 <div class="stage" id="game-container">
@@ -76,6 +73,9 @@ body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .sub{line-hei
 <script>
 const GAME_ID = 'river_hop';
 const assets = {
+    river: { src: "../assets/ui/river-bg.webp", img: null },
+    lilypad: { src: "../assets/ui/lilypad.webp", img: null },
+    log: { src: "../assets/ui/log.webp", img: null },
     james_idle: { src: "../assets/sprites/james_happy_standing.png", img: null },
     james_jump: { src: "../assets/sprites/james_happy_jumping.png", img: null },
     james_surprised: { src: "../assets/sprites/james_surprised_hands.png", img: null }
@@ -329,34 +329,17 @@ function update(dt) {
 
 // Procedural art
 function drawBackground(ctx) {
-    // Water gradient
-    const bgGradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    bgGradient.addColorStop(0, "#81D4FA"); // Sky blue
-    bgGradient.addColorStop(0.3, "#4FC3F7"); // Horizon
-    bgGradient.addColorStop(0.31, "#0288D1"); // Deep water
-    bgGradient.addColorStop(1, "#01579B"); // Darkest water
-    ctx.fillStyle = bgGradient;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Riverbank (parallax background)
-    ctx.fillStyle = "#81C784";
-    ctx.beginPath();
-    const bankOffset = (distanceTraveled * 0.2) % 400;
-    ctx.moveTo(0, 200);
-    for (let i = -100; i <= canvas.width + 100; i+= 100) {
-        ctx.lineTo(i - bankOffset, 200 + Math.sin(i * 0.05)*20);
-    }
-    ctx.lineTo(canvas.width, 0);
-    ctx.lineTo(0, 0);
-    ctx.fill();
-
-    // Distant trees
-    ctx.fillStyle = "#388E3C";
-    for(let i=0; i<8; i++) {
-        const tx = (i * 150 - bankOffset * 0.8 + 800) % 900 - 50;
-        ctx.beginPath(); ctx.arc(tx, 150, 40, 0, Math.PI*2); ctx.fill();
-        ctx.beginPath(); ctx.arc(tx-20, 170, 30, 0, Math.PI*2); ctx.fill();
-        ctx.beginPath(); ctx.arc(tx+20, 170, 30, 0, Math.PI*2); ctx.fill();
+    const scene = assets.river.img;
+    if (scene) {
+        // drift the painting, mirroring every other copy so the edges meet
+        const offset = (distanceTraveled * 0.2) % (canvas.width * 2);
+        for (let i = 0; i < 3; i++) {
+            ctx.save();
+            ctx.translate(i * canvas.width - offset, 0);
+            if (i % 2) { ctx.translate(canvas.width, 0); ctx.scale(-1, 1); }
+            ctx.drawImage(scene, 0, 0, canvas.width, canvas.height);
+            ctx.restore();
+        }
     }
 
     // Water waves (parallax foreground)
@@ -376,46 +359,13 @@ function drawPlatform(ctx, p) {
     ctx.save();
     ctx.translate(p.x, p.y);
 
-    // Cast shadow on water
-    ctx.fillStyle = "rgba(0,0,0,0.3)";
-    ctx.beginPath(); ctx.ellipse(p.w/2, 20, p.w/2, 10, 0, 0, Math.PI*2); ctx.fill();
-
-    if (p.type === "lilypad") {
-        ctx.fillStyle = "#4CAF50";
-        ctx.strokeStyle = "#1B5E20";
-        ctx.lineWidth = 4;
-
-        ctx.beginPath();
-        // Lily pad with a slice cut out
-        ctx.arc(p.w/2, 0, p.w/2, 0.2, Math.PI*2 - 0.2);
-        ctx.lineTo(p.w/2, 0);
-        ctx.closePath();
-        ctx.fill(); ctx.stroke();
-
-        // Lily pad veins
-        ctx.strokeStyle = "#388E3C";
-        ctx.lineWidth = 2;
-        for(let i=1; i<5; i++) {
-            ctx.beginPath(); ctx.moveTo(p.w/2, 0);
-            ctx.lineTo(p.w/2 + Math.cos(i*1.2)*p.w*0.4, Math.sin(i*1.2)*p.w*0.4);
-            ctx.stroke();
-        }
-
-    } else if (p.type === "log") {
-        ctx.fillStyle = "#795548";
-        ctx.strokeStyle = "#3E2723";
-        ctx.lineWidth = 4;
-
-        // Log body
-        ctx.beginPath();
-        ctx.roundRect(0, -10, p.w, 20, 10);
-        ctx.fill(); ctx.stroke();
-
-        // Wood grain
-        ctx.strokeStyle = "#5D4037";
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(20, -5); ctx.bezierCurveTo(p.w/2, -10, p.w/2, 0, p.w-20, -5); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(10, 5); ctx.bezierCurveTo(p.w/2, 0, p.w/2, 10, p.w-10, 5); ctx.stroke();
+    const art = assets[p.type].img;
+    if (art) {
+        // soft shadow on the water, then the painted pad or log
+        ctx.fillStyle = "rgba(20,50,80,0.25)";
+        ctx.beginPath(); ctx.ellipse(p.w/2, 16, p.w/2, 10, 0, 0, Math.PI*2); ctx.fill();
+        if (p.type === "log") ctx.drawImage(art, -4, -18, p.w + 8, 38);
+        else ctx.drawImage(art, 0, -p.w * 0.2, p.w, p.w * 0.4);
     }
 
     ctx.restore();
@@ -482,12 +432,6 @@ function draw() {
     });
     ctx.globalAlpha = 1.0;
 
-    // Vignette
-    const gradient = ctx.createRadialGradient(canvas.width/2, canvas.height/2, canvas.width * 0.4, canvas.width/2, canvas.height/2, canvas.width * 0.8);
-    gradient.addColorStop(0, "rgba(0,0,0,0)");
-    gradient.addColorStop(1, "rgba(0,0,0,0.4)");
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.restore();
 }

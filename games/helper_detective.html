@@ -24,8 +24,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Nunito',sans-serif;color:var(--bark);min-height:100vh;
  background-color:var(--cream);
- background-image:linear-gradient(rgba(251,246,236,.7),rgba(251,246,236,.7)),url('../assets/backgrounds/center.jpg');
- background-size:cover;background-position:center;background-repeat:no-repeat;
  display:flex;flex-direction:column;align-items:center;padding:18px;line-height:1.5}
 h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .topbar{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -35,14 +33,11 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .stars{font-size:22px;letter-spacing:2px;min-height:28px}
 .title{text-align:center;margin-bottom:6px;font-size:clamp(26px,5vw,38px);color:var(--bark)}
 .sub{text-align:center;color:var(--bark-soft);font-weight:700;margin-bottom:22px;font-size:16px}
-.panel{background:#fff;border:1px solid var(--paper-line);border-radius:26px;padding:26px;
- box-shadow:0 8px 26px rgba(54,64,44,.08);width:100%;max-width:860px}
-.btn{background:var(--sun);color:#5A4200;border:none;border-radius:50px;padding:14px 30px;font-size:18px;
- box-shadow:0 5px 0 var(--sun-deep);cursor:pointer;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--sun-deep)}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sun-deep)}
-.btn.green{background:var(--sprout);color:#fff;box-shadow:0 5px 0 var(--sprout-dark)}
-.btn.green:hover{box-shadow:0 7px 0 var(--sprout-dark)}
+.panel{background:#fff;border:1px solid var(--paper-line);border-radius:26px;padding:26px;width:100%;max-width:860px}
+.btn{background:var(--sun);color:#5A4200;border:none;border-radius:50px;padding:14px 30px;font-size:18px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px)}
+.btn.green{background:var(--sprout);color:#fff}
 .center{text-align:center}
 .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 :focus-visible{outline:3px solid var(--sky-deep);outline-offset:3px;border-radius:8px}
@@ -59,7 +54,6 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .case{border:2px dashed var(--paper-line);border-radius:18px;padding:16px;margin-bottom:16px;background:var(--cream-deep)}
 .case-photo{width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:10px;background:var(--paper-line)}
 .case-helper{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:4px}
-.case-emoji{font-size:44px}
 .case-name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px;color:var(--sprout-deep)}
 .case-role{font-size:14px;color:var(--bark-soft);font-weight:700}
 .q{text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;margin-bottom:14px}
@@ -70,13 +64,12 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
  display:flex;align-items:center;gap:10px}
 .opt:hover{border-color:var(--sprout);transform:translateY(-2px)}
 .opt img{width:52px;height:40px;object-fit:cover;border-radius:8px;flex-shrink:0}
-.opt .opt-emoji{font-size:30px;flex-shrink:0}
 .opt.right{background:#E8F4DC;border-color:var(--sprout);color:var(--sprout-deep)}
 .opt.wrong{background:#FCE0EE;border-color:var(--berry)}
 .hint{text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;
  color:var(--bark-soft);min-height:30px;margin:16px 0 4px}
 .streak{text-align:center;font-size:14px;font-weight:800;color:var(--sun-deep);min-height:20px}
-body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .hint,body.easyread .sub{line-height:1.9}.topbar-right{display:flex;align-items:center;gap:10px}.aa{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--sprout-dark);background:#fff;border:2px solid var(--paper-line);border-radius:50px;padding:8px 16px;cursor:pointer}.aa[aria-pressed="true"]{background:var(--sprout);color:#fff;border-color:var(--sprout)}.btn,.opt,.aa,.back{transition:transform .12s ease}.btn:active,.opt:not(.locked):active,.aa:active,.back:active{transform:scale(.97)}.confetti-piece{position:fixed;top:-12px;width:10px;height:14px;opacity:.95;pointer-events:none;z-index:999;animation:confettiFall linear forwards}@keyframes confettiFall{to{transform:translateY(110vh) rotate(560deg);opacity:.6}}@media(prefers-reduced-motion:reduce){.btn:active,.opt:active,.aa:active,.back:active{transform:none}.confetti-piece{display:none}}</style></head><body>
+body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .hint,body.easyread .sub{line-height:1.9}.topbar-right{display:flex;align-items:center;gap:10px}.aa{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--sprout-dark);background:#fff;border:2px solid var(--paper-line);border-radius:50px;padding:8px 16px;cursor:pointer}.aa[aria-pressed="true"]{background:var(--sprout);color:#fff;border-color:var(--sprout)}.btn,.opt,.aa,.back{transition:transform .12s ease}.btn:active,.opt:not(.locked):active,.aa:active,.back:active{transform:scale(.97)}.confetti-piece{position:fixed;top:-12px;width:10px;height:14px;opacity:.95;pointer-events:none;z-index:999;animation:confettiFall linear forwards}@keyframes confettiFall{to{transform:translateY(110vh) rotate(560deg);opacity:.6}}@media(prefers-reduced-motion:reduce){.btn:active,.opt:active,.aa:active,.back:active{transform:none}.confetti-piece{display:none}}</style><link rel="stylesheet" href="games.css"></head><body>
 <div class="topbar"><a class="back" href="../index.html">&#8592; Back</a><div class="topbar-right"><button type="button" class="aa" id="easyBtn" onclick="toggleEasy()" aria-pressed="false" title="Easier-to-read spacing">Aa</button><button type="button" class="aa" id="muteBtn" onclick="toggleMute()" aria-pressed="false" title="Sound on/off">🔊</button><div class="stars" id="stars"></div></div></div>
 <h1 class="title">Helper Detective</h1>
 <p class="sub">Real helpers and places from all 14 books &mdash; solve the case.</p>
@@ -101,17 +94,17 @@ const CHARS=[["maya","Maya"],["marcus","Marcus"],["sophie","Sophie"],["james","J
 // Every helper's real name, job, and location -- pulled from the books'
 // own specs (each book's actual text_a lines), not invented.
 const HELPERS=[
- {name:"Alex",role:"Firefighter",place:"firestation",label:"Fire Station",emoji:"🚒"},
- {name:"Officer Jasmine",role:"Police Officer",place:"police",label:"Police Station",emoji:"👮"},
- {name:"Ms. Chen",role:"Librarian",place:"library",label:"Library",emoji:"📚"},
- {name:"Dr. Patel",role:"Doctor",place:"doctor",label:"Doctor's Office",emoji:"🩺"},
- {name:"Mr. Rodriguez",role:"Teacher",place:"school",label:"Elementary School",emoji:"🍎"},
- {name:"Mr. Smith",role:"Barber",place:"barbershop",label:"Barbershop",emoji:"✂️"},
- {name:"Keisha",role:"Baker",place:"bakery",label:"Bakery",emoji:"🧁"},
- {name:"Tom",role:"Gardener",place:"garden",label:"Garden",emoji:"🌻"},
- {name:"Rose",role:"Postal Worker",place:"postoffice",label:"Post Office",emoji:"✉️"},
- {name:"David",role:"Repair Helper",place:"repair",label:"Repair Shop",emoji:"🔧"},
- {name:"Nurse Aisha",role:"Nurse",place:"center",label:"Community Center",emoji:"🩹"}
+ {name:"Alex",role:"Firefighter",place:"firestation",label:"Fire Station"},
+ {name:"Officer Jasmine",role:"Police Officer",place:"police",label:"Police Station"},
+ {name:"Ms. Chen",role:"Librarian",place:"library",label:"Library"},
+ {name:"Dr. Patel",role:"Doctor",place:"doctor",label:"Doctor's Office"},
+ {name:"Mr. Rodriguez",role:"Teacher",place:"school",label:"Elementary School"},
+ {name:"Mr. Smith",role:"Barber",place:"barbershop",label:"Barbershop"},
+ {name:"Keisha",role:"Baker",place:"bakery",label:"Bakery"},
+ {name:"Tom",role:"Gardener",place:"garden",label:"Garden"},
+ {name:"Rose",role:"Postal Worker",place:"postoffice",label:"Post Office"},
+ {name:"David",role:"Repair Helper",place:"repair",label:"Repair Shop"},
+ {name:"Nurse Aisha",role:"Nurse",place:"center",label:"Community Center"}
 ];
 function bg(place){return '../assets/backgrounds/'+place+'.jpg';}
 
@@ -147,11 +140,11 @@ function newRound(){
   qEl.textContent='Which helper works at the '+current.label+'?';
   options.forEach((o,i)=>{
    const b=document.createElement('button'); b.className='opt';
-   b.innerHTML='<span class="opt-emoji">'+o.emoji+'</span><span>'+o.name+'<br><small style="font-weight:600;color:var(--bark-soft)">'+o.role+'</small></span>';
+   b.innerHTML='<span>'+o.name+'<br><small style="font-weight:600;color:var(--bark-soft)">'+o.role+'</small></span>';
    b.onclick=()=>guess(b,i); optsEl.appendChild(b);
   });
  } else {
-  caseEl.innerHTML='<div class="case-helper"><span class="case-emoji">'+current.emoji+'</span><div><div class="case-name">'+current.name+'</div><div class="case-role">'+current.role+'</div></div></div>';
+  caseEl.innerHTML='<div class="case-helper"><div><div class="case-name">'+current.name+'</div><div class="case-role">'+current.role+'</div></div></div>';
   qEl.textContent='Where does '+current.name+' work?';
   options.forEach((o,i)=>{
    const b=document.createElement('button'); b.className='opt';

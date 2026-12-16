@@ -19,6 +19,17 @@ This repo is public, so private planning notes stay in the owner's vault, not he
 
 ---
 
+## 2026-12-02 handoff (moved from CLAUDE.md on 2026-12-16)
+
+- **Last Worked On (2026-12-02, PC; Claude, then Gemini/Antigravity, then Claude):** the owner's polish list. New watercolor logo; home page rebuilt (scene pictures, two engines, level shelves, badge medallions); other pages flattened; new in-game poses and motion; paper start screens for the four action games; one text line on book covers; resources page rebuilt with 8 new Maryland entries and the dead links fixed. `CACHE_VERSION` is `littlesprout-v49`.
+- **Current State (2026-12-02):** on branch `polish/2026-12-anti-slop`, **not merged**, so the live site is unchanged. `pipeline_roundtrip.py` (now passes on Windows too), `link_check.py`, `placeholder_audit.py` pass. Headless: home page checks, all 12 games, all 18 books pass. Not checked: a real phone, Safari, and sound.
+- **Next Up:**
+  1. Owner review of the branch, then merge on the owner's word only.
+  2. Owner decision: approve the flagged Stream B words in `10_Decodable_Word_List.md` or rewrite those lines (`python scripts/analyze_decodability.py`).
+  3. `Little Sprout Stories Web.url` points to `littlesproutstories.com`, which did not load in a test; confirm whether that domain is real.
+  4. Deploy `rewards-api/` and connect live Stripe keys only with explicit spend/publish sign-off.
+  5. The `/sprout-access` checklist still looks for `.hotspot` and `.helper-slot`, which the current books no longer have.
+
 ## 2026-12-02 — polish pass: logo, home page, games, books, Maryland resources
 
 *PC · Claude, then Gemini/Antigravity, then Claude · branch `polish/2026-12-anti-slop`*

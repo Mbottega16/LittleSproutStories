@@ -20,73 +20,89 @@
 <meta name="theme-color" content="#5BA672">
 <title>All Four Friends Visit the Elementary School | Little Sprout Stories</title>
 <link rel="manifest" href="../manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root { --sprout:#5BA672; --sprout-dark:#3C7A52; --cream:#FBF6EC; --ink:#2b2b2b; }
+/* Storybook pages: words and pictures sit straight on watercolor paper. */
+:root { --sprout:#5BA672; --sprout-dark:#3C7A52; --deep:#2C5C3D; --cream:#FBF6EC; --ink:#36402C; --soft:#5E6650; }
 * { box-sizing:border-box; }
-body { margin:0; font-family:'Comic Sans MS','Segoe UI',sans-serif; background:var(--cream); color:var(--ink); }
+body { margin:0; font-family:'Andika','Comic Sans MS','Segoe UI',sans-serif; color:var(--ink); line-height:1.6;
+  background:#FBF6EC url('../assets/site-bg.webp') center/cover fixed; }
+h1, h2, button, summary, .start-btn, .close-btn, .level-line, .badge div { font-family:'Fredoka','Andika',sans-serif; font-weight:600; }
 
-body.easyread { font-family:'Verdana','Tahoma',sans-serif; letter-spacing:.045em; word-spacing:.16em; }
+body.easyread { font-family:'Andika','Verdana',sans-serif; letter-spacing:.045em; word-spacing:.16em; }
 body.easyread .text-a, body.easyread .text-b { line-height:1.95; }
 
-.topbar { max-width:640px; margin:0 auto; padding:10px 20px 0; display:flex; justify-content:flex-end; gap:8px; }
-.topbar button { background:#fff; border:2px solid var(--sprout); color:var(--sprout-dark); border-radius:20px;
-  padding:6px 14px; font-size:14px; font-weight:bold; cursor:pointer; font-family:inherit; }
-.topbar button[aria-pressed="true"] { background:var(--sprout); color:#fff; }
-.topbar .close-btn { margin-right:auto; background:#fff; border:2px solid var(--sprout); color:var(--sprout-dark); border-radius:20px;
-  padding:6px 14px; font-size:14px; font-weight:bold; text-decoration:none; font-family:inherit; }
+.topbar { max-width:760px; margin:0 auto; padding:8px 20px 0; display:flex; justify-content:flex-end; align-items:center; gap:14px; }
+.topbar button, .topbar .close-btn { background:none; border:0; border-radius:6px; padding:8px 6px; min-height:44px;
+  font-size:17px; color:var(--deep); cursor:pointer; text-decoration:none; }
+.topbar .close-btn { margin-right:auto; line-height:28px; }
+.topbar button:hover, .topbar .close-btn:hover, .topbar button[aria-pressed="true"] { text-decoration:underline;
+  text-decoration-thickness:3px; text-underline-offset:5px; }
+#muteBtn { width:44px; font-size:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C5C3D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12'/%3E%3C/svg%3E") center/28px no-repeat; }
+#muteBtn[aria-pressed="true"] { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C5C3D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E"); }
 
-.page-wrap { max-width:640px; margin:0 auto; padding:12px 20px 20px; }
-.page { background:#fff; border-radius:20px; padding:24px; box-shadow:0 4px 16px rgba(0,0,0,0.1); }
+.page-wrap { max-width:760px; margin:0 auto; padding:4px 20px 20px; }
 .cover { text-align:center; }
-.level-line { font-size:14px; font-weight:bold; color:var(--sprout-dark); margin:0 0 8px; }
-h1 { color:var(--sprout); font-size:28px; }
-.subtitle { font-size:17px; font-weight:normal; color:var(--ink); margin:8px 0 0; line-height:1.5; }
-.art { margin:16px 0; border-radius:16px; overflow:hidden; }
+.level-line { font-size:15px; color:var(--sprout-dark); margin:0; }
+h1 { color:var(--deep); font-size:clamp(28px,6vw,40px); line-height:1.2; margin:6px 0 0; }
+.subtitle { font-size:18px; margin:8px 0 0; }
+.art { margin:14px 0; border-radius:14px; overflow:hidden; }
 .art img { width:100%; height:auto; display:block; }
 
-.readaloud { display:inline-flex; align-items:center; gap:8px; background:#fff; border:2px solid var(--sprout);
-  color:var(--sprout-dark); border-radius:22px; padding:8px 16px; font-size:15px; font-weight:bold;
-  cursor:pointer; margin-top:14px; font-family:inherit; }
-.readaloud:hover { background:#f2fbf5; }
-.readaloud.speaking { background:var(--sprout); color:#fff; }
+.readaloud { display:inline-flex; align-items:center; gap:8px; background:none; border:0; border-radius:8px;
+  color:var(--deep); padding:8px 4px; min-height:44px; font-size:16px; cursor:pointer; }
+.readaloud .ra-icon { width:24px; height:24px; flex-shrink:0; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C5C3D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h4l5-4v14l-5-4H4z'/%3E%3Cpath d='M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12'/%3E%3C/svg%3E") center/contain no-repeat; }
+.readaloud:hover .ra-label { text-decoration:underline; text-underline-offset:5px; }
+.readaloud.speaking { background:url('../assets/ui/wash-yes.webp') center/100% 100% no-repeat; padding:8px 14px; }
 .readaloud[hidden] { display:none; }
 
-.text-a { font-size:18px; line-height:1.6; margin-top:12px; }
-.text-b-row { display:flex; align-items:center; gap:10px; margin-top:10px; }
-.text-b { font-size:20px; font-weight:bold; background:#eaf7ee; border-left:5px solid var(--sprout); padding:10px 14px; border-radius:8px; flex:1; }
-.readaloud-hint { margin-top:0; padding:6px 12px; font-size:13px; border-color:#ccc; color:#666; flex-shrink:0; }
-.readaloud-hint .ra-icon { font-size:14px; }
-.readaloud-hint:hover { background:#f7f7f7; }
+/* the grown-up's line, then the child's line: bigger, on a pale wash */
+.text-a { font-size:19px; margin-top:6px; }
+.text-b-row { display:flex; align-items:center; gap:12px; margin-top:14px; }
+.text-b { flex:1; font-size:clamp(23px,4.6vw,30px); font-weight:700; line-height:1.45; color:var(--deep);
+  padding:14px 26px; background:url('../assets/ui/choice.webp') center/100% 100% no-repeat; }
+.readaloud-hint { flex-shrink:0; font-size:15px; color:var(--soft); }
 .w.spoken { background:#FFE9A3; border-radius:4px; }
+@media (max-width:520px) {
+  .text-b-row { flex-direction:column; align-items:stretch; gap:2px; }
+  .readaloud-hint { align-self:flex-end; }
+}
 
-.quiz { margin-top:16px; background:#fff8e6; border-radius:12px; padding:14px; text-align:center; }
-.quiz-q { font-weight:bold; margin:0 0 8px; }
-.quiz button { display:block; width:100%; margin:6px 0; padding:12px; font-size:16px; border-radius:10px;
-  border:2px solid var(--sprout); background:#fff; cursor:pointer; font-family:inherit; }
-.quiz button.correct { background:var(--sprout); color:#fff; }
-.quiz button.wrong { background:#C6453B; color:#fff; }
-.quiz-feedback { min-height:22px; font-weight:bold; color:var(--sprout-dark); margin:6px 0 0; }
+.quiz { margin-top:26px; text-align:center; }
+.quiz-q { font-weight:700; font-size:20px; margin:0 0 6px; }
+.quiz button { display:block; width:100%; max-width:460px; margin:6px auto; padding:13px 20px; font-size:18px;
+  font-family:'Andika',sans-serif; color:var(--ink); border:0; border-radius:14px; cursor:pointer;
+  background:url('../assets/ui/choice.webp') center/100% 100% no-repeat; }
+.quiz button.correct { background-image:url('../assets/ui/wash-yes.webp'); font-weight:700; }
+.quiz button.wrong { background-image:url('../assets/ui/wash-no.webp'); }
+.quiz-feedback { min-height:24px; font-weight:700; color:var(--deep); margin:6px 0 0; }
 
-.start-btn { margin-top:20px; background:var(--sprout); color:#fff; border:none; padding:14px 28px; font-size:18px;
-  border-radius:30px; cursor:pointer; font-family:inherit; display:inline-block; text-decoration:none; }
-.start-btn.ghost { background:#fff; color:var(--sprout-dark); border:2px solid var(--sprout); }
-.end-btns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.start-btn { display:inline-block; margin-top:18px; padding:15px 40px; min-height:52px; font-size:19px; color:#fff;
+  border:0; border-radius:14px; cursor:pointer; text-decoration:none; text-shadow:0 1px 2px rgba(20,50,30,.55);
+  background:url('../assets/ui/button-leaf.webp') center/100% 100% no-repeat; }
+.start-btn.ghost { background:none; color:var(--deep); text-shadow:none; padding:15px 10px;
+  text-decoration:underline; text-underline-offset:5px; }
+.end-btns { display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap; }
 
-.nav-row { max-width:640px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; padding:0 20px 30px; gap:12px; }
-.nav-row button { background:var(--sprout); color:#fff; border:none; padding:12px 22px; border-radius:20px; font-size:16px; cursor:pointer; font-family:inherit; }
-.nav-row button:disabled { background:#ccc; cursor:default; }
-.progress { font-size:13px; color:#5c5c5c; }
+.nav-row { max-width:760px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; padding:0 20px 30px; gap:12px; }
+.nav-row button { border:0; border-radius:14px; cursor:pointer; font-size:19px; min-height:52px; padding:12px 34px;
+  color:#fff; text-shadow:0 1px 2px rgba(20,50,30,.55);
+  background:url('../assets/ui/button-leaf.webp') center/100% 100% no-repeat; }
+.nav-row #prevBtn { background:none; color:var(--deep); text-shadow:none; padding:12px 8px; }
+.nav-row button:disabled { opacity:.35; cursor:default; }
+.progress { font-size:14px; color:var(--soft); }
 
 .end-screen { text-align:center; }
-.badge { font-size:60px; }
-.badge div { font-size:18px; font-weight:bold; color:var(--sprout); }
-.saved-note { font-size:14px; color:var(--sprout-dark); font-weight:bold; min-height:20px; }
-.guide { text-align:left; background:#eaf7ee; border-radius:12px; padding:16px; margin-top:16px; }
-.guide summary { font-weight:bold; cursor:pointer; font-size:17px; }
+.badge { display:inline-block; }
+.badge img { width:150px; height:150px; border-radius:50%; object-fit:cover; border:4px solid #E1A400; display:block; margin:8px auto; }
+.badge div { font-size:20px; color:var(--deep); }
+.saved-note { font-size:15px; color:var(--sprout-dark); font-weight:700; min-height:20px; }
+.guide { text-align:left; border-top:2px solid #D9CDB0; padding-top:14px; margin-top:24px; }
+.guide summary { cursor:pointer; font-size:19px; color:var(--deep); }
 .guide p { margin:10px 0 0; }
-.standards { font-size:12px; color:#666; }
-.practice-note { font-size:12px; color:#666; font-weight:normal; }
-.level-tag { font-weight:normal; color:#4F5842; }
+.standards, .practice-note { font-size:14px; color:var(--soft); font-weight:400; }
+.level-tag { font-weight:500; color:var(--soft); }
 
 /* ---------- juice: page turns, taps, celebrations ---------- */
 .page-wrap.turn-in .page { animation: pageTurnIn .32s cubic-bezier(.2,.8,.3,1) both; }
@@ -95,12 +111,11 @@ h1 { color:var(--sprout); font-size:28px; }
 .start-btn, .nav-row button, .readaloud, .topbar button { transition:transform .12s ease; }
 .start-btn:active, .nav-row button:not(:disabled):active, .readaloud:active, .topbar button:active { transform:scale(.93); }
 
-.quiz button.correct { animation: correctGlow .6s ease; }
-@keyframes correctGlow { 0% { box-shadow:0 0 0 0 rgba(91,166,114,.55); } 100% { box-shadow:0 0 0 16px rgba(91,166,114,0); } }
+.quiz button.correct { animation: correctPop .5s ease; }
+@keyframes correctPop { 50% { transform:scale(1.05); } }
 .quiz button.wrong { animation: wrongShake .4s ease; }
 @keyframes wrongShake { 0%,100% { transform:translateX(0); } 25% { transform:translateX(-6px); } 75% { transform:translateX(6px); } }
 
-.badge { display:inline-block; }
 .badge.celebrate { animation: badgePop .6s cubic-bezier(.3,1.5,.4,1) both; }
 @keyframes badgePop { 0% { transform:scale(0) rotate(-15deg); } 60% { transform:scale(1.25) rotate(6deg); } 100% { transform:scale(1) rotate(0); } }
 
@@ -120,7 +135,7 @@ h1 { color:var(--sprout); font-size:28px; }
 
 <div class="topbar">
   <a class="close-btn" id="closeBtn" href="../index.html#library"
-     title="Close the book (Esc)">&#10005; Close</a>
+     title="Close the book (Esc)">Close</a>
   <button type="button" id="muteBtn" onclick="toggleMute()" aria-pressed="false"
           title="Sound on/off">&#128266;</button>
   <button type="button" id="easyBtn" onclick="toggleEasy()" aria-pressed="false"
@@ -134,19 +149,19 @@ h1 { color:var(--sprout); font-size:28px; }
   <h1>All Four Friends<br>Visit the Elementary School</h1>
   <p class="subtitle">A story about feeling worried — and knowing friends come back together</p>
   <div class="art"><img src="../assets/book5-cover.webp" alt="All Four Friends Visit the Elementary School — cover art" fetchpriority="high"></div>
-  <button class="start-btn" type="button" onclick="nextPage()">Start Reading &#9654;</button>
+  <button class="start-btn" type="button" onclick="nextPage()">Start Reading</button>
 </section></div>
 <div class="page-wrap" id="p1" style="display:none">
 <section class="page">
   <div class="art"><img src="../assets/book5-page1.webp" alt="Illustration for page 1 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">The elementary school had a flag on top, a playground as wide as a park, and doors that seemed made for giants. Maya, Marcus, Sophie, and James stood at the bottom of the steps, looking up. Today was a special sample day — a whole day of trying out being big-school kids.</div>
   <div class="text-b-row">
     <div class="text-b">Four friends visit school.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
 </section></div>
@@ -154,13 +169,13 @@ h1 { color:var(--sprout); font-size:28px; }
 <section class="page">
   <div class="art"><img src="../assets/book5-page2.webp" alt="Illustration for page 2 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">Out came a teacher with kind eyes and a wave for every single one of them. “Welcome, explorers!” he said. “I’m Mr. Rodriguez. Today each of you will try a different classroom for a little while. Would you like to see what a teacher’s day is really like?”</div>
   <div class="text-b-row">
     <div class="text-b">Mr. Rodriguez says hello.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
 </section></div>
@@ -168,13 +183,13 @@ h1 { color:var(--sprout); font-size:28px; }
 <section class="page">
   <div class="art"><img src="../assets/book5-page3.webp" alt="Illustration for page 3 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">“Before the children arrive,” said Mr. Rodriguez, “a teacher gets everything ready.” He showed them the classroom as it wakes up: the day’s schedule written big on the board, pencils sharpened to perfect points, books laid out open and waiting, and the class plant given its morning drink of water. “My first job every day isn’t teaching. It’s preparing — so that when my students walk in, the learning can start right away.”</div>
   <div class="text-b-row">
     <div class="text-b">Mr. Rodriguez gets the room ready.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
 </section></div>
@@ -182,13 +197,13 @@ h1 { color:var(--sprout); font-size:28px; }
 <section class="page">
   <div class="art"><img src="../assets/book5-page4.webp" alt="Illustration for page 4 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">Then came the choosing. Maya went to the art room, where brushes stood in jars like flowers. Marcus went to the science room, full of magnets and mystery jars. Sophie went to the gym, echoing and enormous. And James went to the library corner, where the books seemed to whisper. Four friends, four rooms, four whole worlds inside one school.</div>
   <div class="text-b-row">
     <div class="text-b">Each friend goes to a new spot.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
 </section></div>
@@ -196,13 +211,13 @@ h1 { color:var(--sprout); font-size:28px; }
 <section class="page">
   <div class="art"><img src="../assets/book5-page5.webp" alt="Illustration for page 5 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">In the teachers’ room, two teachers were practicing a science lesson on each other — pouring, fizzing, laughing when it bubbled over. “Teachers practice too?” gasped Marcus. “Of course!” said Mr. Rodriguez. “We try our lessons first, we plan together, and we talk about what worked. Good teaching isn’t an accident. It’s rehearsed, like a play.”</div>
   <div class="text-b-row">
     <div class="text-b">Teachers practice their lessons too.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
 </section></div>
@@ -210,13 +225,13 @@ h1 { color:var(--sprout); font-size:28px; }
 <section class="page">
   <div class="art"><img src="../assets/book5-page6.webp" alt="Illustration for page 6 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">All morning, the school hummed like a friendly machine. The nurse fixed a scraped knee. The cooks rolled out lunch in great shining trays. The custodian knew which door stuck and how to fix it. And the older kids — the big, tall, almost-grown-up kids — read stories to the younger ones, one careful page at a time. “No one runs a school alone,” said Mr. Rodriguez. “It takes a whole team of helpers.”</div>
   <div class="text-b-row">
     <div class="text-b">A school has many helpers.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
 </section></div>
@@ -224,13 +239,13 @@ h1 { color:var(--sprout); font-size:28px; }
 <section class="page">
   <div class="art"><img src="../assets/book5-page7.webp" alt="Illustration for page 7 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">“Teachers teach more than reading and numbers,” Mr. Rodriguez explained as they walked the hall in a quiet line. “We teach how to line up safely, how to ask for help, how to be kind when someone is new — even how to do a fire drill, calm and quick, like we practiced.” He smiled. “The subjects matter. But so does learning how to be together.”</div>
   <div class="text-b-row">
     <div class="text-b">Teachers teach us how to be together.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
 </section></div>
@@ -238,13 +253,13 @@ h1 { color:var(--sprout); font-size:28px; }
 <section class="page">
   <div class="art"><img src="../assets/book5-page8.webp" alt="Illustration for page 8 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">But alone in the art room, with the door closed and her friends far away down the long, long hall, Maya’s heart did a strange thing. She looked at the empty chairs around her table and wondered — were her friends having more fun without her? The room that had seemed so exciting suddenly seemed very, very quiet.</div>
   <div class="text-b-row">
     <div class="text-b">Maya feels sad.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
   <div class="quiz" data-answer="1" role="group" aria-label="Question">
@@ -261,13 +276,13 @@ h1 { color:var(--sprout); font-size:28px; }
 <section class="page">
   <div class="art"><img src="../assets/book5-page9.webp" alt="Illustration for page 9 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">Then Maya remembered the bird she had seen that morning — a flash of feathers outside her window. Slowly, she picked up a brush. Dip, swish, stroke. She painted the bird’s round body, its bright eye, its morning-sky background… and as the painting grew, the worry shrank, smaller and smaller, until there was barely any left at all.</div>
   <div class="text-b-row">
     <div class="text-b">Maya paints a bird.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
 </section></div>
@@ -275,13 +290,13 @@ h1 { color:var(--sprout); font-size:28px; }
 <section class="page">
   <div class="art"><img src="../assets/book5-page10.webp" alt="Illustration for page 10 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">At lunchtime, all four friends crashed together at one big table, bursting like popcorn with stories to share. “I missed you!” said Marcus. “But the science room was SO fun — something fizzed right over the top!” Everybody talked at once, and everybody laughed, and being back together felt just as good as they knew it would.</div>
   <div class="text-b-row">
     <div class="text-b">Friends tell about their day.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
   <div class="quiz" data-answer="1" role="group" aria-label="Question">
@@ -298,13 +313,13 @@ h1 { color:var(--sprout); font-size:28px; }
 <section class="page">
   <div class="art"><img src="../assets/book5-page11.webp" alt="Illustration for page 11 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">“You know my favorite part of teaching?” Mr. Rodriguez asked as he walked them to the bus. “It isn’t the board, and it isn’t the books. It’s this: watching every child find the room where their eyes light up. Maya found hers today.” Maya held her painting a little tighter. She really, really had.</div>
   <div class="text-b-row">
     <div class="text-b">Mr. Rodriguez loves to see kids grow.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
 </section></div>
@@ -312,19 +327,19 @@ h1 { color:var(--sprout); font-size:28px; }
 <section class="page">
   <div class="art"><img src="../assets/book5-page12.webp" alt="Illustration for page 12 of All Four Friends Visit the Elementary School" loading="lazy"></div>
   <button class="readaloud" type="button" onclick="readBlock(this,&#39;a&#39;)" data-label="Read the story to me" aria-label="Read the story to me">
-    <span class="ra-icon" aria-hidden="true">&#128266;</span><span class="ra-label">Read the story to me</span>
+    <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Read the story to me</span>
   </button>
   <div class="text-a">They compared their favorite parts of the day all the way to the bus — the fizzing jar, the echoing gym, the whispering books, the bird in the painting. Four friends, four adventures, one school. And tomorrow? Tomorrow they might miss each other again for a little while… and that would be perfectly okay.</div>
   <div class="text-b-row">
     <div class="text-b">It is OK to miss a friend.</div>
     <button class="readaloud readaloud-hint" type="button" onclick="readBlock(this,&#39;b&#39;)" data-label="Hint" aria-label="Read this practice line out loud, if you get stuck">
-      <span class="ra-icon" aria-hidden="true">&#128264;</span><span class="ra-label">Hint</span>
+      <span class="ra-icon" aria-hidden="true"></span><span class="ra-label">Hint</span>
     </button>
   </div>
 </section></div>
 <div class="page-wrap" id="p13" style="display:none">
 <section class="page end-screen">
-  <div class="badge"><span aria-hidden="true">&#127941;</span><div>School Explorer</div></div>
+  <div class="badge"><img src="../assets/book5-cover.webp" alt=""><div>School Explorer</div></div>
   <h2>Great reading!</h2>
   <p class="saved-note" id="savedNote"></p>
   <details class="guide">
@@ -336,17 +351,17 @@ h1 { color:var(--sprout); font-size:28px; }
     <p class="standards">Standards: RL.K.9, SL.K.4</p>
   </details>
   <div class="end-btns">
-    <button class="start-btn" type="button" onclick="restart()">Read Again &#9654;</button>
-    <a class="start-btn ghost" href="Book5_AllFour_School.pdf" download>&#128196; Download the printable PDF</a>
+    <button class="start-btn" type="button" onclick="restart()">Read Again</button>
+    <a class="start-btn ghost" href="Book5_AllFour_School.pdf" download>Download the printable PDF</a>
     <a class="start-btn ghost" href="../index.html">&#8592; More books</a>
   </div>
 </section></div>
 </main>
 
 <div class="nav-row">
-  <button id="prevBtn" type="button" onclick="prevPage()" disabled>&#9664; Back</button>
+  <button id="prevBtn" type="button" onclick="prevPage()" disabled>&#8592; Back</button>
   <span class="progress" id="progressLabel" aria-live="polite"></span>
-  <button id="nextBtn" type="button" onclick="nextPage()">Next &#9654;</button>
+  <button id="nextBtn" type="button" onclick="nextPage()">Next &#8594;</button>
 </div>
 
 <script>

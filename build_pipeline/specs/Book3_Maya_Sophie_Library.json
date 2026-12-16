@@ -111,7 +111,6 @@
     }
   ],
   "end_screen": {
-    "badge_emoji": "&#127941;",
     "badge_label_html": "Library Explorer",
     "ask": "Is there a way you like to do something that is different from your friends?",
     "words_to_grow": "rustly, enormous, catalogue, label, borrow, display, rehearse, embarrassed, tiptoes. Point at the tools as you name them — book drop, cart, spine label, catalogue computer, bookmark.",

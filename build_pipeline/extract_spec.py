@@ -118,13 +118,12 @@ def extract_book(html: str) -> dict:
         return _one(r"<p><b>%s:</b> (.*?)</p>" % re.escape(label), end_block, f"guide '{label}'", re.S).group(1)
 
     badge = _one(
-        r'<div class="badge"><span aria-hidden="true">(.*?)</span><div>(.*?)</div></div>',
+        r'<div class="badge"><img src="[^"]*" alt=""><div>(.*?)</div></div>',
         end_block,
         "end-screen badge",
     )
     spec["end_screen"] = {
-        "badge_emoji": badge.group(1),
-        "badge_label_html": badge.group(2),
+        "badge_label_html": badge.group(1),
         "ask": guide("Ask your child"),
         "words_to_grow": guide("Words to grow on"),
         "bigger_picture": guide("The bigger picture"),

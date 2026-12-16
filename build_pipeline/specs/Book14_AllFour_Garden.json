@@ -111,7 +111,6 @@
     }
   ],
   "end_screen": {
-    "badge_emoji": "&#127941;",
     "badge_label_html": "Garden Helper",
     "ask": "What is a fair way to share jobs with friends or family?",
     "words_to_grow": "tidy, earthy, trowel, crumbled, rotation, shallower, spaced, harvest, seasons. Point at the tools as you name them — trowel, watering can, seed packet, sun hat.",

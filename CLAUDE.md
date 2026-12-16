@@ -25,7 +25,7 @@ Interactive phonics storybooks (ages 4–7) and educational mini-games (ages 3�
 1. **"If it's on `main`, it's live."** GitHub Pages deploys directly from `main`. Non-trivial feature work goes on a feature branch + PR unless the user asks to land on `main`.
 2. **Never hand-edit `books/*.html`** — edit the JSON spec in `build_pipeline/specs/` (or the shared templates in `build_pipeline/templates/`, or `build_pipeline/render.py`), then run `python build_pipeline/build.py`. This works again since 2026-11-22: the specs were rebuilt from the live books and the output is byte-identical to `books/`. `scripts/pipeline_roundtrip.py` checks it and CI runs it, so a hand edit to a book makes CI fail. If you must hand-edit a book, run `python build_pipeline/extract_spec.py --all` right after, to copy the edit back into the spec.
 3. **COPPA & Zero Passive Tracking.** All child reading progress, stars, and badges stay strictly in browser `localStorage`. No third-party analytics or tracking pixels on kid-facing pages. Physical mailing addresses in `rewards-api` are collected only via Stripe Checkout (payment-as-parental-consent) and auto-purged after 90 days.
-4. **Double Engine Pedagogy (owner, restated 2026-12-16).** The two engines are the decodable text the child reads (`text_b`) beside the vocabulary-rich text a parent reads aloud (`text_a`). Social-emotional learning is not an engine, and emotional-regulation techniques are no longer part of the stories (too much). Some pages and the "For Grown-Ups" panels still carry the old framing. Keep the panel's `feeling`, `ask`, `try_this` fields out of factual comprehension games.
+4. **Double Engine Pedagogy (owner, restated 2026-12-16).** The two engines are the decodable text the child reads (`text_b`) beside the vocabulary-rich text a parent reads aloud (`text_a`). Social-emotional learning is not an engine, and emotional-regulation techniques are no longer part of the stories (too much). The "For Grown-Ups" panels no longer have `feeling` or `try_this`; keep `ask` out of factual comprehension games.
 5. **No failure states for kids:** games use non-punitive streaks, not timers or losses.
 6. **Plain HTML/CSS/JS only** — any new feature (flashcards, an OER library) follows the
    site's no-build-step, no-dependency convention, not React.
@@ -95,7 +95,7 @@ To keep context clean and avoid scanning thousands of vendor/binary files, **nev
 
 ## Rules & Gotchas
 
-- **Look (owner, 2026-12-02):** no boxed panels, label pills, eyebrow labels, emoji decoration or captions under every picture. Content sits on the paper. Keep the soft watercolor finish. For the two engines, see settled decision 4; "Social-emotional learning" is no longer one of their names.
+- **Look (owner, 2026-12-02):** no boxed panels, label pills, eyebrow labels, emoji decoration or captions under every picture. Content sits on the paper. Keep the soft watercolor finish. Games share `games/games.css`; painted pieces come from `scripts/paint_ui.py` and `scripts/paint_garden_items.py` (re-run them rather than drawing flat shapes in CSS or canvas). After importing character art run `scripts/clean_sprite_cutouts.py`. For the two engines, see settled decision 4; "Social-emotional learning" is no longer one of their names.
 - **Home page items use `.item` and `.item-launch`.** `renderProgress()` marks finished books and played games through those classes.
 - **Reward box counts the 14 community-helper books only** (`HELPER_BOOKS` in `index.html`). The badge shelf counts all 18.
 
@@ -104,8 +104,7 @@ To keep context clean and avoid scanning thousands of vendor/binary files, **nev
 - **`analyze_decodability.py --check` fails on the published text, on purpose.** The 12-page books use many words that are not in the approved list (for example fire, hose, safe, care, keep, time, right, soil, learn). Whether to approve them (Tier 3 words with picture support) or rewrite the lines is the owner's call. Do not approve words just to make the check pass, and keep `--check` out of the pre-push hook until that is decided.
 - **Several open PRs branch independently off `main`** and overlap in `index.html` and
   `sw.js` `CACHE_VERSION` — expect to resolve those on each merge.
-- **Games for older kids use only the factual helper layer** from the specs, never the
-  `feeling`/SEL fields.
+- **Games for older kids use only the factual helper layer** from the specs.
 - **Nothing that costs money or goes live** (Render deploy, live Stripe keys) without the
   owner's explicit sign-off.
 - **This repo is public:** keep private business notes in the owner's vault, not here.
@@ -114,11 +113,11 @@ To keep context clean and avoid scanning thousands of vendor/binary files, **nev
 
 *Overwrite this at the end of every session; move the previous handoff into `HISTORY.md` first.*
 
-- **Last Worked On (2026-12-02, PC; Claude, then Gemini/Antigravity, then Claude):** the owner's polish list. New watercolor logo; home page rebuilt (scene pictures, two engines, level shelves, badge medallions); other pages flattened; new in-game poses and motion; paper start screens for the four action games; one text line on book covers; resources page rebuilt with 8 new Maryland entries and the dead links fixed. `CACHE_VERSION` is `littlesprout-v49`.
-- **Current State (2026-12-02):** on branch `polish/2026-12-anti-slop`, **not merged**, so the live site is unchanged. `pipeline_roundtrip.py` (now passes on Windows too), `link_check.py`, `placeholder_audit.py` pass. Headless: home page checks, all 12 games, all 18 books pass. Not checked: a real phone, Safari, and sound.
+- **Last Worked On (2026-12-16, Mac; Claude):** removed the calming routines from stories and grown-ups pages; home page shows the two engines; watercolor restyle of the storybook reader and all 12 games; new Garden Harvest art; sprite cut-outs cleaned. `CACHE_VERSION` is `littlesprout-v57`.
+- **Current State:** on `main` (live). Link, placeholder, cache, phonics and round-trip checks pass; headless smoke 30/30. Not checked: a real phone or tablet, Safari, sound.
 - **Next Up:**
-  1. Owner review of the branch, then merge on the owner's word only.
-  2. Owner decision: approve the flagged Stream B words in `10_Decodable_Word_List.md` or rewrite those lines (`python scripts/analyze_decodability.py`).
+  1. Art that needs regenerating: supporting adults who change look between pages, Sophie's outfit in Book 6, James and Sophie sprite clothes not matching the books, `marcus_happy_sitting` and `maya_neutral_sitting` cropped, emoji picture clues in Rhyme Time / Sound It Out / Word Dash (list in the owner's vault, `projects/little-sprout-stories/plans/`).
+  2. Owner decision: approve the flagged Stream B words in `10_Decodable_Word_List.md` or rewrite those lines.
   3. `Little Sprout Stories Web.url` points to `littlesproutstories.com`, which did not load in a test; confirm whether that domain is real.
   4. Deploy `rewards-api/` and connect live Stripe keys only with explicit spend/publish sign-off.
   5. The `/sprout-access` checklist still looks for `.hotspot` and `.helper-slot`, which the current books no longer have.

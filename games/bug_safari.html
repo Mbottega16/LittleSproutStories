@@ -24,8 +24,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Nunito',sans-serif;color:var(--bark);min-height:100vh;
  background-color:var(--cream);
- background-image:linear-gradient(rgba(251,246,236,.6),rgba(251,246,236,.6)),url('../assets/backgrounds/garden_4.jpg');
- background-size:cover;background-position:center;background-repeat:no-repeat;
  display:flex;flex-direction:column;align-items:center;padding:18px;line-height:1.5}
 h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .topbar{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -38,8 +36,7 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 :focus-visible{outline:3px solid var(--sky-deep);outline-offset:3px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.stage{position:relative;width:100%;max-width:800px;aspect-ratio:4/3;border-radius:22px;overflow:hidden;
- box-shadow:0 12px 34px rgba(54,64,44,.22);background:#1a1a1a;container-type:inline-size}
+.stage{position:relative;width:100%;max-width:800px;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#1a1a1a;container-type:inline-size}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #ui-layer{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;
  justify-content:space-between;padding:3cqw}
@@ -57,7 +54,7 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .leaderboard{padding:1cqw 0;margin-bottom:3cqw;font-size:clamp(14px,3cqw,24px);font-weight:700;color:#4F5842;border-bottom:2px solid #E2D5B9}
 #turn-banner{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#FBF6EC;border:3px solid #E2D5B9;padding:1.25cqw 5cqw;border-radius:16px;font-size:6cqw;font-family:'Fredoka',sans-serif;font-weight:700;white-space:nowrap;color:#2C5C3D;opacity:0;transition:opacity .3s;pointer-events:none}
 .score-pop{transform:scale(1.2);color:#ffeb3b}
-body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .sub{line-height:1.9}.topbar-right{display:flex;align-items:center;gap:10px}.aa{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--sprout-dark);background:#fff;border:2px solid var(--paper-line);border-radius:50px;padding:8px 16px;cursor:pointer}.aa[aria-pressed="true"]{background:var(--sprout);color:#fff;border-color:var(--sprout)}.aa,.back{transition:transform .12s ease}.aa:active,.back:active{transform:scale(.93)}.confetti-piece{position:fixed;top:-12px;width:10px;height:14px;opacity:.95;pointer-events:none;z-index:999;animation:confettiFall linear forwards}@keyframes confettiFall{to{transform:translateY(110vh) rotate(560deg);opacity:.6}}@media(prefers-reduced-motion:reduce){.aa:active,.back:active{transform:none}.confetti-piece{display:none}}</style></head><body><div class="topbar"><a class="back" href="../index.html">&#8592; Back</a><div class="topbar-right"><button type="button" class="aa" id="easyBtn" onclick="toggleEasy()" aria-pressed="false" title="Easier-to-read spacing">Aa</button><button type="button" class="aa" id="muteBtn" onclick="toggleMute()" aria-pressed="false" title="Sound on/off">🔊</button><div class="stars" id="stars"></div></div></div>
+body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .sub{line-height:1.9}.topbar-right{display:flex;align-items:center;gap:10px}.aa{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--sprout-dark);background:#fff;border:2px solid var(--paper-line);border-radius:50px;padding:8px 16px;cursor:pointer}.aa[aria-pressed="true"]{background:var(--sprout);color:#fff;border-color:var(--sprout)}.aa,.back{transition:transform .12s ease}.aa:active,.back:active{transform:scale(.93)}.confetti-piece{position:fixed;top:-12px;width:10px;height:14px;opacity:.95;pointer-events:none;z-index:999;animation:confettiFall linear forwards}@keyframes confettiFall{to{transform:translateY(110vh) rotate(560deg);opacity:.6}}@media(prefers-reduced-motion:reduce){.aa:active,.back:active{transform:none}.confetti-piece{display:none}}</style><link rel="stylesheet" href="games.css"></head><body><div class="topbar"><a class="back" href="../index.html">&#8592; Back</a><div class="topbar-right"><button type="button" class="aa" id="easyBtn" onclick="toggleEasy()" aria-pressed="false" title="Easier-to-read spacing">Aa</button><button type="button" class="aa" id="muteBtn" onclick="toggleMute()" aria-pressed="false" title="Sound on/off">🔊</button><div class="stars" id="stars"></div></div></div>
 <h1 class="title">Bug Safari</h1>
 <p class="sub">Take turns with Sophie. Rub the dirt to dig up bugs &mdash; who finds more?</p>
 <div class="stage" id="game-container">
@@ -79,6 +76,12 @@ body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .sub{line-hei
 <script>
 const GAME_ID = 'bug_safari';
 const assets = {
+    soil: { src: "../assets/ui/soil-bg.webp", img: null },
+    hole: { src: "../assets/ui/hole.webp", img: null },
+    dirt: { src: "../assets/ui/dirt.webp", img: null },
+    ladybug: { src: "../assets/ui/ladybug.webp", img: null },
+    butterfly: { src: "../assets/ui/butterfly.webp", img: null },
+    caterpillar: { src: "../assets/ui/caterpillar.webp", img: null },
     sophie_idle: { src: "../assets/sprites/sophie_happy_kneeling.png", img: null },
     sophie_point: { src: "../assets/sprites/sophie_happy_pointing.png", img: null },
     sophie_surprised: { src: "../assets/sprites/sophie_surprised_looking.png", img: null },
@@ -389,55 +392,9 @@ function update(dt) {
 }
 
 // Procedural art functions
-function drawLadybug(ctx, x, y, scale) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-    ctx.fillStyle = "#E63946";
-    ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI, true); ctx.fill();
-    ctx.lineWidth = 3; ctx.strokeStyle = "#1a1a1a"; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,-20); ctx.stroke();
-    ctx.fillStyle = "#1a1a1a";
-    ctx.beginPath(); ctx.arc(-8, -8, 4, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(8, -12, 3, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(5, -5, 4, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(0, 2, 10, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = "white";
-    ctx.beginPath(); ctx.arc(-4, 4, 3, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(4, 4, 3, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = "black";
-    ctx.beginPath(); ctx.arc(-4, 5, 1.5, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(4, 5, 1.5, 0, Math.PI*2); ctx.fill();
-    ctx.restore();
-}
-
-function drawButterfly(ctx, x, y, scale) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-    ctx.fillStyle = "#4FC3F7"; ctx.strokeStyle = "#0288D1"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(-30, -30, -20, 30, 0, 10); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0,0); ctx.bezierCurveTo(30, -30, 20, 30, 0, 10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#37474F"; ctx.beginPath(); ctx.ellipse(0, 5, 4, 15, 0, 0, Math.PI*2); ctx.fill();
-    ctx.restore();
-}
-
-function drawCaterpillar(ctx, x, y, scale) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-    ctx.fillStyle = "#A2D149"; ctx.strokeStyle = "#33691E"; ctx.lineWidth = 2;
-    for(let i=0; i<4; i++) {
-        ctx.beginPath(); ctx.arc(0, -i*15, 12, 0, Math.PI*2); ctx.fill(); ctx.stroke();
-    }
-    const headY = -45;
-    ctx.fillStyle = "white";
-    ctx.beginPath(); ctx.arc(-5, headY-3, 3, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(5, headY-3, 3, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = "black";
-    ctx.beginPath(); ctx.arc(-5, headY-3, 1.5, 0, Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(5, headY-3, 1.5, 0, Math.PI*2); ctx.fill();
-    ctx.restore();
+function drawArt(ctx, key, x, y, size) {
+    const img = assets[key].img;
+    if (img) ctx.drawImage(img, x - size/2, y - size/2, size, size);
 }
 
 function drawImageUnsquished(ctx, img, x, y, targetHeight) {
@@ -450,59 +407,22 @@ function drawImageUnsquished(ctx, img, x, y, targetHeight) {
 function draw() {
     ctx.clearRect(0,0,canvas.width, canvas.height);
 
-    // Deep soil background
-    ctx.fillStyle = "#3E2723";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Procedural roots/rocks in the background
-    ctx.strokeStyle = "#4E342E";
-    ctx.lineWidth = 8;
-    ctx.beginPath(); ctx.moveTo(0, 100); ctx.bezierCurveTo(200, 150, 400, 50, 800, 200); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, 400); ctx.bezierCurveTo(300, 500, 600, 300, 800, 500); ctx.stroke();
+    if (assets.soil.img) ctx.drawImage(assets.soil.img, 0, 0, canvas.width, canvas.height);
 
     grid.forEach(tile => {
-        // Tile base (the hole)
-        ctx.fillStyle = "#2D1B15";
-        ctx.beginPath(); ctx.roundRect(tile.x, tile.y, TILE_SIZE, TILE_SIZE, 8); ctx.fill();
+        const cx = tile.x + TILE_SIZE/2, cy = tile.y + TILE_SIZE/2;
+        drawArt(ctx, "hole", cx, cy, TILE_SIZE + 6);
 
-        // The hidden item
-        const centerX = tile.x + TILE_SIZE/2;
-        const centerY = tile.y + TILE_SIZE/2 + 10;
-        if (tile.type === "ladybug") drawLadybug(ctx, centerX, centerY, 1.2);
-        if (tile.type === "butterfly") drawButterfly(ctx, centerX, centerY, 1.2);
-        if (tile.type === "caterpillar") drawCaterpillar(ctx, centerX, centerY, 1.0);
+        // The hidden bug
+        if (tile.type === "ladybug" || tile.type === "butterfly" || tile.type === "caterpillar") {
+            drawArt(ctx, tile.type, cx, cy, TILE_SIZE * 0.82);
+        }
 
-        // The dirt cover (procedural scratch-off)
+        // Dirt on top, fading as it is scratched away
         if (tile.cover > 0) {
-            ctx.save();
-            ctx.beginPath(); ctx.roundRect(tile.x, tile.y, TILE_SIZE, TILE_SIZE, 8);
-            ctx.clip(); // Keep dirt inside the tile bounds
-
-            // Scratching is simulated by shrinking overlapping circles based on the cover percentage.
-            ctx.fillStyle = "#8D6E63"; // Top soil
-
-            // Background fill representing remaining cover
-            ctx.globalAlpha = Math.min(1.0, tile.cover * 2);
-            ctx.fillRect(tile.x, tile.y, TILE_SIZE, TILE_SIZE);
-
-            // Procedural dirt clods
-            ctx.fillStyle = "#795548";
-            const clods = 12;
-            for(let i=0; i<clods; i++) {
-                const cx = tile.x + TILE_SIZE/2 + Math.sin(tile.scratchNoise * i) * (TILE_SIZE/2.5);
-                const cy = tile.y + TILE_SIZE/2 + Math.cos(tile.scratchNoise * i) * (TILE_SIZE/2.5);
-                const r = 10 + Math.abs(Math.sin(i * tile.scratchNoise)) * 15;
-                ctx.beginPath(); ctx.arc(cx, cy, r * tile.cover, 0, Math.PI*2); ctx.fill();
-            }
-
-            ctx.restore();
-
-            // Thick border so it looks like a distinct block
-            ctx.strokeStyle = "#5D4037";
-            ctx.lineWidth = 4;
-            ctx.globalAlpha = tile.cover;
-            ctx.beginPath(); ctx.roundRect(tile.x, tile.y, TILE_SIZE, TILE_SIZE, 8); ctx.stroke();
-            ctx.globalAlpha = 1.0;
+            ctx.globalAlpha = Math.min(1, tile.cover);
+            drawArt(ctx, "dirt", cx, cy, TILE_SIZE + 6);
+            ctx.globalAlpha = 1;
         }
     });
 
@@ -511,9 +431,9 @@ function draw() {
     ctx.translate(sophie.x, sophie.y);
     ctx.rotate(sophie.wobble);
 
-    ctx.shadowColor = "rgba(0,0,0,0.5)";
-    ctx.shadowBlur = 15;
-    ctx.shadowOffsetY = 8;
+    ctx.shadowColor = "rgba(40,25,15,0.35)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
 
     // Face her towards the grid (left)
     ctx.scale(-1, 1);

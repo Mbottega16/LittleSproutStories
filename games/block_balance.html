@@ -24,8 +24,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Nunito',sans-serif;color:var(--bark);min-height:100vh;
  background-color:var(--cream);
- background-image:linear-gradient(rgba(251,246,236,.6),rgba(251,246,236,.6)),url('../assets/backgrounds/classroom_3.jpg');
- background-size:cover;background-position:center;background-repeat:no-repeat;
  display:flex;flex-direction:column;align-items:center;padding:18px;line-height:1.5}
 h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .topbar{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -38,8 +36,7 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 :focus-visible{outline:3px solid var(--sky-deep);outline-offset:3px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.stage{position:relative;width:100%;max-width:800px;aspect-ratio:4/3;border-radius:22px;overflow:hidden;
- box-shadow:0 12px 34px rgba(54,64,44,.22);background:#1a1a1a;container-type:inline-size}
+.stage{position:relative;width:100%;max-width:800px;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#1a1a1a;container-type:inline-size}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 #ui-layer{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;
  justify-content:space-between;padding:3cqw}
@@ -55,7 +52,7 @@ h1,h2,h3,button{font-family:'Fredoka',sans-serif;font-weight:600}
 .play-btn:hover{background:#2C5C3D}
 .play-btn:active{transform:translateY(2px)}
 .leaderboard{padding:1cqw 0;margin-bottom:3cqw;font-size:clamp(14px,3cqw,24px);font-weight:700;color:#4F5842;border-bottom:2px solid #E2D5B9}
-body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .sub{line-height:1.9}.topbar-right{display:flex;align-items:center;gap:10px}.aa{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--sprout-dark);background:#fff;border:2px solid var(--paper-line);border-radius:50px;padding:8px 16px;cursor:pointer}.aa[aria-pressed="true"]{background:var(--sprout);color:#fff;border-color:var(--sprout)}.aa,.back{transition:transform .12s ease}.aa:active,.back:active{transform:scale(.93)}.confetti-piece{position:fixed;top:-12px;width:10px;height:14px;opacity:.95;pointer-events:none;z-index:999;animation:confettiFall linear forwards}@keyframes confettiFall{to{transform:translateY(110vh) rotate(560deg);opacity:.6}}@media(prefers-reduced-motion:reduce){.aa:active,.back:active{transform:none}.confetti-piece{display:none}}</style></head><body>
+body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .sub{line-height:1.9}.topbar-right{display:flex;align-items:center;gap:10px}.aa{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--sprout-dark);background:#fff;border:2px solid var(--paper-line);border-radius:50px;padding:8px 16px;cursor:pointer}.aa[aria-pressed="true"]{background:var(--sprout);color:#fff;border-color:var(--sprout)}.aa,.back{transition:transform .12s ease}.aa:active,.back:active{transform:scale(.93)}.confetti-piece{position:fixed;top:-12px;width:10px;height:14px;opacity:.95;pointer-events:none;z-index:999;animation:confettiFall linear forwards}@keyframes confettiFall{to{transform:translateY(110vh) rotate(560deg);opacity:.6}}@media(prefers-reduced-motion:reduce){.aa:active,.back:active{transform:none}.confetti-piece{display:none}}</style><link rel="stylesheet" href="games.css"></head><body>
 <div class="topbar"><a class="back" href="../index.html">&#8592; Back</a><div class="topbar-right"><button type="button" class="aa" id="easyBtn" onclick="toggleEasy()" aria-pressed="false" title="Easier-to-read spacing">Aa</button><button type="button" class="aa" id="muteBtn" onclick="toggleMute()" aria-pressed="false" title="Sound on/off">🔊</button><div class="stars" id="stars"></div></div></div>
 <h1 class="title">Block Balance</h1>
 <p class="sub">Help Marcus build a tall tower. Tap (or press Space) to drop each block.</p>
@@ -76,6 +73,8 @@ body.easyread{letter-spacing:.03em;word-spacing:.1em}body.easyread .sub{line-hei
 <script>
 const GAME_ID = 'block_balance';
 const assets = {
+    room: { src: "../assets/backgrounds/library_1.jpg", img: null },
+    grain: { src: "../assets/ui/block-grain.webp", img: null },
     marcus_idle: { src: "../assets/sprites/marcus_happy_standing.png", img: null },
     marcus_cheer: { src: "../assets/sprites/marcus_happy_jumping.png", img: null },
     marcus_surprised: { src: "../assets/sprites/marcus_surprised_standing.png", img: null },
@@ -408,105 +407,36 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
 function drawWoodBlock(ctx, block) {
     ctx.save();
 
-    ctx.shadowColor = "rgba(0,0,0,0.4)";
-    ctx.shadowBlur = 8;
-    ctx.shadowOffsetY = 6;
-
+    drawRoundedRect(ctx, block.x, block.y, block.w, block.h, 8);
     ctx.fillStyle = block.color;
-    drawRoundedRect(ctx, block.x, block.y, block.w, block.h, 6);
     ctx.fill();
-
-    ctx.shadowColor = "transparent";
-
-    ctx.save();
-    drawRoundedRect(ctx, block.x, block.y, block.w, block.h, 6);
-    ctx.clip();
-
-    ctx.strokeStyle = "rgba(0,0,0,0.15)";
-    ctx.lineWidth = 2;
-    for (let i = -block.h/2; i < block.h/2; i += 8) {
-        ctx.beginPath();
-        let yOffset = block.y + i;
-        ctx.moveTo(block.x - block.w/2, yOffset + Math.sin(block.grainSeed)*3);
-        ctx.bezierCurveTo(
-            block.x - block.w/4, yOffset + Math.cos(i + block.grainSeed)*5,
-            block.x + block.w/4, yOffset - Math.sin(i - block.grainSeed)*5,
-            block.x + block.w/2, yOffset + Math.cos(block.grainSeed)*3
-        );
-        ctx.stroke();
+    if (assets.grain.img) {
+        ctx.save();
+        ctx.clip();
+        ctx.globalAlpha = 0.85;
+        const g = assets.grain.img, shift = (block.grainSeed * 37) % 120;
+        ctx.drawImage(g, shift, shift, g.width - 120, (g.width - 120) * Math.min(1, block.h / block.w * 2),
+                      block.x - block.w/2, block.y - block.h/2, block.w, block.h);
+        ctx.restore();
     }
-    ctx.restore();
-
-    ctx.strokeStyle = "rgba(255,255,255,0.4)";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(block.x - block.w/2 + 2, block.y + block.h/2 - 2);
-    ctx.lineTo(block.x - block.w/2 + 2, block.y - block.h/2 + 2);
-    ctx.lineTo(block.x + block.w/2 - 2, block.y - block.h/2 + 2);
-    ctx.stroke();
-
-    ctx.strokeStyle = "rgba(0,0,0,0.25)";
-    ctx.beginPath();
-    ctx.moveTo(block.x + block.w/2 - 2, block.y - block.h/2 + 2);
-    ctx.lineTo(block.x + block.w/2 - 2, block.y + block.h/2 - 2);
-    ctx.lineTo(block.x - block.w/2 + 2, block.y + block.h/2 - 2);
-    ctx.stroke();
-
-    ctx.strokeStyle = "#3e2723";
-    ctx.lineWidth = 3;
-    drawRoundedRect(ctx, block.x, block.y, block.w, block.h, 6);
+    ctx.strokeStyle = "rgba(82, 58, 38, 0.8)";
+    ctx.lineWidth = 2.5;
     ctx.stroke();
 
     ctx.restore();
 }
 
 function drawBackground(ctx) {
-    const wallGradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    wallGradient.addColorStop(0, "#ffe0b2");
-    wallGradient.addColorStop(1, "#ffcc80");
-    ctx.fillStyle = wallGradient;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
-    for (let x = 50; x < canvas.width; x += 150) {
-        for (let y = 50; y < canvas.height + cameraY; y += 150) {
-            const py = (y + cameraY * 0.3) % (canvas.height + 150) - 50;
-            ctx.save();
-            ctx.translate(x, py);
-            ctx.beginPath();
-            for(let i=0; i<5; i++) {
-                ctx.lineTo(Math.cos((18+i*72)*Math.PI/180)*15, -Math.sin((18+i*72)*Math.PI/180)*15);
-                ctx.lineTo(Math.cos((54+i*72)*Math.PI/180)*6, -Math.sin((54+i*72)*Math.PI/180)*6);
-            }
-            ctx.closePath();
-            ctx.fill();
-            ctx.restore();
-        }
+    const room = assets.room.img;
+    if (room) {
+        const cropW = room.height * canvas.width / canvas.height; // cover, never stretch
+        ctx.drawImage(room, (room.width - cropW) / 2, 0, cropW, room.height, 0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "rgba(251, 246, 236, 0.3)"; // quieten the room so the blocks read
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
 
     ctx.save();
     ctx.translate(0, cameraY);
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(0, 500, canvas.width, 30);
-    ctx.fillStyle = "#e0e0e0";
-    ctx.fillRect(0, 525, canvas.width, 5);
-
-    ctx.fillStyle = "#8D6E63";
-    ctx.fillRect(0, 530, canvas.width, 100);
-
-    ctx.strokeStyle = "#795548";
-    ctx.lineWidth = 2;
-    for (let i = -200; i < canvas.width + 200; i += 80) {
-        ctx.beginPath();
-        ctx.moveTo(i, 530);
-        ctx.lineTo(i + (i - canvas.width/2)*0.5, 650);
-        ctx.stroke();
-    }
-
-    ctx.strokeStyle = "#4e342e";
-    ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(0, 530); ctx.lineTo(canvas.width, 530); ctx.stroke();
 
     drawWoodBlock(ctx, { x: 400, y: 560, w: 400, h: 40, color: "#81c341", grainSeed: 42 });
 
@@ -620,11 +550,6 @@ function draw() {
     ctx.restore();
     ctx.globalAlpha = 1.0;
 
-    const gradient = ctx.createRadialGradient(canvas.width/2, canvas.height/2, canvas.width * 0.4, canvas.width/2, canvas.height/2, canvas.width * 0.8);
-    gradient.addColorStop(0, "rgba(0,0,0,0)");
-    gradient.addColorStop(1, "rgba(0,0,0,0.3)");
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.restore();
 }

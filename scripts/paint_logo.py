@@ -72,7 +72,8 @@ class Paper:
         self.rgb = col * alpha[..., None] + self.rgb * (1 - alpha[..., None])
         self.a = alpha + self.a * (1 - alpha)
 
-    def wash(self, points, color, seed, strength=0.9, wobble=7.0, rim=1.1, soft=1.6):
+    def wash(self, points, color, seed, strength=0.9, wobble=7.0, rim=1.1, soft=1.6,
+             bloom_strength=0.62):
         m = blur(warp(mask_of(points), seed, wobble), soft)
         pool = np.clip(m - blur(m, 16), 0, 1) * rim          # pigment gathers at the rim
         body = m * (0.8 + 0.8 * (noise(seed + 7, 8) - 0.5))  # uneven wash
@@ -83,7 +84,7 @@ class Paper:
         # a lighter bloom, like water dropped into a drying wash
         bloom = blur(np.clip((noise(seed + 11, 7) - 0.62) * 4, 0, 1), 12) * m
         light = np.array(color, dtype=np.float32) * 0.35 + 255 * 0.65
-        self.over(light, bloom * 0.62)
+        self.over(light, bloom * bloom_strength)
 
     def ink(self, points, seed, width=9.0, alpha=0.7):
         rng = np.random.default_rng(seed)

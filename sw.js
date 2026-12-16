@@ -6,7 +6,7 @@
        so a book a child has read once will still open with no connection.
    Bump CACHE_VERSION whenever site files change, so old copies are cleared. */
 
-const CACHE_VERSION = 'littlesprout-v56';
+const CACHE_VERSION = 'littlesprout-v57';
 
 const SHELL = [
   './',
@@ -33,6 +33,7 @@ const SHELL = [
 // in these sets on its first draw. Cache them all at install so the games open
 // offline before the child has ever seen a given pose.
 const GAME_PAGES = [
+  './games/games.css',
   './games/feelings_faces.html',
   './games/pose_parade.html',
   './games/rhyme_time.html',
@@ -48,22 +49,29 @@ const GAME_PAGES = [
 ];
 
 const GAME_BACKGROUNDS = [
-  './assets/backgrounds/classroom_2.jpg',
-  './assets/backgrounds/firestation_2.jpg',
-  './assets/backgrounds/library_2.jpg',
-  './assets/backgrounds/police_2.jpg',
-  './assets/backgrounds/garden_2.jpg',
-  './assets/backgrounds/bakery_2.jpg',
-  './assets/backgrounds/repair.jpg',
-  './assets/backgrounds/center.jpg',
-  './assets/backgrounds/garden_3.jpg',
-  './assets/backgrounds/garden_4.jpg',
-  './assets/backgrounds/classroom_3.jpg',
-  './assets/backgrounds/school_3.jpg',
-  './assets/games/garden_harvest_bad.jpg',
-  './assets/games/garden_harvest_bg.jpg',
-  './assets/games/garden_harvest_item1.jpg',
-  './assets/games/garden_harvest_item2.jpg'
+  './assets/site-bg.webp',
+  './assets/backgrounds/garden_5.jpg',
+  './assets/backgrounds/library_1.jpg',
+  './assets/games/garden_spoiled.webp',
+  './assets/games/garden_sunflower.webp',
+  './assets/games/garden_tomato.webp',
+  './assets/ui/button-sun.webp',
+  './assets/ui/button-leaf.webp',
+  './assets/ui/tile.webp',
+  './assets/ui/choice.webp',
+  './assets/ui/wash-yes.webp',
+  './assets/ui/wash-no.webp',
+  './assets/ui/curtain.webp',
+  './assets/ui/river-bg.webp',
+  './assets/ui/lilypad.webp',
+  './assets/ui/log.webp',
+  './assets/ui/soil-bg.webp',
+  './assets/ui/hole.webp',
+  './assets/ui/dirt.webp',
+  './assets/ui/ladybug.webp',
+  './assets/ui/butterfly.webp',
+  './assets/ui/caterpillar.webp',
+  './assets/ui/block-grain.webp'
 ];
 
 // Art that single games load beyond the pose sets below. scripts/check_game_cache.py
