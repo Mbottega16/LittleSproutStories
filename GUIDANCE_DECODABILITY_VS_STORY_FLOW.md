@@ -12,7 +12,9 @@
 Little Sprout Stories operates on a unique **"Double Engine"** architecture designed to solve a fundamental challenge in early literacy:
 - **Stream A (Adult Read-Aloud / Neural TTS):** Rich, expressive narrative text read by a caregiver or the built-in browser speech engine. Stream A provides full syntactic complexity, rhythmic prosody, and rich Tier 2 emotional vocabulary (*hesitant, embarrassed, curious, impatient, overwhelmed*).
 - **Stream B (Child Independent Reading):** Prominently styled (large font, high contrast, green accent bar). This line is intended for the child to read independently, reinforcing taught sound-symbol correspondences.
-- **The Social-Emotional Learning (SEL) Engine:** Each story centers on four relatable characters—Maya, Marcus, Sophie, and James—as they navigate social-emotional milestones alongside community helpers. Every book features an interactive mid-story emotional check-in (Quiz) and a post-story "For Grown-Ups" discussion guide.
+- **The two engines** are Stream B, the decodable line the child reads, beside Stream A, the vocabulary-rich text a parent reads aloud.
+
+> **Owner decision (2026-12-16):** stories do not teach emotional-regulation techniques (counting to calm down, breathing exercises, coping "tricks"). Characters may feel things and the words for those feelings are good vocabulary, but no page is a coping lesson.
 
 ### The Strategic Dilemma
 In August 2026, Roadmap item 0.1 instituted a strict decodability screen to eliminate complex Latinate phrases from Stream B (*10_Decodable_Word_List.md*). While this succeeded in purging inaccessible sentences like *"Sophie feels embarrassed"*, it inadvertently pushed Stream B into the opposite extreme: **rigid "decodableese"**.
@@ -32,7 +34,7 @@ This document establishes definitive guidance on **when sight words and heart wo
 Decodable readers exist to build reading confidence by ensuring children can apply taught phonics knowledge rather than guessing from pictures or context. However, dogmatic adherence to 100% CVC phonics actively damages learning when it conflicts with meaning-making and emotional literacy.
 
 ### 2.1 Emotional Flattening: The "Glad/Sad/Mad/Bad" Trap
-In early childhood development, emotional granularity—the ability to identify and differentiate specific feelings—is directly tied to emotional self-regulation (Marc Brackett, Yale Center for Emotional Intelligence). 
+Feeling words are ordinary vocabulary: a story reads better when a character can be shy or proud and not only glad or mad.
 
 When `10_Decodable_Word_List.md` restricted feelings to `glad, sad, mad, bad, OK, good`, it created critical pedagogical contradictions:
 - **Equating Anxiety with Moral Failure:** In Book 1, Page 4, Marcus feels jumpy and nervous about a loud fire alarm. The quiz asks: *"How does Marcus feel? [Excited, Nervous, Sleepy]"*. But Stream B forced the child to read: *"The bell rings. Marcus feels bad."* 

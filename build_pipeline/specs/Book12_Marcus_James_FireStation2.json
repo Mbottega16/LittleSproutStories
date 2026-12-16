@@ -54,7 +54,7 @@
     {
       "index": 7,
       "image": "book12-page7.webp",
-      "text_a": "Marcus crouched down until his eyes were even with his friend’s. “Hey,” he said, gently as anything. “I felt like that my first time too. Exactly like that. My tummy did the grasshopper thing and everything.” James blinked. “You? But you know everything.” “I know the trick now,” said Marcus. “That’s different.”",
+      "text_a": "Marcus crouched down until his eyes were even with his friend’s. “Hey,” he said, gently as anything. “I felt like that my first time too. Exactly like that. My tummy did the grasshopper thing and everything.” James blinked. “You? But you know everything.” “I know what happens now,” said Marcus. “That’s different.”",
       "text_b": "Marcus knows how James feels.",
       "quiz": {
         "question": "How does James feel?",
@@ -69,14 +69,14 @@
     {
       "index": 8,
       "image": "book12-page8.webp",
-      "text_a": "And Marcus, who had once been the nervous one, became the teacher. “Want to try the trick that helped me? Cover your ears — like this — and we count to three together. Alex counts out loud. I’ll be right here the whole time.” James pressed his hands over his ears, and took a deep, shaky breath, and nodded.",
-      "text_b": "Cover your ears. Count to three.",
+      "text_a": "And Marcus, who had once been the newcomer, became the teacher. “Want to know what happens?” he asked. “First Alex warns us. Then you cover your ears — like this. Then the alarm rings, loud and short, and then it stops. I’ll be right here the whole time.” James pressed his hands over his ears, looked at Marcus, and nodded.",
+      "text_b": "Cover your ears. Stay with me.",
       "quiz": null
     },
     {
       "index": 9,
       "image": "book12-page9.webp",
-      "text_a": "“One…” said Alex. “Two…” said Marcus, loud and steady, holding his own ears the exact same way. “THREE!” BRRRING! The alarm sang out, bold and brassy — and James kept his hands steady over his ears, and his feet planted steady on the floor, until the very last echo rolled away.",
+      "text_a": "“Ready?” said Alex. “Ready,” said Marcus, loud and steady, holding his own ears the exact same way. BRRRING! The alarm sang out, bold and brassy — and James kept his hands over his ears, and his feet planted on the shiny floor, until the very last echo rolled away.",
       "text_b": "James did it.",
       "quiz": null
     },
@@ -105,7 +105,7 @@
     {
       "index": 12,
       "image": "book12-page12.webp",
-      "text_a": "To finish the visit, James got to help the crew roll the great drill hose back onto the truck, looping it in big, careful circles, hand over hand, while Marcus supervised like a very small captain. Then everybody waved — the captain, the engineer, the whole crew. “Next time,” said James, marching down the walkway like a tour guide with a very important guest, “I’m bringing Sophie and Maya. I know a trick to teach them.”",
+      "text_a": "To finish the visit, James got to help the crew roll the great drill hose back onto the truck, looping it in big, careful circles, hand over hand, while Marcus supervised like a very small captain. Then everybody waved — the captain, the engineer, the whole crew. “Next time,” said James, marching down the walkway like a tour guide with a very important guest, “I’m bringing Sophie and Maya. I have so much to show them.”",
       "text_b": "They say, “Bye, Alex! Bye, crew!”",
       "quiz": null
     }
@@ -113,9 +113,7 @@
   "end_screen": {
     "badge_emoji": "&#127941;",
     "badge_label_html": "Fire Station Explorer II",
-    "feeling": "Passing a coping trick to a friend builds confidence in both children.",
-    "ask": "Have you ever helped a friend the way someone once helped you?",
-    "try_this": "Ask your child to teach a younger sibling one calming trick.",
+    "ask": "What would you show a friend at the fire station?",
     "words_to_grow": "revisit, remembered, recognize, captain, engineer, drill, choreography, steady, echo, proud. Point at the crew’s tools and roles as you name them — pump, stopwatch, map, hose.",
     "bigger_picture": "A fire crew is a team of specialists — a captain who plans and protects the team, an engineer who drives and runs the pump, and firefighters who haul and climb together. They drill on a stopwatch so real emergencies feel like practice, and between alarms they are neighbors: visiting schools, fitting helmets, and checking alarms so trouble never starts.",
     "standards": "RL.K.7",

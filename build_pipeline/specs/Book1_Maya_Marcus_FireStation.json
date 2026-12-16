@@ -76,23 +76,23 @@
     {
       "index": 9,
       "image": "book1-page9.webp",
-      "text_a": "Maya took Marcus’s hand and gave it a warm squeeze. “It’s okay to feel nervous,” she said. Alex nodded kindly. “Here’s our plan: cover your ears first, stand right here beside me, and we’ll count to three together. Brave doesn’t mean not scared. Brave means having a plan — and a friend.”",
+      "text_a": "Maya took Marcus’s hand and gave it a warm squeeze. “I’m right here,” she said. Alex nodded kindly. “A fire alarm is meant to be loud,” he explained, “so everybody can hear it — upstairs, downstairs, even fast asleep. You may cover your ears and stand right beside me. And I’ll tell you before I press the button, so nothing takes you by surprise.”",
       "text_b": "Maya holds Marcus’s hand. Maya helps Marcus.",
       "quiz": null
     },
     {
       "index": 10,
       "image": "book1-page10.webp",
-      "text_a": "Marcus pressed his hands over his ears. “One…” said Alex. “Two…” said Maya. “THREE!” — BRRRING! The alarm sang out, bold and brassy, for one whole second… and then it stopped. Marcus peeked through his fingers. His heart was thumping, but his feet felt steady. “That wasn’t so bad!”",
-      "text_b": "One, two, three! Marcus did it.",
+      "text_a": "Marcus pressed his hands over his ears. “Ready?” asked Alex, his finger hovering above the big red button. “Ready,” said Marcus. BRRRING! The alarm sang out, bold and brassy, for one whole second… and then it stopped. Marcus peeked up at Maya. His ears were perfectly fine, and his feet were still planted right where he had put them. “That wasn’t so bad!”",
+      "text_b": "Ring, ring! Marcus did it.",
       "quiz": {
-        "question": "How many times did Marcus count?",
+        "question": "What did Marcus cover?",
         "options": [
-          "One time",
-          "Two times",
-          "Three times"
+          "His eyes",
+          "His ears",
+          "His shoes"
         ],
-        "answer": 2
+        "answer": 1
       }
     },
     {
@@ -113,9 +113,7 @@
   "end_screen": {
     "badge_emoji": "&#127941;",
     "badge_label_html": "Fire Station Explorer",
-    "feeling": "Naming nervousness and using a friend + a plan to move through it.",
-    "ask": "What do you do when a sound is too loud?",
-    "try_this": "Count to three while covering your ears, then uncover slowly.",
+    "ask": "Which fire station tool would you most like to hold, and why?",
     "words_to_grow": "gleaming, enormous, coiled, stream, practice, emergency, crew, steady, brave. Point at the tools as you name them — hose, nozzle, ladder, air tank, radio, helmet.",
     "bigger_picture": "Firefighters do much more than fight fires — they check equipment daily, train constantly, live at the station in shifts, teach fire safety, and keep their community calm and prepared.",
     "standards": "RL.K.1, SL.K.3",

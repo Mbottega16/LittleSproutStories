@@ -125,9 +125,7 @@ def extract_book(html: str) -> dict:
     spec["end_screen"] = {
         "badge_emoji": badge.group(1),
         "badge_label_html": badge.group(2),
-        "feeling": guide("Feeling/skill"),
         "ask": guide("Ask your child"),
-        "try_this": guide("Try this"),
         "words_to_grow": guide("Words to grow on"),
         "bigger_picture": guide("The bigger picture"),
         "standards": _one(r'<p class="standards">Standards: (.*?)</p>', end_block, "standards").group(1),
