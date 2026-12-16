@@ -3,8 +3,8 @@
 Interactive phonics storybooks for early readers ages 4–7, plus games spanning ages 3–12.
 
 Eighteen storybooks and twelve games starring Maya, Marcus, Sophie, and James, built on a
-"Double Engine" model: every page pairs decodable phonics text with a social-emotional
-learning beat.
+"Double Engine" model: every page pairs a decodable line the child reads with
+vocabulary-rich text a parent reads aloud.
 
 **Live site:** https://mbottega16.github.io/LittleSproutStories/
 

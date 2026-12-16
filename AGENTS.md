@@ -10,7 +10,7 @@ Interactive phonics storybooks (ages 4–7) and educational mini-games (ages 3�
 ## What this is
 - **What:** eighteen phonics storybooks (Books 1–12 and 14–19) starring four recurring kids
   (Maya, Marcus, Sophie, James) and twelve games, built on a **"Double Engine"** model: every page pairs
-  decodable phonics text with a social-emotional-learning beat. Read-aloud with word
+  a decodable line the child reads with vocabulary-rich text a parent reads aloud. Read-aloud with word
   highlighting, badges and progress, offline support, installable as a PWA.
 - **For:** early readers ages 4–7 (games up to 12), handed a home or classroom tablet by a
   parent or teacher — which is why progress stays on the device and nothing is transmitted.
@@ -25,7 +25,7 @@ Interactive phonics storybooks (ages 4–7) and educational mini-games (ages 3�
 1. **"If it's on `main`, it's live."** GitHub Pages deploys directly from `main`. Non-trivial feature work goes on a feature branch + PR unless the user asks to land on `main`.
 2. **Never hand-edit `books/*.html`** — edit the JSON spec in `build_pipeline/specs/` (or the shared templates in `build_pipeline/templates/`, or `build_pipeline/render.py`), then run `python build_pipeline/build.py`. This works again since 2026-11-22: the specs were rebuilt from the live books and the output is byte-identical to `books/`. `scripts/pipeline_roundtrip.py` checks it and CI runs it, so a hand edit to a book makes CI fail. If you must hand-edit a book, run `python build_pipeline/extract_spec.py --all` right after, to copy the edit back into the spec.
 3. **COPPA & Zero Passive Tracking.** All child reading progress, stars, and badges stay strictly in browser `localStorage`. No third-party analytics or tracking pixels on kid-facing pages. Physical mailing addresses in `rewards-api` are collected only via Stripe Checkout (payment-as-parental-consent) and auto-purged after 90 days.
-4. **Double Engine Pedagogy.** Every book pairs decodable phonics text with a social-emotional learning (SEL) beat and a book-specific "For Grown-Ups" panel at the end. Keep SEL fields (`feeling`, `ask`, `try_this`) separate from factual comprehension games.
+4. **Double Engine Pedagogy (owner, restated 2026-12-16).** The two engines are the decodable text the child reads (`text_b`) beside the vocabulary-rich text a parent reads aloud (`text_a`). Social-emotional learning is not an engine, and emotional-regulation techniques are no longer part of the stories (too much). Some pages and the "For Grown-Ups" panels still carry the old framing. Keep the panel's `feeling`, `ask`, `try_this` fields out of factual comprehension games.
 5. **No failure states for kids:** games use non-punitive streaks, not timers or losses.
 6. **Plain HTML/CSS/JS only** — any new feature (flashcards, an OER library) follows the
    site's no-build-step, no-dependency convention, not React.
@@ -95,7 +95,7 @@ To keep context clean and avoid scanning thousands of vendor/binary files, **nev
 
 ## Rules & Gotchas
 
-- **Look (owner, 2026-12-02):** no boxed panels, label pills, eyebrow labels, emoji decoration or captions under every picture. Content sits on the paper. Keep the soft watercolor finish. Name the two engines "Phonics" and "Social-emotional learning".
+- **Look (owner, 2026-12-02):** no boxed panels, label pills, eyebrow labels, emoji decoration or captions under every picture. Content sits on the paper. Keep the soft watercolor finish. For the two engines, see settled decision 4; "Social-emotional learning" is no longer one of their names.
 - **Home page items use `.item` and `.item-launch`.** `renderProgress()` marks finished books and played games through those classes.
 - **Reward box counts the 14 community-helper books only** (`HELPER_BOOKS` in `index.html`). The badge shelf counts all 18.
 
