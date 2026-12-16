@@ -78,7 +78,7 @@ const EXPR_LABEL={happy:"Happy",sad:"Sad",surprised:"Surprised",frustrated:"Frus
 const POSES=["standing","waving","hands","looking","sitting","kneeling"];
 const promptEl=document.getElementById('prompt'), stage=document.getElementById('stage'),
       msg=document.getElementById('msg'), starEl=document.getElementById('stars');
-let stars=0, target=null, roundChars=[], lock=false;
+let stars=0, found=0, target=null, roundChars=[], lock=false;
 
 function say(t){ if(isMuted())return; try{const u=new SpeechSynthesisUtterance(t);u.rate=.85;u.pitch=1.15;speechSynthesis.speak(u);}catch(e){} }
 function drawStars(){ starEl.textContent="⭐".repeat(Math.min(stars,10)); }
@@ -117,8 +117,8 @@ function guess(btn,c){
   if(lock)return;
   if(c.expr===target){
     lock=true; btn.classList.add('right');
-    stars=Math.min(10,stars+1); drawStars(); saveGameStars(stars); sfxSuccess();
-    if(stars%5===0){confettiBurst();setTimeout(sfxCheer,350);}  // celebration chime every 5 stars
+    stars=Math.min(10,stars+1); found++; drawStars(); saveGameStars(stars); sfxSuccess();
+    if(found%5===0){confettiBurst();setTimeout(sfxCheer,350);}  // every 5 correct answers (the stars stop at 10)
     msg.textContent=c.name+' feels '+EXPR_LABEL[c.expr]+'! Great looking.';
     say(c.name+' feels '+EXPR_LABEL[c.expr]+'!');
     setTimeout(newRound,1800);
