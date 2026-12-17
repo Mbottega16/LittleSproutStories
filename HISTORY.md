@@ -19,6 +19,11 @@ This repo is public, so private planning notes stay in the owner's vault, not he
 
 ---
 
+## 2026-12-16 handoff (restyle session, moved from CLAUDE.md)
+
+- **Last Worked On (2026-12-16, Mac; Claude):** removed the calming routines from stories and grown-ups pages; home page shows the two engines; watercolor restyle of the storybook reader and all 12 games; new Garden Harvest art; sprite cut-outs cleaned. `CACHE_VERSION` is `littlesprout-v57`.
+- **Current State:** on `main` (live). Link, placeholder, cache, phonics and round-trip checks pass; headless smoke 30/30. Not checked: a real phone or tablet, Safari, sound.
+
 ## 2026-12-02 handoff (moved from CLAUDE.md on 2026-12-16)
 
 - **Last Worked On (2026-12-02, PC; Claude, then Gemini/Antigravity, then Claude):** the owner's polish list. New watercolor logo; home page rebuilt (scene pictures, two engines, level shelves, badge medallions); other pages flattened; new in-game poses and motion; paper start screens for the four action games; one text line on book covers; resources page rebuilt with 8 new Maryland entries and the dead links fixed. `CACHE_VERSION` is `littlesprout-v49`.

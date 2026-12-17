@@ -113,10 +113,10 @@ To keep context clean and avoid scanning thousands of vendor/binary files, **nev
 
 *Overwrite this at the end of every session; move the previous handoff into `HISTORY.md` first.*
 
-- **Last Worked On (2026-12-16, Mac; Claude):** removed the calming routines from stories and grown-ups pages; home page shows the two engines; watercolor restyle of the storybook reader and all 12 games; new Garden Harvest art; sprite cut-outs cleaned. `CACHE_VERSION` is `littlesprout-v57`.
-- **Current State:** on `main` (live). Link, placeholder, cache, phonics and round-trip checks pass; headless smoke 30/30. Not checked: a real phone or tablet, Safari, sound.
+- **Last Worked On (2026-12-16, Mac; Claude):** replaced 10 book pages (Books 1, 3, 12) so each supporting adult looks the same between pages; rebuilt those PDFs; removed a leftover calming-count clue from Word Dash. `CACHE_VERSION` is `littlesprout-v58`.
+- **Current State:** on `main` (live). Link, placeholder, cache and round-trip checks pass. Art regeneration is part-done: the image quota allows about 15 pictures per 5 hours; finished and pending jobs are in the vault at `projects/little-sprout-stories/assets/art-regen-2026-12-16/`. Not checked: a real phone or tablet, Safari, sound.
 - **Next Up:**
-  1. Art that needs regenerating: supporting adults who change look between pages, Sophie's outfit in Book 6, James and Sophie sprite clothes not matching the books, `marcus_happy_sitting` and `maya_neutral_sitting` cropped, emoji picture clues in Rhyme Time / Sound It Out / Word Dash (list in the owner's vault, `projects/little-sprout-stories/plans/`).
+  1. Finish the art: install each group only when complete (a book's adult pages; all 15 sprite sheets for James or Sophie; all 38 word pictures together with `word-pictures.patch`), then rebuild those PDFs and bump the cache.
   2. Owner decision: approve the flagged Stream B words in `10_Decodable_Word_List.md` or rewrite those lines.
   3. `Little Sprout Stories Web.url` points to `littlesproutstories.com`, which did not load in a test; confirm whether that domain is real.
   4. Deploy `rewards-api/` and connect live Stripe keys only with explicit spend/publish sign-off.
